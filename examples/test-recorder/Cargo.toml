@@ -1,0 +1,33 @@
+[package]
+name = "colibri-examples-test-recorder"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+autobins = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+stellar-colibri.workspace = true
+stellar-colibri-testkit.workspace = true
+colibri-examples.workspace = true
+tokio = { workspace = true, features = ["sync"] }
+serde_json.workspace = true
+hex.workspace = true
+
+[lib]
+path = "recording.rs"
+
+[[bin]]
+name = "record-summary"
+path = "output/summary.rs"
+
+[[bin]]
+name = "record-json"
+path = "output/json.rs"
+
+[[bin]]
+name = "record-html"
+path = "output/html.rs"

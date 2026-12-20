@@ -1,0 +1,64 @@
+[workspace]
+resolver = "3"
+members = [
+    "stellar-colibri",
+    "stellar-colibri-testkit",
+    "stellar-colibri-bindgen",
+    "stellar-colibri-verify",
+]
+exclude = [
+    "examples",
+    "verification/consumers",
+    "verification/quality",
+    "verification/proofs",
+    "verification/generated/constructor",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.93"
+license = "MIT"
+repository = "https://github.com/fazzatti/colibri-rust"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+
+[workspace.dependencies]
+stellar-colibri = { version = "=1.0.0", path = "stellar-colibri" }
+stellar-colibri-testkit = { version = "=1.0.0", path = "stellar-colibri-testkit" }
+async-trait = "0.1"
+base64 = "0.22"
+convee = "=1.0.0"
+ed25519-dalek = { version = "3.0", features = ["zeroize"] }
+ethnum = "1.5.3"
+futures = "0.3"
+hex = "0.4"
+num-bigint = "0.4"
+num-traits = "0.2"
+png = "0.18"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+sha2 = "0.10"
+stellar-xdr = { version = "=30.0.0", features = ["std", "base64", "serde"] }
+stellar-strkey = "1.0"
+thiserror = "2"
+time = { version = "0.3", features = ["parsing", "formatting"] }
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+toml = "0.9"
+url = "2"
+wasmparser = { version = "0.240", default-features = false, features = ["std", "validate", "prefer-btree-collections", "features"] }
+zeroize = "1"
+tempfile = "3"
+
+# Integration binaries share the same library and can otherwise accumulate
+# many gigabytes of debug symbols. Use CARGO_PROFILE_DEV_DEBUG=2 for a debugger.
+[profile.dev]
+debug = 0
+
+[profile.release]
+lto = "thin"
+overflow-checks = true

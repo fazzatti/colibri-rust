@@ -1,0 +1,249 @@
+name: Colibri SDK
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      record_evidence:
+        description: Record local test results as HTML and JSON
+        type: boolean
+        default: false
+      public_reads:
+        description: Also run read-only probes against public endpoints
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check dependencies, compiler diagnostics and release configuration
+        run: make check
+      - name: Check formatting and lint all package targets
+        run: make check-format lint
+      - name: Test development tools
+        run: make test-tools
+      - name: Verify the generated clients and committed packages
+        run: make check-bindings check-packages
+
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test the workspace and doctests
+        if: github.event_name == 'pull_request'
+        run: make test-unit
+      - name: Run Docker, Quickstart and build integration tests
+        if: github.event_name == 'pull_request'
+        run: make test-integration
+      - name: Run both suites with a combined summary
+        if: github.event_name != 'pull_request' && !inputs.record_evidence
+        run: make test
+      - name: Record both suites with a combined summary
+        if: github.event_name == 'workflow_dispatch' && inputs.record_evidence
+        run: make test-record
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.record_evidence
+        with:
+          name: local-test-recordings
+          path: target/recordings
+          if-no-files-found: error
+
+  documentation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the rustdoc JSON toolchain
+        run: rustup toolchain install nightly-2026-08-21 --profile minimal --no-self-update
+      - name: Verify Rustdoc, guide examples and the complete API reference
+        run: make check-docs
+
+  compatibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, toolchain: "1.93.0" }
+          - { os: macos-latest, toolchain: stable }
+          - { os: windows-latest, toolchain: stable }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the selected Rust toolchain
+        run: rustup toolchain install ${{ matrix.toolchain }} --profile minimal --no-self-update
+      - name: Run the native all-feature suite
+        env:
+          RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+        shell: bash
+        run: make test-unit
+      - name: Check examples, generated bindings and independent consumers
+        shell: bash
+        run: |
+          cargo +${{ matrix.toolchain }} check --locked --workspace --all-targets --manifest-path examples/Cargo.toml
+          cargo +${{ matrix.toolchain }} run --locked --manifest-path examples/Cargo.toml --bin generate-package
+          cargo +${{ matrix.toolchain }} check --locked --all-targets --manifest-path examples/contract-bindings/consumer/Cargo.toml
+          cargo +${{ matrix.toolchain }} check --locked --workspace --all-targets --manifest-path verification/consumers/Cargo.toml
+
+  advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Audit all maintained locks and the exact upstream contract snapshots
+        run: |
+          set -euo pipefail
+          bundle=cargo-audit-x86_64-unknown-linux-musl-v0.23.0
+          curl --proto '=https' -fsSL --retry 3 -o "$RUNNER_TEMP/audit.tgz" \
+            "https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/$bundle.tgz"
+          echo "4f01c74ed84b2dffd0b1d37012a62cdf2a92c96e25bdf8eec7fcc0d4d3eb7811  $RUNNER_TEMP/audit.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/audit.tgz" -C "$RUNNER_TEMP" "$bundle/cargo-audit"
+          CARGO_AUDIT="$RUNNER_TEMP/$bundle/cargo-audit" python3 -B verification/advisories.py
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: dependency-advisories
+          path: target/advisories
+
+  coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - output: coverage
+            target: coverage
+          - output: stable-coverage
+            target: coverage-stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Run complete instrumented coverage and enforce the applicable gates
+        env:
+          PATCH_BASE: ${{ github.event.pull_request.base.sha || (github.ref == 'refs/heads/main' && github.event.before) || 'origin/main' }}
+        run: make ${{ matrix.target }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: ${{ matrix.output }}
+          path: target/${{ matrix.output }}
+          if-no-files-found: error
+
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify production Rust, mathematical models and negative controls
+        run: make formal
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: proof-results
+          path: target/formal
+          if-no-files-found: error
+
+  mutations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Require each named regression to fail only under the intended mutation
+        run: make mutations
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: mutation-results
+          path: target/mutation
+          if-no-files-found: error
+
+  consumers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Measure isolated client builds, linked binaries, throughput and allocation
+        run: |
+          cargo fmt --manifest-path verification/consumers/Cargo.toml --all --check
+          cargo clippy --manifest-path verification/consumers/Cargo.toml --workspace --locked --all-targets -- -D warnings
+          make check-consumers
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: consumer-measurements
+          path: target/consumers
+          if-no-files-found: error
+
+  lessons:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check example docs and run offline lessons
+        run: |
+          make check-examples
+          git diff --exit-code -- examples
+      - name: Reproduce locked example contracts and their embedded interfaces
+        run: make check-fixtures
+      - name: Run Quickstart examples and verify cleanup
+        run: make test-examples
+
+  public:
+    if: github.event_name == 'workflow_dispatch' && inputs.public_reads
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Read public endpoints and run public source examples
+        run: make test-public test-public-examples
+
+  required:
+    name: Colibri CI
+    needs: [runtime, tests, documentation, compatibility, advisories, coverage, formal, mutations, consumers, lessons, public]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every selected check to pass
+        env:
+          JOBS: ${{ toJSON(needs) }}
+          PUBLIC_READS: ${{ github.event_name == 'workflow_dispatch' && inputs.public_reads }}
+        run: |
+          jq -r 'to_entries[] | "\(.key) = \(.value.result)"' <<< "$JOBS"
+          jq -e 'all(to_entries[];
+            if .key == "public" and env.PUBLIC_READS == "false"
+            then .value.result == "skipped"
+            else .value.result == "success"
+            end)' <<< "$JOBS"

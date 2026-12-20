@@ -1,0 +1,57 @@
+[package]
+name = "stellar-colibri"
+description = "Stellar and Soroban clients, transactions, authorization, assets and streams"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+include = ["/Cargo.toml", "/README.md", "/LICENSE", "/src/**", "/COLIBRI_PROVENANCE.json"]
+keywords = ["stellar", "soroban", "xdr", "sdk", "blockchain"]
+categories = ["api-bindings", "asynchronous"]
+
+[package.metadata.docs.rs]
+all-features = true
+targets = []
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+convee.workspace = true
+ed25519-dalek.workspace = true
+ethnum.workspace = true
+futures.workspace = true
+hex.workspace = true
+num-bigint.workspace = true
+num-traits.workspace = true
+png.workspace = true
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+stellar-xdr.workspace = true
+stellar-strkey.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio.workspace = true
+tokio-util = { version = "0.7", features = ["rt"] }
+toml.workspace = true
+url.workspace = true
+wasmparser.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+p256 = { version = "0.14", default-features = false, features = ["ecdsa","getrandom"] }
+resvg = { version = "0.47", default-features = false }
+tokio = { workspace = true, features = ["test-util"] }
+tempfile.workspace = true
+stellar-colibri-testkit = { path = "../stellar-colibri-testkit" }
+stellar-colibri-bindgen = { path = "../stellar-colibri-bindgen" }

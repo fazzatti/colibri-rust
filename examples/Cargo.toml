@@ -1,0 +1,227 @@
+# Independent consumer workspace. The guest contracts build separately for Wasm.
+[workspace]
+resolver = "3"
+members = [".", "contract-bindings", "stellar-quickstart", "test-recorder", "build-verification", "webauth"]
+default-members = [".", "contract-bindings", "stellar-quickstart", "test-recorder", "build-verification", "webauth"]
+exclude = [
+    "contract/contract",
+    "contract-bindings/contract",
+    "contract-bindings/package",
+    "contract-bindings/consumer",
+    "delegated-signers/contracts",
+    "sep41-token/contract",
+    "webauth/contracts",
+]
+
+[workspace.dependencies]
+stellar-colibri = { path = "../stellar-colibri", version = "=1.0.0" }
+stellar-colibri-testkit = { path = "../stellar-colibri-testkit", version = "=1.0.0" }
+stellar-colibri-bindgen = { path = "../stellar-colibri-bindgen", version = "=1.0.0" }
+stellar-colibri-verify = { path = "../stellar-colibri-verify", version = "=1.0.0" }
+colibri-examples = { path = "." }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "signal"] }
+hex = "0.4"
+base64 = "0.22"
+
+[profile.dev]
+debug = 0
+
+[package]
+name = "colibri-examples"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+autobins = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+stellar-colibri.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+hex.workspace = true
+base64.workspace = true
+futures = "0.3"
+
+[[bin]]
+name = "native-payment"
+path = "getting-started/native-payment/payment.rs"
+
+[[bin]]
+name = "contract-transfer"
+path = "getting-started/contract-transfer/transfer.rs"
+
+[[bin]]
+name = "issue-asset"
+path = "getting-started/issue-asset/issue-asset.rs"
+
+[[bin]]
+name = "handling-errors"
+path = "getting-started/handling-errors/handling-errors.rs"
+
+[[bin]]
+name = "fees-base"
+path = "fees/base.rs"
+
+[[bin]]
+name = "fees-inclusion"
+path = "fees/inclusion.rs"
+
+[[bin]]
+name = "fees-soroban-max"
+path = "fees/soroban-max.rs"
+
+[[bin]]
+name = "sponsored-payment"
+path = "fee-bump/sponsored-payment.rs"
+
+[[bin]]
+name = "counter"
+path = "contract/counter.rs"
+
+[[bin]]
+name = "raw-invocation"
+path = "contract/raw-invocation.rs"
+
+[[bin]]
+name = "known-error"
+path = "contract/known-error.rs"
+
+[[bin]]
+name = "resources-override"
+path = "resources/override.rs"
+
+[[bin]]
+name = "resources-padding"
+path = "resources/padding.rs"
+
+[[bin]]
+name = "resources-calculator"
+path = "resources/calculator.rs"
+
+[[bin]]
+name = "mint-transfer-burn"
+path = "stellar-asset/mint-transfer-burn.rs"
+
+[[bin]]
+name = "authorization"
+path = "stellar-asset/authorization.rs"
+
+[[bin]]
+name = "clawback"
+path = "stellar-asset/clawback.rs"
+
+[[bin]]
+name = "sponsored-trustline"
+path = "reserve-sponsorship/sponsored-trustline.rs"
+
+[[bin]]
+name = "claim-before-expiry"
+path = "claimable-balance/claim-before-expiry.rs"
+
+[[bin]]
+name = "refund-after-expiry"
+path = "claimable-balance/refund-after-expiry.rs"
+
+[[bin]]
+name = "prices"
+path = "sdex/prices.rs"
+
+[[bin]]
+name = "buy-offer"
+path = "sdex/buy-offer.rs"
+
+[[bin]]
+name = "sell-offer"
+path = "sdex/sell-offer.rs"
+
+[[bin]]
+name = "deposit-and-withdraw"
+path = "liquidity-pool/deposit-and-withdraw.rs"
+
+[[bin]]
+name = "allowance"
+path = "sep41-token/allowance.rs"
+
+[[bin]]
+name = "claims"
+path = "contract-metadata/claims.rs"
+
+[[bin]]
+name = "interface"
+path = "contract-metadata/interface.rs"
+
+[[bin]]
+name = "inspect"
+path = "sep41-compliance/inspect.rs"
+
+[[bin]]
+name = "sign-and-verify"
+path = "message-signing/sign-and-verify.rs"
+
+[[bin]]
+name = "hash-x"
+path = "hash-x-signer/hash-x.rs"
+
+[[bin]]
+name = "pre-authorized-transaction"
+path = "pre-authorized-transaction-signer/pre-authorized-transaction.rs"
+
+[[bin]]
+name = "signed-payload"
+path = "signed-payload-signer/signed-payload.rs"
+
+[[bin]]
+name = "render"
+path = "identicon/render.rs"
+
+[[bin]]
+name = "missing-memo"
+path = "memo-required/missing-memo.rs"
+
+[[bin]]
+name = "payment-with-memo"
+path = "memo-required/payment-with-memo.rs"
+
+[[bin]]
+name = "parallel-payments"
+path = "channel-accounts/parallel-payments.rs"
+
+[[bin]]
+name = "sponsored-muxed-transfers"
+path = "channel-accounts/sponsored-muxed-transfers.rs"
+
+[[bin]]
+name = "direct-delegate"
+path = "delegated-signers/direct-delegate.rs"
+
+[[bin]]
+name = "recursive-delegate"
+path = "delegated-signers/recursive-delegate.rs"
+
+[[bin]]
+name = "nested-delegates"
+path = "delegated-signers/nested-delegates.rs"
+
+[[bin]]
+name = "branching-delegates"
+path = "delegated-signers/branching-delegates.rs"
+
+[[bin]]
+name = "ingest-archive"
+path = "event-streamer/ingest-archive.rs"
+
+[[bin]]
+name = "ingest-live"
+path = "event-streamer/ingest-live.rs"
+
+[[bin]]
+name = "transactions"
+path = "transaction-streamer/transactions.rs"
+
+[[bin]]
+name = "payments"
+path = "transaction-streamer/payments.rs"

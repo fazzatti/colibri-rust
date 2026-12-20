@@ -1,0 +1,18 @@
+[package]
+name = "colibri-examples-contract-bindings"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+autobins = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+stellar-colibri-bindgen.workspace = true
+tokio.workspace = true
+
+[[bin]]
+name = "generate-package"
+path = "generate-package.rs"

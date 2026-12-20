@@ -1,0 +1,1564 @@
+stellar_colibri [enum] ContractSource EventType LedgerValidity NetworkType StrKeyType TransactionFee
+stellar_colibri [external] AccountId Address Asset ContractId MuxedAccount ScVal StrKey async_trait convee xdr
+stellar_colibri [function] assemble_transaction build_transaction calculate_contract_id from_decimals generate_random_salt hash identicon_svg initialize_with_friendbot parse_classic_transaction_outcome read_contract send_transaction sign_auth_entries sign_envelope simulate_transaction to_decimals wrap_fee_bump wrap_sponsorship
+stellar_colibri [module] account amount asset auth claimable_balance client contract error event friendbot helpers http identicon interface ledger ledger_parser markets memoize network pipelines plugins predicates processes resources rpc sep1 signer spec sponsorship standards steps streamer strkey toid transaction validation values webauth wire
+stellar_colibri [struct] Amount Assembly BoundMethod Bytes ClassicInvocation ClassicOutcome Client ColibriError Contract ContractAuth ContractCall DeployOptions ErrorCode Event EventFilter EventId EventSchema Friendbot Identicon IdenticonOptions InterfaceAnalysis Invocation Ledger LedgerEntries LedgerOperation LedgerTransaction LocalSigner NativeAccount NativeLiquidityPool NetworkConfig ReadFromContractInput RpcClient RpcStreamer Sdex SendOptions Sep10Client Sep35OperationId Sep41TokenContract Sep45Client Signers Simulation Spec StandardInspection StandardProvider StellarAsset StellarAssetContract StellarPrice StellarToml StreamedOperation StreamedTransaction Submission Symbol Toid TransactionBuilder TransactionConfig TransactionInput TransactionPreconditions TransactionResources WebAuthClient WebAuthToken
+stellar_colibri [trait] Account AuthEntrySigner EnvelopeSigner MessageSigner MethodInput SorobanValue TransactionPlugin
+stellar_colibri [type_alias] ClassicTransactionPipeline InvokeContractPipeline ReadFromContractPipeline Result
+stellar_colibri::Account [assoc_type] Address
+stellar_colibri::Account [function] account_key address trustline_key
+stellar_colibri::Amount [assoc_const] MAX ZERO
+stellar_colibri::Amount [function] from_stroops stroops
+stellar_colibri::Amount [trait_method] cmp fmt from_str serialize
+stellar_colibri::Assembly [function] assemble with_auth with_resource_fee with_xdr
+stellar_colibri::Assembly [struct_field] auth data resource_fee resources transaction_fee
+stellar_colibri::AuthEntrySigner [function] sign_auth_entry
+stellar_colibri::BoundMethod [function] call decode invoke invoke_raw name operation read read_raw source with_auth
+stellar_colibri::Bytes [trait_method] cmp
+stellar_colibri::ClassicInvocation [function] operation source
+stellar_colibri::ClassicInvocation [struct_field] config
+stellar_colibri::ClassicOutcome [struct_field] fee_charged operations submission
+stellar_colibri::Client [function] asset build channel_accounts classic classic_pipeline contract fee_bump_pipeline friendbot fund http invoke invoke_pipeline ledger_entries liquidity_pool native_xlm network new observe passphrase read read_pipeline reconcile rpc sdex send token wasm with_clients
+stellar_colibri::ColibriError [function] data from_error from_value is new to_json unexpected with_cause with_data with_details with_diagnostic with_meta with_name
+stellar_colibri::ColibriError [trait_method] fmt serialize
+stellar_colibri::Contract [function] analyze_interface bind call claims_sep client code decode_invocation_result deploy deploy_operation encode_call ensure_spec events external_ref footprint from_address from_network from_wasm id inspect_standards install_error_map instance invoke invoke_as invoke_raw ledger_entry load_contract_errors load_events load_spec_from_network load_spec_from_wasm loaded_snapshot matches_interface metadata method new read read_as read_raw sep_claims set_spec spec upload_wasm wasm wasm_hash with_spec
+stellar_colibri::Contract [struct_field] invoke_pipe read_pipe
+stellar_colibri::ContractAuth [function] authorize custom ed25519 from_handler from_signer none
+stellar_colibri::ContractCall [function] invoke new operation read source with_auth
+stellar_colibri::ContractCall [struct_field] args auth contract_id function
+stellar_colibri::ContractSource [variant] ExternalRef Id Wasm WasmHash
+stellar_colibri::DeployOptions [function] constructor raw_constructor salt
+stellar_colibri::DeployOptions [struct_field] args
+stellar_colibri::EnvelopeSigner [function] sign_transaction signer_key try_signer_key
+stellar_colibri::ErrorCode [function] caused_by data error failure lookup new wrap
+stellar_colibri::ErrorCode [struct_field] code condition domain source
+stellar_colibri::ErrorCode [trait_method] serialize
+stellar_colibri::Event [function] from_event_response from_json matches topics value
+stellar_colibri::Event [struct_field] contract_id event_type id in_successful_contract_call ledger ledger_closed_at operation_index scval_topics scval_value transaction_index tx_hash
+stellar_colibri::EventFilter [function] contract matches_contract_id matches_topics matches_type new of_type to_raw_event_filter topic
+stellar_colibri::EventFilter [struct_field] contract_ids event_type topics
+stellar_colibri::EventId [function] event_index from_parts new position toid
+stellar_colibri::EventId [trait_method] cmp fmt from_str serialize
+stellar_colibri::EventSchema [function] from_event from_event_response is new prefix strict to_topic_filter topic try_from_event try_from_event_response
+stellar_colibri::EventSchema [struct_field] name topics value wire_types
+stellar_colibri::EventType [trait_method] from_str serialize
+stellar_colibri::EventType [variant] Contract System
+stellar_colibri::Friendbot [function] from_network fund initialize new with_rpc
+stellar_colibri::Friendbot [struct_field] propagation
+stellar_colibri::Identicon [function] color data_url_from_json hue matrix new public_key to_data_url to_png to_svg
+stellar_colibri::Identicon [trait_method] serialize
+stellar_colibri::IdenticonOptions [struct_field] background padding saturation size value
+stellar_colibri::InterfaceAnalysis [struct_field] additional_functions additional_types incompatible_functions incompatible_types matches missing_functions missing_types
+stellar_colibri::InterfaceAnalysis [trait_method] serialize
+stellar_colibri::Invocation [struct_field] submission value
+stellar_colibri::Ledger [function] closed_at fee_pool from_bytes from_entry from_json from_native get_transaction hash header header_entry ledger_close_time meta previous_ledger_hash protocol_version sequence to_json total_coins transaction_count transactions version
+stellar_colibri::LedgerEntries [function] account claimable_balance config_setting contract_code contract_code_for contract_data contract_instance data from_rpc get get_many liquidity_pool new offer query_many require resolve_contract_executable resolve_external_reference rpc trustline
+stellar_colibri::LedgerOperation [function] body decimal_body from_xdr operation_type parent_transaction source_account to_json to_operation
+stellar_colibri::LedgerOperation [struct_field] index
+stellar_colibri::LedgerTransaction [function] fee fee_source from_meta from_meta_with_envelope from_parts get_operation has_envelope hash operation_count operations parent_ledger result_code sequence source_account successful to_envelope to_json
+stellar_colibri::LedgerTransaction [struct_field] index meta result
+stellar_colibri::LedgerValidity [function] resolve
+stellar_colibri::LedgerValidity [variant] Ledgers Seconds Until
+stellar_colibri::LocalSigner [function] add_target address authorize_entry destroy from_keypair from_secret from_seed generate_random hide_secret is_destroyed public_key remove_target secret_key sign sign_envelope sign_message sign_transaction_xdr signer_key signs_for targets verify_message verify_signature
+stellar_colibri::LocalSigner [trait_method] serialize
+stellar_colibri::MessageSigner [function] public_key sign_message
+stellar_colibri::MethodInput [assoc_const] NAME
+stellar_colibri::MethodInput [assoc_type] Output
+stellar_colibri::MethodInput [function] encode
+stellar_colibri::NativeAccount [function] account_key address from_address from_master_signer from_public_key muxed_address muxed_sc_address new parse_muxed_address shared_signer signer trustline_key with_master_signer
+stellar_colibri::NativeLiquidityPool [function] asset_a asset_b change_trust change_trust_operation deposit deposit_by_asset deposit_operation from_network get_position get_state get_trustline new pool_id pool_share_asset price_bounds trustline_asset with_plugin withdraw withdraw_by_asset withdraw_operation
+stellar_colibri::NativeLiquidityPool [struct_field] transaction_pipe
+stellar_colibri::NetworkConfig [function] allow_http archive_rpc_url custom endpoints friendbot_url from_json from_parts futurenet horizon_url is_custom is_futurenet is_mainnet is_testnet kind mainnet network_id passphrase require_rpc_url rpc_url set_allow_http set_archive_rpc_url set_friendbot_url set_horizon_url set_rpc_url testnet validate_endpoint with_endpoints
+stellar_colibri::NetworkConfig [trait_method] serialize
+stellar_colibri::NetworkType [trait_method] serialize
+stellar_colibri::NetworkType [variant] Custom Futurenet Mainnet Testnet
+stellar_colibri::ReadFromContractInput [function] new source
+stellar_colibri::ReadFromContractInput [struct_field] operations
+stellar_colibri::RpcClient [function] call get_transaction health latest_ledger network new request simulate with_transport
+stellar_colibri::RpcStreamer [function] archive_rpc event handle is_running ledger new next_ledger operation options rpc set_archive_rpc set_archive_url start start_archive start_live start_with stop transaction with_archive_ingestor with_ingestor with_live_ingestor
+stellar_colibri::Sdex [function] buy cancel_offer create_buy_offer create_passive_sell_offer create_sell_offer get_offer new passive_sell sell update_buy update_buy_offer update_sell update_sell_offer with_plugin
+stellar_colibri::Sdex [struct_field] transaction_pipe
+stellar_colibri::SendOptions [function] validate
+stellar_colibri::SendOptions [struct_field] timeout use_transaction_timeout wait_interval
+stellar_colibri::Sep10Client [function] authenticate endpoint get_challenge new server sign_challenge submit_challenge
+stellar_colibri::Sep35OperationId [function] new position value
+stellar_colibri::Sep35OperationId [trait_method] cmp fmt from_str serialize
+stellar_colibri::Sep41TokenContract [function] allowance approve balance burn burn_from call clear_cache contract decimals id invoke_pipe name new read_pipe symbol transfer transfer_from with_cache
+stellar_colibri::Sep45Client [function] authenticate authorize_challenge endpoint get_challenge new prepare_challenge server submit_challenge web_auth_contract_id
+stellar_colibri::Signers [function] with_auth with_envelope with_keypair with_preauthorization
+stellar_colibri::Signers [struct_field] auth envelopes preauthorized
+stellar_colibri::Simulation [function] auth needs_restore return_value
+stellar_colibri::Simulation [struct_field] events latest_ledger min_resource_fee raw restore_preamble result state_changes transaction_data
+stellar_colibri::SorobanValue [function] from_base64 from_hex from_scval from_xdr to_base64 to_hex to_scval to_xdr
+stellar_colibri::Spec [function] analyze_interface codec custom decode_result encode_arguments entries errors events find_type from_base64 from_wasm from_xdr function functions matches_interface new to_base64 to_xdr validate_arguments
+stellar_colibri::StandardInspection [struct_field] claim interface standard
+stellar_colibri::StandardInspection [trait_method] serialize
+stellar_colibri::StandardProvider [function] new
+stellar_colibri::StandardProvider [struct_field] interface sep version
+stellar_colibri::StandardProvider [trait_method] serialize
+stellar_colibri::StellarAsset [function] asset authorized balance burn change_trust change_trust_operation clawback client code create_claimable_balance decimals format_amount from_asset from_canonical from_network get_issuer get_trustline is_native issuer mint native_xlm new parse_amount set_authorized set_trust_line_flags symbol to_contract transfer transfer_operation with_plugin
+stellar_colibri::StellarAsset [struct_field] transaction_pipe
+stellar_colibri::StellarAsset [trait_method] fmt
+stellar_colibri::StellarAssetContract [function] admin asset authorized clawback code deploy footprint from_asset from_contract_id instance invoke_pipe is_native_xlm issuer mint native_xlm new read_pipe set_admin set_authorized trust with_cache
+stellar_colibri::StellarPrice [function] denominator describe from_amounts from_decimal invert new numerator ratio
+stellar_colibri::StellarPrice [trait_method] cmp fmt from_str
+stellar_colibri::StellarToml [function] currencies_by_status domain fetch find_currencies_by_template find_currency from_domain from_string has_federation has_transfer_server has_transfer_server_sep24 has_web_auth has_web_auth_for_contracts parse_with raw sep10_config sep45_config validate web_auth_config
+stellar_colibri::StellarToml [trait_method] from_str
+stellar_colibri::StrKeyType [function] detect matches name prefix validate
+stellar_colibri::StrKeyType [variant] ClaimableBalance Contract LiquidityPool MuxedAddress PreAuthTx PublicKey SecretSeed Sha256Hash SignedPayload
+stellar_colibri::StreamedOperation [function] operation operation_index parsed_operation
+stellar_colibri::StreamedTransaction [function] ledger ledger_close_time ledger_hash ledger_sequence transaction transaction_hash transaction_index transaction_status
+stellar_colibri::Submission [function] classic_outcome contract_id decode_as decode_with from_rpc wasm_hash
+stellar_colibri::Submission [struct_field] created_at hash ledger response return_value
+stellar_colibri::Symbol [function] as_str into_inner new
+stellar_colibri::Symbol [trait_method] cmp fmt from_str
+stellar_colibri::Toid [function] new position value
+stellar_colibri::Toid [trait_method] cmp fmt from_str serialize
+stellar_colibri::TransactionBuilder [function] build build_at build_with fee from_address memo new operation operations preconditions sequence sequence_text soroban_data soroban_xdr timeout
+stellar_colibri::TransactionBuilder [struct_field] source
+stellar_colibri::TransactionConfig [function] extra_signer fee from_account memo new operation operation_source operations resources sequence signed_by timeout with_authorizations with_signers
+stellar_colibri::TransactionConfig [struct_field] auth preconditions send signers simulation source
+stellar_colibri::TransactionFee [function] from_inputs from_json total
+stellar_colibri::TransactionFee [variant] Base Inclusion Max
+stellar_colibri::TransactionInput [function] builder
+stellar_colibri::TransactionInput [struct_field] config operations
+stellar_colibri::TransactionPlugin [function] after_send before_send finally id input simulation_error
+stellar_colibri::TransactionPreconditions [function] build
+stellar_colibri::TransactionPreconditions [struct_field] extra_signers ledger_bounds min_account_sequence min_sequence_age min_sequence_ledger_gap time_bounds timeout_seconds
+stellar_colibri::TransactionResources [function] apply from_json
+stellar_colibri::TransactionResources [struct_field] disk_read_bytes instructions resource_fee write_bytes
+stellar_colibri::WebAuthClient [function] authenticate from_domain from_toml home_domain network new protocol_for sep10 sep45 supports
+stellar_colibri::WebAuthToken [function] account authenticated authenticated_at claims client_domain decode expires_at home_domain issued_at issuer jti protocol subject token web_auth_domain
+stellar_colibri::account [struct] NativeAccount
+stellar_colibri::account [trait] Account
+stellar_colibri::account::Account [assoc_type] Address
+stellar_colibri::account::Account [function] account_key address trustline_key
+stellar_colibri::account::NativeAccount [function] account_key address from_address from_master_signer from_public_key muxed_address muxed_sc_address new parse_muxed_address shared_signer signer trustline_key with_master_signer
+stellar_colibri::amount [constant] STELLAR_DECIMALS STROOPS_PER_UNIT
+stellar_colibri::amount [enum] DecimalInput ExcessFraction
+stellar_colibri::amount [external] BigInt
+stellar_colibri::amount [function] format_units from_decimals from_decimals_with to_decimals to_decimals_with
+stellar_colibri::amount [struct] Amount FormatOptions
+stellar_colibri::amount::Amount [assoc_const] MAX ZERO
+stellar_colibri::amount::Amount [function] from_stroops stroops
+stellar_colibri::amount::Amount [trait_method] cmp fmt from_str serialize
+stellar_colibri::amount::DecimalInput [variant] Number Text Units
+stellar_colibri::amount::ExcessFraction [variant] Error Truncate
+stellar_colibri::amount::FormatOptions [struct_field] max_fraction_digits trim_trailing_zeros
+stellar_colibri::asset [enum] SacMethod TokenMethod
+stellar_colibri::asset [function] asset_code asset_from_instance asset_issuer canonical canonical_from_parts change_trust_asset create_stellar_asset_contract decode_token_value is_canonical is_canonical_value is_native_canonical issued_asset parse_asset_xdr parse_canonical parse_change_trust_asset parse_change_trust_asset_xdr parse_trustline_asset parse_trustline_asset_xdr trustline_asset
+stellar_colibri::asset [struct] ClassicInvocation Sep41TokenContract StellarAsset StellarAssetContract TokenInvocation TrustlineFlags
+stellar_colibri::asset [trait] ClassicAmount
+stellar_colibri::asset::ClassicAmount [function] amount
+stellar_colibri::asset::ClassicInvocation [function] operation source
+stellar_colibri::asset::ClassicInvocation [struct_field] config
+stellar_colibri::asset::SacMethod [function] name
+stellar_colibri::asset::SacMethod [variant] Admin Allowance Approve Authorized Balance Burn BurnFrom Clawback Decimals Mint Name SetAdmin SetAuthorized Symbol Transfer TransferFrom Trust
+stellar_colibri::asset::Sep41TokenContract [function] allowance approve balance burn burn_from call clear_cache contract decimals id invoke_pipe name new read_pipe symbol transfer transfer_from with_cache
+stellar_colibri::asset::StellarAsset [function] asset authorized balance burn change_trust change_trust_operation clawback client code create_claimable_balance decimals format_amount from_asset from_canonical from_network get_issuer get_trustline is_native issuer mint native_xlm new parse_amount set_authorized set_trust_line_flags symbol to_contract transfer transfer_operation with_plugin
+stellar_colibri::asset::StellarAsset [struct_field] transaction_pipe
+stellar_colibri::asset::StellarAsset [trait_method] fmt
+stellar_colibri::asset::StellarAssetContract [function] admin asset authorized clawback code deploy footprint from_asset from_contract_id instance invoke_pipe is_native_xlm issuer mint native_xlm new read_pipe set_admin set_authorized trust with_cache
+stellar_colibri::asset::TokenInvocation [struct_field] auth config
+stellar_colibri::asset::TokenMethod [function] call name
+stellar_colibri::asset::TokenMethod [variant] Allowance Approve Balance Burn BurnFrom Decimals Name Symbol Transfer TransferFrom
+stellar_colibri::asset::TrustlineFlags [function] masks
+stellar_colibri::asset::TrustlineFlags [struct_field] authorized clawback_enabled maintain_liabilities
+stellar_colibri::auth [enum] OperationThreshold
+stellar_colibri::auth [function] address_credentials address_signer address_signer_from_xdr address_type address_type_from_xdr auth_entry_to_params authorization_hash authorize_entry check_readiness classic_threshold ed25519_signature inspect is_delegated operation_has_delegated_authorization params_to_auth_entries params_to_auth_entry parse_signatures signature_present signatures with_signature
+stellar_colibri::auth [struct] AuthEntryParams AuthorizationInfo Ed25519Signature InvocationParams Readiness SignatureRequirement SignerInfo
+stellar_colibri::auth::AuthEntryParams [struct_field] credentials root_invocation
+stellar_colibri::auth::AuthorizationInfo [struct_field] address credential_type invocation nonce signature_expiration_ledger signed signers
+stellar_colibri::auth::Ed25519Signature [struct_field] public_key signature
+stellar_colibri::auth::InvocationParams [function] new with_child
+stellar_colibri::auth::InvocationParams [struct_field] function sub_invocations
+stellar_colibri::auth::OperationThreshold [trait_method] cmp
+stellar_colibri::auth::OperationThreshold [variant] High Low Medium
+stellar_colibri::auth::Readiness [struct_field] expired ready unsigned_by
+stellar_colibri::auth::SignatureRequirement [function] from_source
+stellar_colibri::auth::SignatureRequirement [struct_field] address threshold
+stellar_colibri::auth::SignerInfo [struct_field] address raw_signature signatures signed
+stellar_colibri::claimable_balance [function] all_of and any_of at_or_after before before_absolute_time before_relative_time between claim claimant decode_predicate ledger_seconds not or parse_predicate_seconds unconditional validate_predicate
+stellar_colibri::client [struct] Client
+stellar_colibri::client::Client [function] asset build channel_accounts classic classic_pipeline contract fee_bump_pipeline friendbot fund http invoke invoke_pipeline ledger_entries liquidity_pool native_xlm network new observe passphrase read read_pipeline reconcile rpc sdex send token wasm with_clients
+stellar_colibri::contract [enum] ConstructorArgs ContractSource ErrorScope
+stellar_colibri::contract [function] deployment_source read_contract upload_operation
+stellar_colibri::contract [module] events
+stellar_colibri::contract [struct] BoundMethod Contract ContractCall ContractEventDefinition ContractEventOptions ContractEventRegistry ContractSources DecodedEvent DeployOptions Invocation InvocationDecodeError LoadedContractSnapshot
+stellar_colibri::contract [trait] MethodInput
+stellar_colibri::contract::BoundMethod [function] call decode invoke invoke_raw name operation read read_raw source with_auth
+stellar_colibri::contract::ConstructorArgs [variant] Named None Raw
+stellar_colibri::contract::Contract [function] analyze_interface bind call claims_sep client code decode_invocation_result deploy deploy_operation encode_call ensure_spec events external_ref footprint from_address from_network from_wasm id inspect_standards install_error_map instance invoke invoke_as invoke_raw ledger_entry load_contract_errors load_events load_spec_from_network load_spec_from_wasm loaded_snapshot matches_interface metadata method new read read_as read_raw sep_claims set_spec spec upload_wasm wasm wasm_hash with_spec
+stellar_colibri::contract::Contract [struct_field] invoke_pipe read_pipe
+stellar_colibri::contract::ContractCall [function] invoke new operation read source with_auth
+stellar_colibri::contract::ContractCall [struct_field] args auth contract_id function
+stellar_colibri::contract::ContractEventDefinition [function] binding from_event is name native_fields new occurrence to_event_filter to_event_filter_raw to_topic_filter to_topic_filter_bound to_topic_filter_raw try_from_event
+stellar_colibri::contract::ContractEventOptions [struct_field] contract_id data_fields struct_fields
+stellar_colibri::contract::ContractEventRegistry [function] at bindings by_key contract_id decode_as from_wasm get list new parse try_decode_as
+stellar_colibri::contract::ContractSource [variant] ExternalRef Id Wasm WasmHash
+stellar_colibri::contract::ContractSources [struct_field] contract_id external_ref wasm wasm_hash
+stellar_colibri::contract::DecodedEvent [function] get
+stellar_colibri::contract::DecodedEvent [struct_field] binding event fields
+stellar_colibri::contract::DeployOptions [function] constructor raw_constructor salt
+stellar_colibri::contract::DeployOptions [struct_field] args
+stellar_colibri::contract::ErrorScope [variant] Match ThisContract
+stellar_colibri::contract::Invocation [struct_field] submission value
+stellar_colibri::contract::InvocationDecodeError [struct_field] cause method submission
+stellar_colibri::contract::InvocationDecodeError [trait_method] fmt
+stellar_colibri::contract::LoadedContractSnapshot [struct_field] contract_id executable instance observed_at_ledger reference wasm_hash
+stellar_colibri::contract::LoadedContractSnapshot [trait_method] serialize
+stellar_colibri::contract::MethodInput [assoc_const] NAME
+stellar_colibri::contract::MethodInput [assoc_type] Output
+stellar_colibri::contract::MethodInput [function] encode
+stellar_colibri::contract::events [function] contract_event_bindings validate_event_value
+stellar_colibri::contract::events [struct] ContractEventBinding ContractEventDefinition ContractEventOptions ContractEventRegistry DecodedEvent NativeEventFields
+stellar_colibri::contract::events [trait] DeclaredEvent EventDecoder EventSource
+stellar_colibri::contract::events [type_alias] Fields
+stellar_colibri::contract::events::ContractEventBinding [struct_field] key name occurrence
+stellar_colibri::contract::events::ContractEventDefinition [function] binding from_event is name native_fields new occurrence to_event_filter to_event_filter_raw to_topic_filter to_topic_filter_bound to_topic_filter_raw try_from_event
+stellar_colibri::contract::events::ContractEventOptions [struct_field] contract_id data_fields struct_fields
+stellar_colibri::contract::events::ContractEventRegistry [function] at bindings by_key contract_id decode_as from_wasm get list new parse try_decode_as
+stellar_colibri::contract::events::DeclaredEvent [assoc_const] NAME OCCURRENCE
+stellar_colibri::contract::events::DeclaredEvent [function] from_fields
+stellar_colibri::contract::events::DecodedEvent [function] get
+stellar_colibri::contract::events::DecodedEvent [struct_field] binding event fields
+stellar_colibri::contract::events::EventDecoder [function] decode try_decode
+stellar_colibri::contract::events::EventSource [function] contract_id is_contract_event
+stellar_colibri::contract::events::NativeEventFields [function] get
+stellar_colibri::error [module] codes
+stellar_colibri::error [struct] ColibriError Diagnostic ErrorCode ErrorInfo
+stellar_colibri::error [type_alias] Result
+stellar_colibri::error::ColibriError [function] data from_error from_value is new to_json unexpected with_cause with_data with_details with_diagnostic with_meta with_name
+stellar_colibri::error::ColibriError [trait_method] fmt serialize
+stellar_colibri::error::Diagnostic [struct_field] materials root_cause suggestion
+stellar_colibri::error::Diagnostic [trait_method] serialize
+stellar_colibri::error::ErrorCode [function] caused_by data error failure lookup new wrap
+stellar_colibri::error::ErrorCode [struct_field] code condition domain source
+stellar_colibri::error::ErrorCode [trait_method] serialize
+stellar_colibri::error::ErrorInfo [struct_field] code details diagnostic domain message meta name source
+stellar_colibri::error::ErrorInfo [trait_method] serialize
+stellar_colibri::error::codes [constant] ACC_NAT_001 ACC_NAT_002 ACC_NAT_003 ACC_NAT_004 ACC_NAT_005 ADDR_MTBA_001 ADDR_MTBA_002 ADDR_MTBA_003 AFE_000 AFE_001 AFE_002 ALL AMNT_001 AMNT_002 AMNT_003 AMNT_004 ASM_000 ASM_001 ASM_002 ASM_003 ASM_004 ASM_005 ASM_006 ASM_007 ASM_008 ASM_009 ASM_010 ASM_011 ASM_012 ASM_013 ASM_014 ASM_015 ASM_016 ASM_017 AST_SEP11_001 AUTH_COT_000 AUTH_COT_001 BLDV_000 BLDV_001 BLDV_002 BLDV_003 BLDV_004 BLDV_005 BLDV_006 BLDV_007 BLDV_008 BLDV_009 BLDV_010 BLDV_011 BLDV_012 BLDV_013 BLDV_014 BLDV_015 BLDV_016 BLDV_017 BLDV_018 BLDV_019 BLDV_020 BLDV_021 BLDV_022 BLDV_023 BLDV_024 BLDV_025 BLDV_026 BLDV_027 BLDV_028 BLDV_029 BLDV_030 BLDV_032 BLDV_033 BLDV_034 BLDV_035 BLDV_036 BLDV_037 BLDV_038 BLDV_039 BLDV_040 BLDV_041 BLDV_042 BLDV_043 BLDV_044 BLDV_045 BLDV_046 BLDV_047 BLDV_048 BLDV_049 BLDV_050 BLDV_051 BLDV_052 BLDV_053 BLDV_054 BLDV_055 BLDV_056 BLDV_057 BLDV_058 BLDV_059 BLDV_060 BLDV_061 BLDV_062 BLDV_063 BLDV_064 BLDV_065 BLDV_066 BLDV_067 BLDV_068 BLDV_069 BLDV_070 BLDV_071 BLDV_072 BLDV_073 BLDV_074 BLDV_075 BLDV_076 BLDV_077 BLDV_078 BLDV_079 BLDV_080 BLDV_081 BLDV_082 BLDV_083 BLDV_084 BLDV_085 BLDV_086 BLDV_087 BLDV_088 BLDV_089 BLDV_090 BLDV_091 BLDV_092 BLDV_093 BLDV_094 BLDV_095 BLDV_096 BLDV_097 BLDV_098 BLDV_099 BLDV_100 BLDV_101 BLDV_102 BLDV_103 BLDV_104 BLDV_105 BLDV_106 BLDV_107 BLDV_108 BLDV_109 BLDV_110 BLDV_111 BLDV_112 BLDV_113 BLDV_114 BLDV_115 BLDV_116 BLDV_117 BLDV_118 BLDV_119 BLDV_120 BLDV_121 BLDV_122 BLDV_123 BLDV_124 BLDV_125 BLDV_126 BLDV_127 BLDV_128 BLDV_129 BLDV_130 BLDV_131 BLDV_132 BLDV_133 BLDV_134 BLDV_135 BLDV_136 BLDV_137 BLDV_138 BTX_000 BTX_001 BTX_002 BTX_003 BTX_004 BTX_005 BTX_006 BTX_007 BTX_008 BTX_009 BTX_010 BTX_011 BTX_012 BTX_013 BTX_014 BTX_015 BTX_016 BTX_017 BTX_018 BTX_019 BTX_020 CBG_001 CBG_002 CBG_003 CBG_004 CBG_005 CBPR_001 CBPR_002 CBPR_003 CBPR_004 CBPR_005 CBPR_006 CBPR_007 CBPR_008 CBPR_009 CBPR_010 CBPR_011 CBPR_012 CBPR_013 CEV_001 CEV_002 CEV_003 CEV_004 CEV_005 CONTR_000 CONTR_001 CONTR_002 CONTR_003 CONTR_004 CONTR_005 CONTR_006 CONTR_007 CONTR_008 CONTR_009 CONTR_010 CONTR_011 CONTR_012 CONTR_013 CONTR_014 CONTR_015 CONTR_016 CONTR_017 CONTR_018 CONTR_019 CONTR_020 CONTR_021 EFS_000 EFS_001 EFS_002 EFS_003 ESR_000 ESR_001 ESR_002 ESR_003 EVF_001 EVF_002 EVF_003 EVI_001 EVI_002 EVP_001 EVP_002 EVP_003 EVT_001 EVT_002 EVT_003 EVT_004 EVT_005 EVT_006 EVT_007 EVT_008 EVT_009 EVT_010 EVT_011 EVT_012 EVT_013 GEN_000 HLP_BND_01 HLP_BOOL_00 HLP_FSR_01 HLP_GTR_01 HLP_GTR_02 HLP_GTR_03 HLP_GTR_04 HLP_GTR_05 HLP_STR_00 HLP_TX_01 HLP_TX_02 HLP_UNT_01 HLP_UNT_02 HLP_UNT_03 HLP_UNT_04 HLP_UNT_05 HLP_UNT_06 HLP_UNT_07 HLP_UNT_08 HLP_XDR_01 HLP_XDR_02 HLP_XDR_03 HLP_XDR_04 HLP_XDR_05 HLP_XDR_06 HLP_XDR_07 HLP_XDR_08 HLP_XDR_09 HLP_XDR_10 HLP_XDR_11 HLP_XDR_12 HLP_XDR_13 HLP_XDR_14 HLP_XDR_15 HLP_XDR_16 HLP_XDR_17 HLP_XDR_18 HLP_XDR_19 IDICON_001 IDICON_002 IDICON_003 IDICON_004 IDICON_005 IDICON_006 IDICON_007 IDICON_008 IDICON_009 IDICON_010 LDE_000 LDE_001 LDE_002 LDE_003 LDE_004 LDE_005 LDE_006 LDE_007 LDE_008 LDE_009 LDE_010 LDE_011 LDE_012 LDE_013 LDE_014 LDE_015 LDE_016 LDE_017 LDE_018 LDP_001 LDP_002 LDP_003 LDP_004 LDP_005 LDP_006 LDP_007 LDP_008 LDP_009 LDP_010 LDP_011 LDP_012 LDP_013 LDP_014 LDP_015 LDP_016 LDP_017 LDP_018 NET_001 NET_002 NLP_001 NLP_002 NLP_003 NLP_004 NLP_005 NLP_006 NLP_007 NLP_008 NLP_009 NLP_010 NLP_011 NLP_012 NLP_013 NLP_014 NLP_015 PCTO_000 PCTO_001 PCTO_002 PCTO_003 PCTO_004 PCTO_005 PIPE_CLTX_000 PIPE_CLTX_001 PIPE_CLTX_002 PIPE_INVC_000 PIPE_INVC_001 PIPE_INVC_002 PIPE_INVC_003 PIPE_RFC_000 PIPE_RFC_001 PIPE_RFC_002 PIPE_SIMTRV_001 PLG_CHA_000 PLG_CHA_001 PLG_CHA_002 PLG_CHA_003 PLG_CHA_004 PLG_FBP_000 PLG_FBP_001 PLG_FBP_002 PLG_SEP29_001 PLG_SEP29_002 PLG_SEP29_003 PLG_SEP29_004 PLG_SIM_CEM_001 PLG_SIM_CEM_002 PRCE_001 PRCE_002 PRCE_003 PRCE_004 PRCE_005 PRCE_006 RES_001 RES_002 RES_003 RES_004 RES_005 RES_006 RPC_001 RPC_002 RPC_003 RPC_004 RPC_005 RPC_006 RPC_007 RPC_008 RPC_009 RPC_010 RPC_011 RPC_012 RPC_013 RPC_014 RPC_015 RPC_016 RPC_017 RPC_018 RPC_019 RPC_020 RPC_021 RPC_022 RPC_023 RPC_024 RPC_025 RPC_026 SAC_000 SAC_001 SAC_002 SAC_003 SAC_004 SAC_005 SAC_006 SAE_000 SAE_001 SAE_002 SAE_003 SAE_004 SAE_005 SAE_006 SAE_007 SDEX_001 SDEX_002 SDEX_003 SDEX_004 SDEX_005 SDEX_006 SDEX_007 SDEX_008 SDEX_009 SDEX_010 SEN_000 SEN_001 SEN_002 SEN_003 SEN_004 SEN_005 SEN_006 SEN_007 SEN_008 SEN_009 SEN_010 SEN_011 SEN_012 SEN_013 SEN_014 SEP10_CHAL_ACCOUNT_MISMATCH SEP10_CHAL_CLIENT_DOMAIN_DISCOVERY SEP10_CHAL_CLIENT_DOMAIN_SIGNING_KEY SEP10_CHAL_CLIENT_DOMAIN_UNEXPECTED SEP10_CHAL_CLIENT_DOMAIN_VALUE_MISMATCH SEP10_CHAL_EXPIRED SEP10_CHAL_INVALID_HOME_DOMAIN SEP10_CHAL_INVALID_NONCE SEP10_CHAL_INVALID_OPERATION SEP10_CHAL_INVALID_SEQUENCE SEP10_CHAL_INVALID_SERVER_ACCOUNT SEP10_CHAL_INVALID_SERVER_SIGNATURE SEP10_CHAL_INVALID_WEB_AUTH_DOMAIN SEP10_CHAL_INVALID_XDR SEP10_CHAL_MEMO_MISMATCH SEP10_CHAL_NOT_YET_VALID SEP10_CHAL_NO_OPERATIONS SEP10_CHAL_TIMEBOUNDS_INFINITE SEP10_CHAL_TIMEBOUNDS_MISSING SEP10_CLIENT_DOMAIN_SIGNER_MISSING SEP10_CLIENT_REQUEST_FAILED SEP10_INVALID_STATE SEP10_SIGNING_FAILED SEP1_001 SEP1_002 SEP1_003 SEP1_004 SEP1_005 SEP1_006 SEP1_007 SEP1_008 SEP41_TOKEN_001 SEP41_TOKEN_002 SEP41_TOKEN_003 SEP41_TOKEN_004 SEP41_TOKEN_005 SEP41_TOKEN_006 SEP41_TOKEN_007 SEP41_TOKEN_008 SEP41_TOKEN_009 SEP41_TOKEN_010 SEP41_TOKEN_011 SEP41_TOKEN_012 SEP41_TOKEN_013 SEP41_TOKEN_014 SEP41_TOKEN_015 SEP41_TOKEN_016 SEP41_TOKEN_017 SEP41_TOKEN_018 SEP41_TOKEN_019 SEP41_TOKEN_020 SEP45_AUTH_CLIENT_DOMAIN_SIGNER_MISSING SEP45_AUTH_EXPIRED SEP45_AUTH_HANDLER_FAILED SEP45_AUTH_HANDLER_MISSING SEP45_AUTH_INVALID_RETURNED_ENTRY SEP45_AUTH_INVALID_VALIDITY SEP45_CHAL_ACCOUNT_MISMATCH SEP45_CHAL_ARGUMENTS_MISMATCH SEP45_CHAL_CLIENT_DOMAIN_DISCOVERY SEP45_CHAL_CLIENT_DOMAIN_SIGNING_KEY SEP45_CHAL_CLIENT_DOMAIN_UNEXPECTED SEP45_CHAL_EMPTY_ENTRIES SEP45_CHAL_FAILED_TO_VERIFY_SERVER_SIGNATURE SEP45_CHAL_INVALID_ARGUMENTS SEP45_CHAL_INVALID_INVOCATION SEP45_CHAL_INVALID_ROLE SEP45_CHAL_INVALID_SERVER_SIGNATURE SEP45_CHAL_INVALID_XDR SEP45_CHAL_NO_MATCHING_SERVER_SIGNATURE SEP45_CHAL_SERVER_ENTRY_EXPIRED SEP45_CHAL_SERVER_SIGNATURE_NOT_VECTOR SEP45_CHAL_UNSUPPORTED_CREDENTIAL_TYPE SEP45_CLI_INVALID_STATE SEP45_CLI_REQUEST_FAILED SEP45_SIM_ENFORCEMENT_FAILED SEP45_SIM_INVALID_RESTORATION SEP45_SIM_RPC_FAILED SEP45_SIM_UNSAFE_FOOTPRINT SIG_DEL_001 SIG_DEL_002 SIG_DEL_003 SIG_HSX_001 SIG_HSX_002 SIG_HSX_003 SIG_HSX_004 SIG_HSX_005 SIG_HSX_006 SIG_HSX_007 SIG_HSX_008 SIG_HSX_009 SIG_LOC_001 SIG_LOC_002 SIG_LOC_003 SIG_LOC_004 SIG_LOC_005 SIG_LOC_006 SIG_LOC_007 SIG_LOC_008 SIG_PAT_001 SIG_PAT_002 SIG_PAT_003 SIG_PAT_004 SIG_PAT_005 SIG_PAT_006 SIG_SPL_001 SIG_SPL_002 SIG_SPL_003 SIG_SPL_004 SIG_SPL_005 SIG_SPL_006 SIG_SPL_007 SIG_SPL_008 SIG_SPL_009 SIG_SPL_010 SIG_SPL_011 SIG_SPL_012 SIM_000 SIM_001 SIM_002 SIM_003 SIM_004 SPNS_001 SPNS_002 STAS_001 STAS_002 STAS_003 STAS_004 STAS_005 STAS_006 STAS_007 STAS_008 STAS_009 STAS_010 STAS_011 STAS_012 STAS_013 STAS_014 STAS_015 STAS_016 STAS_017 STAS_018 STAS_019 STAS_020 STAS_021 STAS_022 STAS_023 STX_000 STX_001 STX_002 STX_003 STX_004 STX_005 STX_006 STX_007 STX_008 STX_009 STX_010 STX_011 SV_001 SV_002 SV_003 TOID_001 TOID_002 TOID_003 TOID_004 TOOL_FRDBOT_000 TOOL_FRDBOT_001 TOOL_FRDBOT_002 TTO_QKS_001 TTO_QKS_002 TTO_QKS_003 TTO_QKS_004 TTO_QKS_005 TTO_REC_001 TTO_REC_002 WEBAUTH_INCOMPLETE_CONFIGURATION WEBAUTH_INVALID_ACCOUNT WEBAUTH_INVALID_RESPONSE WEBAUTH_INVALID_TOKEN WEBAUTH_INVALID_TOKEN_PAYLOAD_TYPE WEBAUTH_MISSING_RPC WEBAUTH_NETWORK_MISMATCH WEBAUTH_OPTION_MISMATCH WEBAUTH_PROTOCOL_NOT_ADVERTISED WEBAUTH_RESPONSE_BODY_FAILED WEBAUTH_TIMEOUT WEBAUTH_TOKEN_CONTEXT_MISMATCH WEBAUTH_TOKEN_EXPIRED WEBAUTH_TRANSPORT WEBAUTH_UNSUPPORTED_ACCOUNT WFB_000 WFB_001 WFB_002 WFB_003 WFB_004 WFB_005
+stellar_colibri::event [enum] EventMuxedId EventType Segment
+stellar_colibri::event [function] decode_event_ledger is_event_id is_event_muxed_data is_included_in_filters is_ledger_close_meta_v1 is_ledger_close_meta_v2 ledger_events parse_events parse_events_from_ledger_close_meta sac_asset_name topics_match validate_rpc_topic_filter
+stellar_colibri::event [module] sac sep41
+stellar_colibri::event [struct] Approve Burn Clawback Event EventFilter EventId EventResponse EventSchema EventTemplate Mint ParsedEvent Sac SchemaField Sep41 SetAdmin SetAuthorized Transfer
+stellar_colibri::event [trait] AddressKind EventData Sep41EventData TokenEventData
+stellar_colibri::event [type_alias] EventExtensions TopicFilter
+stellar_colibri::event::AddressKind [function] is_account is_contract
+stellar_colibri::event::Approve [struct_field] amount from live_until_ledger spender
+stellar_colibri::event::Burn [struct_field] amount from
+stellar_colibri::event::Clawback [struct_field] amount from
+stellar_colibri::event::Event [function] from_event_response from_json matches topics value
+stellar_colibri::event::Event [struct_field] contract_id event_type id in_successful_contract_call ledger ledger_closed_at operation_index scval_topics scval_value transaction_index tx_hash
+stellar_colibri::event::EventData [function] scval_topics scval_value
+stellar_colibri::event::EventFilter [function] contract matches_contract_id matches_topics matches_type new of_type to_raw_event_filter topic
+stellar_colibri::event::EventFilter [struct_field] contract_ids event_type topics
+stellar_colibri::event::EventId [function] event_index from_parts new position toid
+stellar_colibri::event::EventId [trait_method] cmp fmt from_str serialize
+stellar_colibri::event::EventMuxedId [variant] Hash Id Text
+stellar_colibri::event::EventResponse [struct_field] contract_id event_type id in_successful_contract_call ledger ledger_closed_at operation_index topic transaction_index tx_hash value
+stellar_colibri::event::EventResponse [trait_method] serialize
+stellar_colibri::event::EventSchema [function] from_event from_event_response is new prefix strict to_topic_filter topic try_from_event try_from_event_response
+stellar_colibri::event::EventSchema [struct_field] name topics value wire_types
+stellar_colibri::event::EventTemplate [function] get get_as get_raw
+stellar_colibri::event::EventType [trait_method] from_str serialize
+stellar_colibri::event::EventType [variant] Contract System
+stellar_colibri::event::Mint [struct_field] amount to to_muxed_id
+stellar_colibri::event::ParsedEvent [struct_field] contract_id data event_type in_successful_contract_call topics
+stellar_colibri::event::Sac [function] asset from_event is schema to_topic_filter try_from_event
+stellar_colibri::event::Sac [struct_field] asset_name data
+stellar_colibri::event::SchemaField [function] any new or
+stellar_colibri::event::SchemaField [struct_field] alternate_types name primary
+stellar_colibri::event::Segment [function] comparison_error
+stellar_colibri::event::Segment [variant] Any Exact Rest
+stellar_colibri::event::Sep41 [function] decode_extensions extensions from_event is schema to_topic_filter try_from_event
+stellar_colibri::event::Sep41 [struct_field] data
+stellar_colibri::event::Sep41EventData [assoc_const] EXTENSION_ERROR
+stellar_colibri::event::SetAdmin [struct_field] admin new_admin
+stellar_colibri::event::SetAuthorized [struct_field] account authorize
+stellar_colibri::event::TokenEventData [function] decode schema
+stellar_colibri::event::Transfer [struct_field] amount from to to_muxed_id
+stellar_colibri::event::sac [type_alias] ApproveEvent BurnEvent ClawbackEvent MintEvent SetAdminEvent SetAuthorizedEvent TransferEvent
+stellar_colibri::event::sep41 [constant] VERSION
+stellar_colibri::event::sep41 [type_alias] ApproveEvent BurnEvent ClawbackEvent MintEvent TransferEvent
+stellar_colibri::friendbot [function] initialize_with_friendbot
+stellar_colibri::friendbot [struct] Friendbot Propagation
+stellar_colibri::friendbot::Friendbot [function] from_network fund initialize new with_rpc
+stellar_colibri::friendbot::Friendbot [struct_field] propagation
+stellar_colibri::friendbot::Propagation [struct_field] poll_interval timeout
+stellar_colibri::helpers [function] asset_contract_id calculate_contract_id derive_contract_id drop_non_printable generate_random_salt is_bounded is_non_blank is_truthy non_blank normalize_binary_data require validate_array
+stellar_colibri::helpers [struct] BoundedArray
+stellar_colibri::helpers::BoundedArray [function] into_inner
+stellar_colibri::http [constant] JSON LIMIT STATUS TIMEOUT TRANSPORT
+stellar_colibri::http [external] HeaderMap Method Url header
+stellar_colibri::http [struct] HttpClient Request Response
+stellar_colibri::http [trait] Transport
+stellar_colibri::http::HttpClient [function] new send with_transport
+stellar_colibri::http::Request [function] get post_json
+stellar_colibri::http::Request [struct_field] body headers max_bytes method timeout url
+stellar_colibri::http::Response [function] json new require_success
+stellar_colibri::http::Response [struct_field] body headers status status_text
+stellar_colibri::http::Transport [function] send
+stellar_colibri::identicon [enum] Format
+stellar_colibri::identicon [function] encode_png generate_identicon identicon_svg
+stellar_colibri::identicon [struct] Color Identicon IdenticonOptions
+stellar_colibri::identicon [type_alias] Matrix
+stellar_colibri::identicon::Color [function] rgb
+stellar_colibri::identicon::Color [struct_field] b g r
+stellar_colibri::identicon::Color [trait_method] serialize
+stellar_colibri::identicon::Format [variant] Png Svg
+stellar_colibri::identicon::Identicon [function] color data_url_from_json hue matrix new public_key to_data_url to_png to_svg
+stellar_colibri::identicon::Identicon [trait_method] serialize
+stellar_colibri::identicon::IdenticonOptions [struct_field] background padding saturation size value
+stellar_colibri::interface [enum] Requirement TypeKind
+stellar_colibri::interface [function] inspect_standards normalize
+stellar_colibri::interface [module] standards
+stellar_colibri::interface [struct] ClaimInspection Difference Function FunctionMismatch Interface InterfaceAnalysis Parameter StandardIdentity StandardInspection StandardProvider TypeId TypeMismatch UserType
+stellar_colibri::interface::ClaimInspection [struct_field] declarations declared
+stellar_colibri::interface::ClaimInspection [trait_method] serialize
+stellar_colibri::interface::Difference [struct_field] actual expected path
+stellar_colibri::interface::Difference [trait_method] serialize
+stellar_colibri::interface::Function [function] input new output
+stellar_colibri::interface::Function [struct_field] inputs name outputs
+stellar_colibri::interface::Function [trait_method] serialize
+stellar_colibri::interface::FunctionMismatch [struct_field] differences name
+stellar_colibri::interface::FunctionMismatch [trait_method] serialize
+stellar_colibri::interface::Interface [function] new with_types
+stellar_colibri::interface::Interface [struct_field] functions id name types
+stellar_colibri::interface::Interface [trait_method] serialize
+stellar_colibri::interface::InterfaceAnalysis [struct_field] additional_functions additional_types incompatible_functions incompatible_types matches missing_functions missing_types
+stellar_colibri::interface::InterfaceAnalysis [trait_method] serialize
+stellar_colibri::interface::Parameter [struct_field] name requirement
+stellar_colibri::interface::Parameter [trait_method] serialize
+stellar_colibri::interface::Requirement [function] variable
+stellar_colibri::interface::Requirement [trait_method] serialize
+stellar_colibri::interface::Requirement [variant] Exact Variable
+stellar_colibri::interface::StandardIdentity [struct_field] interface_id interface_name sep version
+stellar_colibri::interface::StandardIdentity [trait_method] serialize
+stellar_colibri::interface::StandardInspection [struct_field] claim interface standard
+stellar_colibri::interface::StandardInspection [trait_method] serialize
+stellar_colibri::interface::StandardProvider [function] new
+stellar_colibri::interface::StandardProvider [struct_field] interface sep version
+stellar_colibri::interface::StandardProvider [trait_method] serialize
+stellar_colibri::interface::TypeId [struct_field] kind name
+stellar_colibri::interface::TypeId [trait_method] serialize
+stellar_colibri::interface::TypeKind [trait_method] serialize
+stellar_colibri::interface::TypeKind [variant] Enum ErrorEnum Struct Union
+stellar_colibri::interface::TypeMismatch [struct_field] differences id
+stellar_colibri::interface::TypeMismatch [trait_method] serialize
+stellar_colibri::interface::UserType [function] enumeration from_entry id structure union
+stellar_colibri::interface::UserType [struct_field] definition kind name
+stellar_colibri::interface::UserType [trait_method] serialize
+stellar_colibri::interface::standards [static] SEP40 SEP41 SEP44 SEP50 SEP56 SEP57
+stellar_colibri::interface::standards [struct] Catalog Sep57Catalog Sep57Interfaces Sep57Minimum
+stellar_colibri::interface::standards::Catalog [function] latest version versions
+stellar_colibri::interface::standards::Catalog [trait_method] serialize
+stellar_colibri::interface::standards::Sep57Catalog [struct_field] minimum reference
+stellar_colibri::interface::standards::Sep57Interfaces [struct_field] claim_issuer claim_topics_and_issuers compliance identity_claims identity_registry_storage identity_verifier rwa_token
+stellar_colibri::interface::standards::Sep57Minimum [struct_field] compliance identity_verifier
+stellar_colibri::ledger [module] keys
+stellar_colibri::ledger [struct] AccountFlagsView AccountThresholds Entry LedgerEntries Observation QueryResult ResolvedContractExecutable TrustlineFlagsView
+stellar_colibri::ledger [trait] TypedLedgerKey
+stellar_colibri::ledger::AccountFlagsView [struct_field] auth_clawback_enabled auth_immutable auth_required auth_revocable value
+stellar_colibri::ledger::AccountThresholds [struct_field] high low master_weight medium
+stellar_colibri::ledger::Entry [function] clawback_enabled constant_product cost_inputs decode flags instance liabilities parsed_key parsed_value passive storage thresholds try_map
+stellar_colibri::ledger::Entry [struct_field] key observation value
+stellar_colibri::ledger::LedgerEntries [function] account claimable_balance config_setting contract_code contract_code_for contract_data contract_instance data from_rpc get get_many liquidity_pool new offer query_many require resolve_contract_executable resolve_external_reference rpc trustline
+stellar_colibri::ledger::Observation [struct_field] last_modified_ledger_seq live_until_ledger_seq observed_at_ledger
+stellar_colibri::ledger::Observation [trait_method] serialize
+stellar_colibri::ledger::QueryResult [struct_field] entries latest_ledger
+stellar_colibri::ledger::ResolvedContractExecutable [struct_field] contract_id executable instance reference resolved_wasm_hash
+stellar_colibri::ledger::TrustlineFlagsView [struct_field] authorized authorized_to_maintain_liabilities clawback_enabled value
+stellar_colibri::ledger::TypedLedgerKey [assoc_type] Value
+stellar_colibri::ledger::TypedLedgerKey [function] extract
+stellar_colibri::ledger::keys [function] account claimable_balance config_setting contract_code contract_data contract_instance data external_reference hash_bytes hash_ledger_key liquidity_pool offer parse_account parse_balance parse_contract parse_hash parse_offer_id parse_pool parse_setting trustline ttl ttl_from_hash ttl_from_strkey
+stellar_colibri::ledger_parser [function] decode_envelope decode_metadata decode_metadata_base64 decode_operation match_transaction_envelopes operation_body operation_type transaction_envelopes
+stellar_colibri::ledger_parser [struct] Ledger LedgerOperation LedgerTransaction RpcLedgerEntry
+stellar_colibri::ledger_parser [type_alias] Operation Transaction
+stellar_colibri::ledger_parser::Ledger [function] closed_at fee_pool from_bytes from_entry from_json from_native get_transaction hash header header_entry ledger_close_time meta previous_ledger_hash protocol_version sequence to_json total_coins transaction_count transactions version
+stellar_colibri::ledger_parser::LedgerOperation [function] body decimal_body from_xdr operation_type parent_transaction source_account to_json to_operation
+stellar_colibri::ledger_parser::LedgerOperation [struct_field] index
+stellar_colibri::ledger_parser::LedgerTransaction [function] fee fee_source from_meta from_meta_with_envelope from_parts get_operation has_envelope hash operation_count operations parent_ledger result_code sequence source_account successful to_envelope to_json
+stellar_colibri::ledger_parser::LedgerTransaction [struct_field] index meta result
+stellar_colibri::ledger_parser::RpcLedgerEntry [struct_field] hash header_xdr ledger_close_time metadata_xdr sequence
+stellar_colibri::ledger_parser::RpcLedgerEntry [trait_method] serialize
+stellar_colibri::markets [constant] CONSTANT_PRODUCT_FEE
+stellar_colibri::markets [function] offer_id_from_number
+stellar_colibri::markets [struct] NativeLiquidityPool Ownership PoolPosition PoolPriceBounds SDEX Sdex StellarPrice
+stellar_colibri::markets [trait] PriceInput
+stellar_colibri::markets [type_alias] PoolAssetAmount
+stellar_colibri::markets::NativeLiquidityPool [function] asset_a asset_b change_trust change_trust_operation deposit deposit_by_asset deposit_operation from_network get_position get_state get_trustline new pool_id pool_share_asset price_bounds trustline_asset with_plugin withdraw withdraw_by_asset withdraw_operation
+stellar_colibri::markets::NativeLiquidityPool [struct_field] transaction_pipe
+stellar_colibri::markets::Ownership [struct_field] shares total_shares
+stellar_colibri::markets::PoolPosition [struct_field] observed_at_ledger ownership pool trustline
+stellar_colibri::markets::PoolPriceBounds [function] invert new
+stellar_colibri::markets::PoolPriceBounds [struct_field] max_price min_price
+stellar_colibri::markets::PriceInput [function] price
+stellar_colibri::markets::SDEX [function] buy cancel_offer create_buy_offer create_passive_sell_offer create_sell_offer get_offer new passive_sell sell update_buy update_buy_offer update_sell update_sell_offer with_plugin
+stellar_colibri::markets::SDEX [struct_field] transaction_pipe
+stellar_colibri::markets::Sdex [function] buy cancel_offer create_buy_offer create_passive_sell_offer create_sell_offer get_offer new passive_sell sell update_buy update_buy_offer update_sell update_sell_offer with_plugin
+stellar_colibri::markets::Sdex [struct_field] transaction_pipe
+stellar_colibri::markets::StellarPrice [function] denominator describe from_amounts from_decimal invert new numerator ratio
+stellar_colibri::markets::StellarPrice [trait_method] cmp fmt from_str
+stellar_colibri::memoize [struct] Memoize MemoizePolicy
+stellar_colibri::memoize::Memoize [function] clear get get_with invalidate is_empty len new with_clock
+stellar_colibri::memoize::MemoizePolicy [function] disabled expires_after
+stellar_colibri::memoize::MemoizePolicy [struct_field] cache_rejected enabled evict_on_expiry ttl
+stellar_colibri::network [constant] FUTURENET MAINNET TESTNET
+stellar_colibri::network [enum] NetworkType
+stellar_colibri::network [struct] Endpoints NetworkConfig
+stellar_colibri::network::Endpoints [struct_field] allow_http archive_rpc_url friendbot_url horizon_url rpc_url
+stellar_colibri::network::Endpoints [trait_method] serialize
+stellar_colibri::network::NetworkConfig [function] allow_http archive_rpc_url custom endpoints friendbot_url from_json from_parts futurenet horizon_url is_custom is_futurenet is_mainnet is_testnet kind mainnet network_id passphrase require_rpc_url rpc_url set_allow_http set_archive_rpc_url set_friendbot_url set_horizon_url set_rpc_url testnet validate_endpoint with_endpoints
+stellar_colibri::network::NetworkConfig [trait_method] serialize
+stellar_colibri::network::NetworkType [trait_method] serialize
+stellar_colibri::network::NetworkType [variant] Custom Futurenet Mainnet Testnet
+stellar_colibri::pipelines [constant] CLASSIC_TRANSACTION_INPUT_STEP_ID CLASSIC_TRANSACTION_PIPELINE_ID FEE_BUMP_INPUT_STEP_ID FEE_BUMP_PIPELINE_ID INVOKE_CONTRACT_INPUT_STEP_ID INVOKE_CONTRACT_PIPELINE_ID READ_FROM_CONTRACT_PIPELINE_ID
+stellar_colibri::pipelines [enum] Observation
+stellar_colibri::pipelines [function] domain_error run_resources
+stellar_colibri::pipelines [module] connectors
+stellar_colibri::pipelines [struct] ClassicSteps FeeBumpSteps InvokeSteps Pipeline PipelineEvent PipelineState ReadFromContractInput ReadSteps Stage TransactionCleanup TransactionConfig TransactionInput
+stellar_colibri::pipelines [trait] Graph PipelineObserver StepError TransactionPlugin
+stellar_colibri::pipelines [type_alias] ClassicTransactionInput ClassicTransactionPipeline FeeBumpPipeline InvokeContractInput InvokeContractPipeline PipelineContext ReadFromContractPipeline
+stellar_colibri::pipelines::ClassicSteps [struct_field] build_to_requirements build_transaction envelope_signing_requirements input input_to_build parse_classic_transaction_outcome requirements_to_sign send_transaction sign_envelope sign_to_send
+stellar_colibri::pipelines::FeeBumpSteps [struct_field] envelope_signing_requirements input requirements_to_sign sign_envelope wrap_fee_bump wrap_to_requirements
+stellar_colibri::pipelines::Graph [assoc_const] MISSING NAME NO_RPC UNEXPECTED
+stellar_colibri::pipelines::InvokeSteps [struct_field] assemble_for_enforcement assemble_to_requirements assemble_transaction build_to_simulate build_transaction enforce_simulation enforce_to_assemble envelope_signing_requirements input input_to_build prepared_to_enforce requirements_to_sign send_transaction sign_auth_entries sign_auth_to_enforcement sign_envelope sign_to_send simulate_to_sign_auth simulate_transaction
+stellar_colibri::pipelines::Observation [variant] Cancelled Failed Started Succeeded
+stellar_colibri::pipelines::Pipeline [function] client context convee from_network graph id new observe plugins run run_with with_plugin with_shared_plugin without_plugin
+stellar_colibri::pipelines::Pipeline [struct_field] steps
+stellar_colibri::pipelines::PipelineEvent [struct_field] context observation stage
+stellar_colibri::pipelines::PipelineObserver [function] capture_inputs id observe
+stellar_colibri::pipelines::PipelineState [function] plugins
+stellar_colibri::pipelines::PipelineState [struct_field] client pipeline
+stellar_colibri::pipelines::ReadFromContractInput [function] new source
+stellar_colibri::pipelines::ReadFromContractInput [struct_field] operations
+stellar_colibri::pipelines::ReadSteps [struct_field] build_to_simulate build_transaction input simulate_to_retval simulate_transaction
+stellar_colibri::pipelines::Stage [function] id new run_with
+stellar_colibri::pipelines::StepError [function] into_colibri
+stellar_colibri::pipelines::TransactionCleanup [struct_field] failures
+stellar_colibri::pipelines::TransactionConfig [function] extra_signer fee from_account memo new operation operation_source operations resources sequence signed_by timeout with_authorizations with_signers
+stellar_colibri::pipelines::TransactionConfig [struct_field] auth preconditions send signers simulation source
+stellar_colibri::pipelines::TransactionInput [function] builder
+stellar_colibri::pipelines::TransactionInput [struct_field] config operations
+stellar_colibri::pipelines::TransactionPlugin [function] after_send before_send finally id input simulation_error
+stellar_colibri::pipelines::connectors [constant] RESTORE_REQUIRED
+stellar_colibri::pipelines::connectors [function] authorized_operation build_to_simulate enforce_to_assemble fee_to_sign fee_to_wrap input_to_build prepared_to_enforce read_to_build required requirements_to_sign sign_auth_to_assemble sign_auth_to_enforcement sign_to_send simulate_to_retval simulate_to_sign_auth
+stellar_colibri::pipelines::connectors [struct] RestoreRequired
+stellar_colibri::pipelines::connectors::RestoreRequired [trait_method] fmt
+stellar_colibri::plugins [constant] CHANNEL_ACCOUNTS_PLUGIN_ID CHANNEL_ACCOUNTS_PLUGIN_TARGETS CNC_CAPACITY CNC_CONFIG CONTRACT_ERROR_MATCHER_PLUGIN_ID CONTRACT_ERROR_MATCHER_PLUGIN_TARGET FEE_BUMP_PLUGIN_ID FEE_BUMP_PLUGIN_TARGET MAX_CHANNELS_PER_TRANSACTION SEP29_MEMO_REQUIRED_DATA_NAME SEP29_PLUGIN_ID SEP29_PLUGIN_TARGET
+stellar_colibri::plugins [enum] ChannelTarget MatchStrategy
+stellar_colibri::plugins [function] check_memo_on_network check_memo_required check_memo_xdr extract_contract_error_map extract_contract_error_map_from_wasm memo_destinations resolve_close_signers sponsor_can_sign transaction_memo
+stellar_colibri::plugins [module] channel
+stellar_colibri::plugins [struct] ChannelAccounts ChannelAccountsPlugin ChannelLease ChannelLimits ChannelPlan ChannelPool ChannelProxySigner ChannelStats ContractErrorMatcher ErrorMatcher FeeBumpConfig FeeBumpInput FeeBumpPlugin KnownContractError KnownContractErrorMatch MemoDestination Sep29Plugin
+stellar_colibri::plugins [type_alias] ContractErrorMap
+stellar_colibri::plugins::ChannelAccounts [function] close close_with_concurrency open plan
+stellar_colibri::plugins::ChannelAccounts [struct_field] pipeline
+stellar_colibri::plugins::ChannelAccountsPlugin [function] channels new register_channels target targets with_pool
+stellar_colibri::plugins::ChannelAccountsPlugin [struct_field] pool
+stellar_colibri::plugins::ChannelLease [function] channel run_id
+stellar_colibri::plugins::ChannelLimits [struct_field] concurrency max_pending
+stellar_colibri::plugins::ChannelPlan [struct_field] channels input
+stellar_colibri::plugins::ChannelPool [function] acquire allocation channels new register stats with_limits
+stellar_colibri::plugins::ChannelProxySigner [function] new
+stellar_colibri::plugins::ChannelStats [struct_field] active total waiting
+stellar_colibri::plugins::ChannelTarget [variant] Classic Invoke
+stellar_colibri::plugins::ContractErrorMatcher [function] find map_error new ordered
+stellar_colibri::plugins::ContractErrorMatcher [struct_field] matchers
+stellar_colibri::plugins::ErrorMatcher [struct_field] errors strategy
+stellar_colibri::plugins::FeeBumpConfig [function] new signed_by
+stellar_colibri::plugins::FeeBumpConfig [struct_field] base_fee signers source
+stellar_colibri::plugins::FeeBumpInput [struct_field] config transaction
+stellar_colibri::plugins::FeeBumpPlugin [function] new pipeline signed_by wrap
+stellar_colibri::plugins::FeeBumpPlugin [struct_field] config steps
+stellar_colibri::plugins::KnownContractError [function] new
+stellar_colibri::plugins::KnownContractError [struct_field] category details message name
+stellar_colibri::plugins::KnownContractError [trait_method] serialize
+stellar_colibri::plugins::KnownContractErrorMatch [struct_field] code contract_id definition event_index issued_from matcher_index strategy
+stellar_colibri::plugins::MatchStrategy [function] name
+stellar_colibri::plugins::MatchStrategy [variant] Any Contract IssuedFrom
+stellar_colibri::plugins::MemoDestination [struct_field] destination operation_index
+stellar_colibri::plugins::channel [constant] CHANNEL_ACCOUNTS_PLUGIN_ID CHANNEL_ACCOUNTS_PLUGIN_TARGETS CNC_CAPACITY CNC_CONFIG MAX_CHANNELS_PER_TRANSACTION
+stellar_colibri::plugins::channel [enum] ChannelTarget
+stellar_colibri::plugins::channel [function] resolve_close_signers sponsor_can_sign
+stellar_colibri::plugins::channel [struct] ChannelAccounts ChannelAccountsPlugin ChannelLease ChannelLimits ChannelPlan ChannelPool ChannelProxySigner ChannelStats
+stellar_colibri::plugins::channel::ChannelAccounts [function] close close_with_concurrency open plan
+stellar_colibri::plugins::channel::ChannelAccounts [struct_field] pipeline
+stellar_colibri::plugins::channel::ChannelAccountsPlugin [function] channels new register_channels target targets with_pool
+stellar_colibri::plugins::channel::ChannelAccountsPlugin [struct_field] pool
+stellar_colibri::plugins::channel::ChannelLease [function] channel run_id
+stellar_colibri::plugins::channel::ChannelLimits [struct_field] concurrency max_pending
+stellar_colibri::plugins::channel::ChannelPlan [struct_field] channels input
+stellar_colibri::plugins::channel::ChannelPool [function] acquire allocation channels new register stats with_limits
+stellar_colibri::plugins::channel::ChannelProxySigner [function] new
+stellar_colibri::plugins::channel::ChannelStats [struct_field] active total waiting
+stellar_colibri::plugins::channel::ChannelTarget [variant] Classic Invoke
+stellar_colibri::predicates [function] all_of and any_of at_or_after before before_absolute_time before_relative_time between claim claimant decode_predicate ledger_seconds not or parse_predicate_seconds unconditional validate_predicate
+stellar_colibri::processes [enum] AuthMode DiagnosticKind ErrorSource Issuer LedgerValidity SendTransactionStatus TransactionStatus
+stellar_colibri::processes [function] assemble_for_enforcement assemble_transaction build_transaction contract_error_code enforce_simulation envelope_signing_requirements get_contract_id_from_meta get_wasm_hash_from_meta parse_classic_transaction_outcome parse_failed_simulation parse_simulation reconcile_transaction send_transaction sign_auth_entries sign_envelope simulate_transaction wrap_fee_bump
+stellar_colibri::processes [struct] AuthOptions ClassicOperationOutcome ClassicOutcome ContractErrorFrame EnvelopeRequirement FailedSimulation FailedSubmission FunctionCall RestorePreamble SendOptions Simulation SimulationDiagnostic SimulationOptions SimulationResult SimulationStateChange Submission SurfacedError TransactionResponse
+stellar_colibri::processes::AuthMode [trait_method] serialize
+stellar_colibri::processes::AuthMode [variant] Enforce Record RecordAllowNonroot
+stellar_colibri::processes::AuthOptions [struct_field] remove_unsigned validity
+stellar_colibri::processes::ClassicOperationOutcome [struct_field] index operation result
+stellar_colibri::processes::ClassicOutcome [struct_field] fee_charged operations submission
+stellar_colibri::processes::ContractErrorFrame [struct_field] code contract_id data event_index issued_from successful
+stellar_colibri::processes::DiagnosticKind [variant] ContractError Diagnostic FunctionCall
+stellar_colibri::processes::EnvelopeRequirement [struct_field] address threshold
+stellar_colibri::processes::ErrorSource [trait_method] serialize
+stellar_colibri::processes::ErrorSource [variant] DiagnosticEvent SimulationErrorString
+stellar_colibri::processes::FailedSimulation [function] existing_asset_contract from_error from_events into_error
+stellar_colibri::processes::FailedSimulation [struct_field] contract_error contract_error_stack diagnostic_events message response root_invocation
+stellar_colibri::processes::FailedSimulation [trait_method] fmt
+stellar_colibri::processes::FailedSubmission [function] from_error
+stellar_colibri::processes::FailedSubmission [struct_field] diagnostic_events envelope failure hash response result result_meta
+stellar_colibri::processes::FailedSubmission [trait_method] fmt
+stellar_colibri::processes::FunctionCall [struct_field] contract_id function_name
+stellar_colibri::processes::Issuer [trait_method] serialize
+stellar_colibri::processes::Issuer [variant] RootInvocation SubInvocation
+stellar_colibri::processes::LedgerValidity [function] resolve
+stellar_colibri::processes::LedgerValidity [variant] Ledgers Seconds Until
+stellar_colibri::processes::RestorePreamble [struct_field] min_resource_fee transaction_data
+stellar_colibri::processes::SendOptions [function] validate
+stellar_colibri::processes::SendOptions [struct_field] timeout use_transaction_timeout wait_interval
+stellar_colibri::processes::SendTransactionStatus [function] from_response
+stellar_colibri::processes::SendTransactionStatus [trait_method] serialize
+stellar_colibri::processes::SendTransactionStatus [variant] Duplicate Error Pending TryAgainLater
+stellar_colibri::processes::Simulation [function] auth needs_restore return_value
+stellar_colibri::processes::Simulation [struct_field] events latest_ledger min_resource_fee raw restore_preamble result state_changes transaction_data
+stellar_colibri::processes::SimulationDiagnostic [struct_field] contract_id data index kind successful topics
+stellar_colibri::processes::SimulationOptions [struct_field] auth_mode instruction_leeway use_upgraded_auth
+stellar_colibri::processes::SimulationResult [struct_field] auth retval
+stellar_colibri::processes::SimulationStateChange [struct_field] after before key kind
+stellar_colibri::processes::Submission [function] classic_outcome contract_id decode_as decode_with from_rpc wasm_hash
+stellar_colibri::processes::Submission [struct_field] created_at hash ledger response return_value
+stellar_colibri::processes::SurfacedError [struct_field] code matching_event_indexes source
+stellar_colibri::processes::TransactionResponse [struct_field] contract_events diagnostic_events envelope_xdr raw result_meta_xdr result_xdr transaction_events
+stellar_colibri::processes::TransactionStatus [variant] Failed NotFound Success
+stellar_colibri::resources [enum] Adjustment ResourceChange
+stellar_colibri::resources [function] apply_resource_config calculate_resource_padding get_network_resource_settings
+stellar_colibri::resources [struct] FeeBreakdown FeeRates NetworkResourceSettings ResourceLimits ResourcePaddingCalculation ResourcePaddingRequest TransactionResources
+stellar_colibri::resources::Adjustment [function] amount
+stellar_colibri::resources::Adjustment [variant] Amount Percent
+stellar_colibri::resources::FeeBreakdown [struct_field] non_refundable_fee refundable_fee resource_fee
+stellar_colibri::resources::FeeRates [struct_field] per_disk_read_kb per_instruction_increment per_write_kb
+stellar_colibri::resources::NetworkResourceSettings [struct_field] fees latest_ledger limits network_passphrase protocol_version
+stellar_colibri::resources::ResourceChange [function] resolve
+stellar_colibri::resources::ResourceChange [variant] Keep Override Pad
+stellar_colibri::resources::ResourceLimits [struct_field] disk_read_bytes footprint_entries instructions memory_bytes write_bytes
+stellar_colibri::resources::ResourcePaddingCalculation [struct_field] breakdown network_passphrase padding protocol_version settings_ledger simulation_data_xdr simulation_ledger
+stellar_colibri::resources::ResourcePaddingRequest [function] from_json
+stellar_colibri::resources::ResourcePaddingRequest [struct_field] disk_read_bytes instructions refundable_fee write_bytes
+stellar_colibri::resources::TransactionResources [function] apply from_json
+stellar_colibri::resources::TransactionResources [struct_field] disk_read_bytes instructions resource_fee write_bytes
+stellar_colibri::rpc [constant] PROTOCOL SERVER
+stellar_colibri::rpc [function] decode with_archive_read_retries
+stellar_colibri::rpc [struct] Health HttpRpc LatestLedger NetworkInfo RpcClient
+stellar_colibri::rpc [trait] RpcTransport
+stellar_colibri::rpc::Health [struct_field] latest_ledger ledger_retention_window oldest_ledger status
+stellar_colibri::rpc::HttpRpc [function] new
+stellar_colibri::rpc::HttpRpc [struct_field] headers max_bytes timeout
+stellar_colibri::rpc::LatestLedger [struct_field] close_time id protocol_version sequence
+stellar_colibri::rpc::NetworkInfo [struct_field] friendbot_url passphrase protocol_version
+stellar_colibri::rpc::RpcClient [function] call get_transaction health latest_ledger network new request simulate with_transport
+stellar_colibri::rpc::RpcTransport [function] request
+stellar_colibri::sep1 [constant] MAX_FILE_SIZE
+stellar_colibri::sep1 [enum] AnchorAssetType CurrencyStatus
+stellar_colibri::sep1 [function] parse_error stellar_toml_url
+stellar_colibri::sep1 [struct] Currency Documentation Principal Sep10Config Sep10Endpoint Sep45Config Sep45Endpoint StellarToml StellarTomlData StellarTomlOptions Validator WebAuthDiscoveryConfig
+stellar_colibri::sep1::AnchorAssetType [trait_method] serialize
+stellar_colibri::sep1::AnchorAssetType [variant] Bond Commodity Crypto Fiat Nft Other RealEstate Stock Unknown
+stellar_colibri::sep1::Currency [struct_field] anchor_asset anchor_asset_type approval_criteria approval_server attestation_of_reserve code code_template collateral_address_messages collateral_address_signatures collateral_addresses conditions contract desc display_decimals fixed_number image is_asset_anchored is_unlimited issuer max_number name redemption_instructions regulated status toml
+stellar_colibri::sep1::CurrencyStatus [trait_method] serialize
+stellar_colibri::sep1::CurrencyStatus [variant] Dead Live Private Test Unknown
+stellar_colibri::sep1::Documentation [struct_field] org_dba org_description org_github org_keybase org_license_number org_license_type org_licensing_authority org_logo org_name org_official_email org_phone_number org_phone_number_attestation org_physical_address org_physical_address_attestation org_support_email org_twitter org_url
+stellar_colibri::sep1::Principal [struct_field] email github id_photo_hash keybase name telegram twitter verification_photo_hash
+stellar_colibri::sep1::Sep10Config [struct_field] network_passphrase signing_key web_auth_endpoint
+stellar_colibri::sep1::Sep10Config [trait_method] serialize
+stellar_colibri::sep1::Sep10Endpoint [struct_field] endpoint
+stellar_colibri::sep1::Sep10Endpoint [trait_method] serialize
+stellar_colibri::sep1::Sep45Config [struct_field] contract_id network_passphrase signing_key web_auth_endpoint
+stellar_colibri::sep1::Sep45Config [trait_method] serialize
+stellar_colibri::sep1::Sep45Endpoint [struct_field] contract_id endpoint
+stellar_colibri::sep1::Sep45Endpoint [trait_method] serialize
+stellar_colibri::sep1::StellarToml [function] currencies_by_status domain fetch find_currencies_by_template find_currency from_domain from_string has_federation has_transfer_server has_transfer_server_sep24 has_web_auth has_web_auth_for_contracts parse_with raw sep10_config sep45_config validate web_auth_config
+stellar_colibri::sep1::StellarToml [trait_method] from_str
+stellar_colibri::sep1::StellarTomlData [struct_field] accounts anchor_quote_server auth_server currencies direct_payment_server documentation federation_server horizon_url kyc_server network_passphrase principals signing_key transfer_server transfer_server_sep24 uri_request_signing_key validators version web_auth_contract_id web_auth_endpoint web_auth_for_contracts_endpoint
+stellar_colibri::sep1::StellarTomlOptions [struct_field] allow_http timeout validate
+stellar_colibri::sep1::Validator [struct_field] alias display_name history host public_key
+stellar_colibri::sep1::WebAuthDiscoveryConfig [struct_field] home_domain network_passphrase sep10 sep45 signing_key
+stellar_colibri::sep1::WebAuthDiscoveryConfig [trait_method] serialize
+stellar_colibri::signer [external] SigningKey
+stellar_colibri::signer [function] append_signature hint message_hash signatures transaction_hash verify_decorated verify_message verify_signature
+stellar_colibri::signer [struct] DelegatedSigner Ed25519SignedPayloadSigner ExternalRawSigner HashXSigner LocalSigner PreAuthorizedTransactionSigner Signers
+stellar_colibri::signer [trait] AuthEntrySigner EnvelopeSigner KeypairSigner MessageSigner PreAuthTransactionSigner RawSigner SignableTransaction Targeted
+stellar_colibri::signer::AuthEntrySigner [function] sign_auth_entry
+stellar_colibri::signer::DelegatedSigner [function] address nested_delegates new prepare with_delegates with_signer
+stellar_colibri::signer::Ed25519SignedPayloadSigner [function] add_target for_transaction from_payload payload public_key remove_target sign sign_transaction_xdr targets
+stellar_colibri::signer::EnvelopeSigner [function] sign_transaction signer_key try_signer_key
+stellar_colibri::signer::ExternalRawSigner [function] new
+stellar_colibri::signer::HashXSigner [function] add_target destroy from_preimage generate_random hash hide_preimage preimage remove_target sign sign_transaction_xdr targets with_rng
+stellar_colibri::signer::LocalSigner [function] add_target address authorize_entry destroy from_keypair from_secret from_seed generate_random hide_secret is_destroyed public_key remove_target secret_key sign sign_envelope sign_message sign_transaction_xdr signer_key signs_for targets verify_message verify_signature
+stellar_colibri::signer::LocalSigner [trait_method] serialize
+stellar_colibri::signer::MessageSigner [function] public_key sign_message
+stellar_colibri::signer::PreAuthTransactionSigner [function] authorizes_transaction signer_key try_signer_key
+stellar_colibri::signer::PreAuthorizedTransactionSigner [function] add_target authorizes from_hash from_key from_transaction hash remove_target targets
+stellar_colibri::signer::RawSigner [function] sign_bytes signing_account
+stellar_colibri::signer::SignableTransaction [function] digest envelope_xdr signed_with
+stellar_colibri::signer::Signers [function] with_auth with_envelope with_keypair with_preauthorization
+stellar_colibri::signer::Signers [struct_field] auth envelopes preauthorized
+stellar_colibri::signer::Targeted [function] signs_for try_signs_for
+stellar_colibri::spec [enum] InvalidSepClaimReason StructFields
+stellar_colibri::spec [function] custom_sections decode_section enum_name map normalized_entry option result tuple type_name user_type vector
+stellar_colibri::spec [struct] BoundValue Codec ContractError ContractMetadata InvalidSepClaim MetadataEntry MetadataSection SepClaim SepClaimAnalysis Spec
+stellar_colibri::spec::BoundValue [function] identity into_raw raw to_base64 to_hex to_xdr
+stellar_colibri::spec::Codec [function] accept bind bind_native decode encode from_scval from_xdr identity ty validate with_struct_fields
+stellar_colibri::spec::ContractError [struct_field] code doc enum_name name
+stellar_colibri::spec::ContractError [trait_method] serialize
+stellar_colibri::spec::ContractMetadata [function] from_wasm sep_claims
+stellar_colibri::spec::ContractMetadata [struct_field] entries sections
+stellar_colibri::spec::ContractMetadata [trait_method] serialize
+stellar_colibri::spec::InvalidSepClaim [struct_field] metadata reason value value_index
+stellar_colibri::spec::InvalidSepClaim [trait_method] serialize
+stellar_colibri::spec::InvalidSepClaimReason [trait_method] serialize
+stellar_colibri::spec::InvalidSepClaimReason [variant] Empty InvalidIdentifier UnsafeIdentifier
+stellar_colibri::spec::MetadataEntry [struct_field] entry_index key section_index value
+stellar_colibri::spec::MetadataEntry [trait_method] serialize
+stellar_colibri::spec::MetadataSection [struct_field] entries index
+stellar_colibri::spec::MetadataSection [trait_method] serialize
+stellar_colibri::spec::SepClaim [struct_field] metadata sep value_index
+stellar_colibri::spec::SepClaim [trait_method] serialize
+stellar_colibri::spec::SepClaimAnalysis [function] claims
+stellar_colibri::spec::SepClaimAnalysis [struct_field] invalid_claims seps
+stellar_colibri::spec::SepClaimAnalysis [trait_method] serialize
+stellar_colibri::spec::Spec [function] analyze_interface codec custom decode_result encode_arguments entries errors events find_type from_base64 from_wasm from_xdr function functions matches_interface new to_base64 to_xdr validate_arguments
+stellar_colibri::spec::StructFields [variant] Evolution Strict
+stellar_colibri::sponsorship [function] wrap_addresses wrap_sponsorship
+stellar_colibri::standards [static] SEP40 SEP41 SEP44 SEP50 SEP56 SEP57
+stellar_colibri::standards [struct] Catalog Sep57Catalog Sep57Interfaces Sep57Minimum
+stellar_colibri::standards::Catalog [function] latest version versions
+stellar_colibri::standards::Catalog [trait_method] serialize
+stellar_colibri::standards::Sep57Catalog [struct_field] minimum reference
+stellar_colibri::standards::Sep57Interfaces [struct_field] claim_issuer claim_topics_and_issuers compliance identity_claims identity_registry_storage identity_verifier rwa_token
+stellar_colibri::standards::Sep57Minimum [struct_field] compliance identity_verifier
+stellar_colibri::steps [constant] ASSEMBLE_FOR_ENFORCEMENT_STEP_ID ASSEMBLE_TRANSACTION_STEP_ID BUILD_TRANSACTION_STEP_ID ENFORCE_SIMULATION_STEP_ID ENVELOPE_SIGNING_REQUIREMENTS_STEP_ID PARSE_CLASSIC_TRANSACTION_OUTCOME_STEP_ID SEND_TRANSACTION_STEP_ID SIGN_AUTH_ENTRIES_STEP_ID SIGN_ENVELOPE_STEP_ID SIMULATE_TRANSACTION_STEP_ID WRAP_FEE_BUMP_STEP_ID
+stellar_colibri::steps [function] assemble_for_enforcement assemble_transaction build_transaction enforce_simulation envelope_signing_requirements parse_classic_transaction_outcome send_transaction sign_auth_entries sign_envelope simulate_transaction wrap_fee_bump
+stellar_colibri::steps [struct] AssembleForEnforcementInput AssembleTransactionInput BuildTransactionInput EnforceSimulationInput SendTransactionInput SignAuthEntriesInput SignEnvelopeInput SimulateTransactionInput WrapFeeBumpInput
+stellar_colibri::steps [type_alias] NamedStep
+stellar_colibri::steps::AssembleForEnforcementInput [struct_field] authorized_operation settings transaction
+stellar_colibri::steps::AssembleTransactionInput [struct_field] settings transaction
+stellar_colibri::steps::BuildTransactionInput [struct_field] rpc transaction
+stellar_colibri::steps::EnforceSimulationInput [struct_field] recording rpc transaction
+stellar_colibri::steps::SendTransactionInput [struct_field] client options transaction
+stellar_colibri::steps::SignAuthEntriesInput [struct_field] auth client options signers
+stellar_colibri::steps::SignEnvelopeInput [struct_field] passphrase requirements signers transaction
+stellar_colibri::steps::SimulateTransactionInput [struct_field] options rpc transaction
+stellar_colibri::steps::WrapFeeBumpInput [struct_field] base_fee fee_source transaction
+stellar_colibri::streamer [enum] Mode TransactionStatus
+stellar_colibri::streamer [external] CancellationToken
+stellar_colibri::streamer [function] error_json operation_records parse_ledger transaction_records wait_for_stream
+stellar_colibri::streamer [struct] IngestContext LiveIngestion RpcStreamer StartOptions StreamConfig StreamHandle StreamOptions StreamedOperation StreamedTransaction
+stellar_colibri::streamer [trait] ArchiveIngestor DataHandler LiveIngestor
+stellar_colibri::streamer [type_alias] CheckpointHandler ErrorHandler
+stellar_colibri::streamer::ArchiveIngestor [function] ingest_archive
+stellar_colibri::streamer::DataHandler [function] deliver
+stellar_colibri::streamer::IngestContext [function] allows_skip complete_archive_ledger emit is_running signal wait
+stellar_colibri::streamer::IngestContext [struct_field] options passphrase rpc settings
+stellar_colibri::streamer::LiveIngestion [function] resume stop
+stellar_colibri::streamer::LiveIngestion [struct_field] hit_stop_ledger next_ledger should_wait
+stellar_colibri::streamer::LiveIngestor [function] ingest_live
+stellar_colibri::streamer::Mode [variant] Archive Auto Live
+stellar_colibri::streamer::RpcStreamer [function] archive_rpc event handle is_running ledger new next_ledger operation options rpc set_archive_rpc set_archive_url start start_archive start_live start_with stop transaction with_archive_ingestor with_ingestor with_live_ingestor
+stellar_colibri::streamer::StartOptions [function] allows_skip checkpoint from_ledger on_checkpoint on_error range with_signal
+stellar_colibri::streamer::StartOptions [struct_field] checkpoint_interval signal start_ledger stop_ledger
+stellar_colibri::streamer::StreamConfig [function] resolve_archive resolve_live set_rpc with_archive with_options
+stellar_colibri::streamer::StreamConfig [struct_field] allow_http archive_allow_http archive_rpc archive_rpc_url network options passphrase rpc rpc_url
+stellar_colibri::streamer::StreamHandle [function] is_running next_ledger stop
+stellar_colibri::streamer::StreamOptions [function] validate
+stellar_colibri::streamer::StreamOptions [struct_field] archival_interval limit paging_interval skip_ledger_wait_if_behind wait_ledger_interval
+stellar_colibri::streamer::StreamedOperation [function] operation operation_index parsed_operation
+stellar_colibri::streamer::StreamedTransaction [function] ledger ledger_close_time ledger_hash ledger_sequence transaction transaction_hash transaction_index transaction_status
+stellar_colibri::streamer::TransactionStatus [trait_method] serialize
+stellar_colibri::streamer::TransactionStatus [variant] Failed Success
+stellar_colibri::strkey [enum] StrKeyType
+stellar_colibri::strkey [external] AccountId Address ClaimableBalanceId ContractId Ed25519PublicKey LiquidityPoolId MuxedAccount MuxedAddress PreAuthTx SecretSeed Sha256Hash SignedPayload SignerKey StrKey
+stellar_colibri::strkey [function] account_id muxed_account muxed_to_base parse_account_id parse_muxed_account public_key
+stellar_colibri::strkey::StrKeyType [function] detect matches name prefix validate
+stellar_colibri::strkey::StrKeyType [variant] ClaimableBalance Contract LiquidityPool MuxedAddress PreAuthTx PublicKey SecretSeed Sha256Hash SignedPayload
+stellar_colibri::toid [function] is_toid
+stellar_colibri::toid [struct] Position Sep35OperationId Toid
+stellar_colibri::toid::Position [struct_field] ledger_sequence operation_index transaction_order
+stellar_colibri::toid::Position [trait_method] cmp
+stellar_colibri::toid::Sep35OperationId [function] new position value
+stellar_colibri::toid::Sep35OperationId [trait_method] cmp fmt from_str serialize
+stellar_colibri::toid::Toid [function] new position value
+stellar_colibri::toid::Toid [trait_method] cmp fmt from_str serialize
+stellar_colibri::transaction [constant] MAXIMUM_TRANSACTION_FEE MINIMUM_BASE_FEE NO_LIMIT SMART_CONTRACT_OPERATIONS
+stellar_colibri::transaction [enum] FeeStage TransactionFee
+stellar_colibri::transaction [external] LedgerBounds Memo Operation OperationBody Preconditions TimeBounds TransactionEnvelope
+stellar_colibri::transaction [function] assemble_transaction build_transaction inclusion_fee inner is_fee_bump is_smart_contract is_transaction operation_types operations parse_error_result parse_error_result_json parse_transaction_failure resource_fee source text_memo time_bounds timeout_millis timeout_seconds total_fee unix_seconds with_fee wrap_fee_bump wrap_fee_bump_decimal
+stellar_colibri::transaction [struct] Assembly FailedResourceUsage FailedResources OperationFailure TransactionBuilder TransactionFailure TransactionFailureFees TransactionPreconditions
+stellar_colibri::transaction::Assembly [function] assemble with_auth with_resource_fee with_xdr
+stellar_colibri::transaction::Assembly [struct_field] auth data resource_fee resources transaction_fee
+stellar_colibri::transaction::FailedResourceUsage [struct_field] declared exceeded_by used
+stellar_colibri::transaction::FailedResourceUsage [trait_method] serialize
+stellar_colibri::transaction::FailedResources [struct_field] disk_read_bytes instructions write_bytes
+stellar_colibri::transaction::FailedResources [trait_method] serialize
+stellar_colibri::transaction::FeeStage [variant] Assemble Build
+stellar_colibri::transaction::OperationFailure [struct_field] code index operation
+stellar_colibri::transaction::OperationFailure [trait_method] serialize
+stellar_colibri::transaction::TransactionBuilder [function] build build_at build_with fee from_address memo new operation operations preconditions sequence sequence_text soroban_data soroban_xdr timeout
+stellar_colibri::transaction::TransactionBuilder [struct_field] source
+stellar_colibri::transaction::TransactionFailure [struct_field] fees inner_transaction_code operations resources transaction_code
+stellar_colibri::transaction::TransactionFailure [trait_method] serialize
+stellar_colibri::transaction::TransactionFailureFees [struct_field] charged_fee declared_inclusion_fee declared_resource_fee declared_total_fee non_refundable_fee_charged refundable_fee_charged rent_fee_charged
+stellar_colibri::transaction::TransactionFailureFees [trait_method] serialize
+stellar_colibri::transaction::TransactionFee [function] from_inputs from_json total
+stellar_colibri::transaction::TransactionFee [variant] Base Inclusion Max
+stellar_colibri::transaction::TransactionPreconditions [function] build
+stellar_colibri::transaction::TransactionPreconditions [struct_field] extra_signers ledger_bounds min_account_sequence min_sequence_age min_sequence_ledger_gap time_bounds timeout_seconds
+stellar_colibri::validation [enum] StrKeyType
+stellar_colibri::validation [external] Value
+stellar_colibri::validation [function] is_alphanumeric is_bounded is_defined is_domain is_event_id is_muxed_id is_network_config is_non_blank is_signing_threshold is_truthy is_wasm_hash
+stellar_colibri::validation::StrKeyType [function] detect matches name prefix validate
+stellar_colibri::validation::StrKeyType [variant] ClaimableBalance Contract LiquidityPool MuxedAddress PreAuthTx PublicKey SecretSeed Sha256Hash SignedPayload
+stellar_colibri::values [enum] AbiResult Parsed
+stellar_colibri::values [external] Duration I256 ScAddress ScError ScErrorCode ScVal TimePoint U256
+stellar_colibri::values [function] address address_value bytes bytes_ref error_parts exact_vector executable_name integer map map_ref parse_entries parse_scval parse_scvals parse_xdr record record_field require_contract_value schema_error split_union string symbol type_name type_name_from_id union vector vector_ref
+stellar_colibri::values [struct] Bytes EmptyTuple ExecutableTag LedgerKeyContractInstance MuxedAddress RecordFields Symbol
+stellar_colibri::values [trait] SorobanValue
+stellar_colibri::values::AbiResult [trait_method] cmp
+stellar_colibri::values::AbiResult [variant] Err Ok
+stellar_colibri::values::Bytes [trait_method] cmp
+stellar_colibri::values::EmptyTuple [trait_method] cmp
+stellar_colibri::values::ExecutableTag [function] as_str new
+stellar_colibri::values::ExecutableTag [trait_method] cmp
+stellar_colibri::values::LedgerKeyContractInstance [trait_method] cmp
+stellar_colibri::values::MuxedAddress [trait_method] cmp
+stellar_colibri::values::Parsed [function] as_union get is_map is_record to_json
+stellar_colibri::values::Parsed [trait_method] cmp
+stellar_colibri::values::Parsed [variant] Bool Bytes Integer List Map Null Record Text
+stellar_colibri::values::RecordFields [function] get parse
+stellar_colibri::values::SorobanValue [function] from_base64 from_hex from_scval from_xdr to_base64 to_hex to_scval to_xdr
+stellar_colibri::values::Symbol [function] as_str into_inner new
+stellar_colibri::values::Symbol [trait_method] cmp fmt from_str
+stellar_colibri::webauth [enum] Protocol SubmissionFormat WebAuthCredentials
+stellar_colibri::webauth [external] CancellationToken
+stellar_colibri::webauth [function] decode_sep45_authorization_entries encode_sep45_authorization_entries has_sep10_client_domain_operation has_sep45_client_domain_arguments protocol_for_account sep10_signer_key sep45_simulation_transaction sign_sep10_transaction sign_sep45_client_domain_entry simulate_sep45_challenge validate_sep45_footprint verify_sep10_challenge verify_sep45_challenge verify_sep45_server_signature verify_sep45_submission
+stellar_colibri::webauth [module] sep10 sep45
+stellar_colibri::webauth [struct] ContractAuth ContractAuthContext JsonResponse Sep10Challenge Sep10Client Sep10Credentials Sep10Endpoint Sep10Request Sep10SignedChallenge Sep10Verification Sep45AuthorizedChallenge Sep45Challenge Sep45Client Sep45Credentials Sep45Endpoint Sep45PreparedChallenge Sep45Request Sep45SimulationReceipt Sep45Verification ServerIdentity TokenContext VerifiedSep10Challenge VerifiedSep45Challenge WebAuthClient WebAuthConfig WebAuthOptions WebAuthToken WebAuthTransport
+stellar_colibri::webauth [trait] ContractAuthHandler
+stellar_colibri::webauth [type_alias] AuthorizationEntries
+stellar_colibri::webauth::ContractAuth [function] authorize custom ed25519 from_handler from_signer none
+stellar_colibri::webauth::ContractAuthContext [struct_field] network_passphrase valid_until_ledger_seq
+stellar_colibri::webauth::ContractAuthHandler [function] authorize
+stellar_colibri::webauth::JsonResponse [struct_field] body status
+stellar_colibri::webauth::Protocol [trait_method] serialize
+stellar_colibri::webauth::Protocol [variant] Sep10 Sep45
+stellar_colibri::webauth::Sep10Challenge [function] account client_domain client_domain_account memo network_passphrase time_bounds to_xdr transaction verified
+stellar_colibri::webauth::Sep10Client [function] authenticate endpoint get_challenge new server sign_challenge submit_challenge
+stellar_colibri::webauth::Sep10Credentials [function] new with_domain_signer with_signer
+stellar_colibri::webauth::Sep10Credentials [struct_field] client_domain_signer signal signers
+stellar_colibri::webauth::Sep10Endpoint [struct_field] endpoint
+stellar_colibri::webauth::Sep10Endpoint [trait_method] serialize
+stellar_colibri::webauth::Sep10Request [function] new
+stellar_colibri::webauth::Sep10Request [struct_field] account client_domain memo
+stellar_colibri::webauth::Sep10SignedChallenge [function] original to_xdr transaction verified
+stellar_colibri::webauth::Sep10Verification [struct_field] client_domain_account now request server
+stellar_colibri::webauth::Sep45AuthorizedChallenge [function] entries original to_xdr valid_until_ledger_seq verified
+stellar_colibri::webauth::Sep45Challenge [function] account client_domain client_domain_account entries server_expiration_ledger to_xdr verified
+stellar_colibri::webauth::Sep45Client [function] authenticate authorize_challenge endpoint get_challenge new prepare_challenge server submit_challenge web_auth_contract_id
+stellar_colibri::webauth::Sep45Credentials [function] new with_domain_signer with_validity
+stellar_colibri::webauth::Sep45Credentials [struct_field] authorization_validity_ledgers authorize client_domain_signer
+stellar_colibri::webauth::Sep45Endpoint [struct_field] contract_id endpoint
+stellar_colibri::webauth::Sep45Endpoint [trait_method] serialize
+stellar_colibri::webauth::Sep45PreparedChallenge [function] authorized entries receipt to_xdr
+stellar_colibri::webauth::Sep45Request [function] new
+stellar_colibri::webauth::Sep45Request [struct_field] account client_domain
+stellar_colibri::webauth::Sep45SimulationReceipt [struct_field] latest_ledger read_only_footprint read_write_footprint transaction_xdr
+stellar_colibri::webauth::Sep45Verification [struct_field] client_domain_account latest_ledger request server web_auth_contract_id
+stellar_colibri::webauth::ServerIdentity [struct_field] home_domain network_passphrase server_account web_auth_domain
+stellar_colibri::webauth::SubmissionFormat [variant] Form Json
+stellar_colibri::webauth::TokenContext [struct_field] account client_domain home_domain memo protocol web_auth_domain
+stellar_colibri::webauth::VerifiedSep10Challenge [struct_field] account client_domain client_domain_account memo server time_bounds
+stellar_colibri::webauth::VerifiedSep45Challenge [struct_field] account arguments client_domain client_domain_account client_domain_entry_index client_entry_index extension_arguments invocation_argument server server_entry_index server_expiration_ledger web_auth_contract_id
+stellar_colibri::webauth::WebAuthClient [function] authenticate from_domain from_toml home_domain network new protocol_for sep10 sep45 supports
+stellar_colibri::webauth::WebAuthConfig [struct_field] home_domain network_passphrase sep10 sep45 signing_key
+stellar_colibri::webauth::WebAuthConfig [trait_method] serialize
+stellar_colibri::webauth::WebAuthCredentials [function] with_memo
+stellar_colibri::webauth::WebAuthCredentials [variant] Account Contract
+stellar_colibri::webauth::WebAuthOptions [function] new with_http
+stellar_colibri::webauth::WebAuthOptions [struct_field] allow_http clock http network rpc submission_format timeout
+stellar_colibri::webauth::WebAuthToken [function] account authenticated authenticated_at claims client_domain decode expires_at home_domain issued_at issuer jti protocol subject token web_auth_domain
+stellar_colibri::webauth::WebAuthTransport [function] get new post
+stellar_colibri::webauth::WebAuthTransport [struct_field] http timeout
+stellar_colibri::webauth::sep10 [function] has_sep10_client_domain_operation sep10_signer_key sign_sep10_transaction verify_sep10_challenge
+stellar_colibri::webauth::sep10 [struct] Sep10Challenge Sep10Client Sep10Credentials Sep10Request Sep10SignedChallenge Sep10Verification VerifiedSep10Challenge
+stellar_colibri::webauth::sep10::Sep10Challenge [function] account client_domain client_domain_account memo network_passphrase time_bounds to_xdr transaction verified
+stellar_colibri::webauth::sep10::Sep10Client [function] authenticate endpoint get_challenge new server sign_challenge submit_challenge
+stellar_colibri::webauth::sep10::Sep10Credentials [function] new with_domain_signer with_signer
+stellar_colibri::webauth::sep10::Sep10Credentials [struct_field] client_domain_signer signal signers
+stellar_colibri::webauth::sep10::Sep10Request [function] new
+stellar_colibri::webauth::sep10::Sep10Request [struct_field] account client_domain memo
+stellar_colibri::webauth::sep10::Sep10SignedChallenge [function] original to_xdr transaction verified
+stellar_colibri::webauth::sep10::Sep10Verification [struct_field] client_domain_account now request server
+stellar_colibri::webauth::sep10::VerifiedSep10Challenge [struct_field] account client_domain client_domain_account memo server time_bounds
+stellar_colibri::webauth::sep45 [function] decode_sep45_authorization_entries encode_sep45_authorization_entries has_sep45_client_domain_arguments sep45_simulation_transaction sign_sep45_client_domain_entry simulate_sep45_challenge validate_sep45_footprint verify_sep45_challenge verify_sep45_server_signature verify_sep45_submission
+stellar_colibri::webauth::sep45 [struct] ContractAuth ContractAuthContext Sep45AuthorizedChallenge Sep45Challenge Sep45Client Sep45Credentials Sep45PreparedChallenge Sep45Request Sep45SimulationReceipt Sep45Verification VerifiedSep45Challenge
+stellar_colibri::webauth::sep45 [trait] ContractAuthHandler
+stellar_colibri::webauth::sep45 [type_alias] AuthorizationEntries
+stellar_colibri::webauth::sep45::ContractAuth [function] authorize custom ed25519 from_handler from_signer none
+stellar_colibri::webauth::sep45::ContractAuthContext [struct_field] network_passphrase valid_until_ledger_seq
+stellar_colibri::webauth::sep45::ContractAuthHandler [function] authorize
+stellar_colibri::webauth::sep45::Sep45AuthorizedChallenge [function] entries original to_xdr valid_until_ledger_seq verified
+stellar_colibri::webauth::sep45::Sep45Challenge [function] account client_domain client_domain_account entries server_expiration_ledger to_xdr verified
+stellar_colibri::webauth::sep45::Sep45Client [function] authenticate authorize_challenge endpoint get_challenge new prepare_challenge server submit_challenge web_auth_contract_id
+stellar_colibri::webauth::sep45::Sep45Credentials [function] new with_domain_signer with_validity
+stellar_colibri::webauth::sep45::Sep45Credentials [struct_field] authorization_validity_ledgers authorize client_domain_signer
+stellar_colibri::webauth::sep45::Sep45PreparedChallenge [function] authorized entries receipt to_xdr
+stellar_colibri::webauth::sep45::Sep45Request [function] new
+stellar_colibri::webauth::sep45::Sep45Request [struct_field] account client_domain
+stellar_colibri::webauth::sep45::Sep45SimulationReceipt [struct_field] latest_ledger read_only_footprint read_write_footprint transaction_xdr
+stellar_colibri::webauth::sep45::Sep45Verification [struct_field] client_domain_account latest_ledger request server web_auth_contract_id
+stellar_colibri::webauth::sep45::VerifiedSep45Challenge [struct_field] account arguments client_domain client_domain_account client_domain_entry_index client_entry_index extension_arguments invocation_argument server server_entry_index server_expiration_ledger web_auth_contract_id
+stellar_colibri::wire [constant] MAX_XDR_BYTES
+stellar_colibri::wire [enum] XdrInput
+stellar_colibri::wire [function] base64 decode encode from_base64 from_hex from_hex_with_limit limits soft_xdr to_hex
+stellar_colibri::wire [module] diagnostics
+stellar_colibri::wire::XdrInput [function] resolve
+stellar_colibri::wire::XdrInput [variant] Base64 Bytes Hex Value
+stellar_colibri::wire::diagnostics [enum] AuthField
+stellar_colibri::wire::diagnostics [function] asset change_trust_asset conversion invalid invalid_signer muxed_account transaction_result trustline_asset unknown_value unsupported_value
+stellar_colibri::wire::diagnostics::AuthField [function] error
+stellar_colibri::wire::diagnostics::AuthField [variant] AddressType AddressTypeCredentials MissingAddressTypeCredentials MissingSignerCredentials Signer SignerCredentials
+stellar_colibri_bindgen [constant] BINDING_ERRORS GENERATED_MARKER
+stellar_colibri_bindgen [enum] BindingSource Output SourceKind
+stellar_colibri_bindgen [external] CBG_001 CBG_002 CBG_003 CBG_004 CBG_005 Spec
+stellar_colibri_bindgen [function] check_directory default_client_name generate_bindings load_binding_source method_bindings validate_client_name validate_package_name write_bindings
+stellar_colibri_bindgen [module] cli
+stellar_colibri_bindgen [struct] BindingProvenance GenerateBindingsOptions GeneratedBindings LoadedBindingSource MethodBinding WriteBindingsOptions WriteBindingsResult
+stellar_colibri_bindgen [type_alias] BindingError
+stellar_colibri_bindgen::BindingProvenance [struct_field] contract_id kind snapshot wasm_hash
+stellar_colibri_bindgen::BindingProvenance [trait_method] serialize
+stellar_colibri_bindgen::BindingSource [function] file
+stellar_colibri_bindgen::BindingSource [variant] Contract Hash Spec Wasm
+stellar_colibri_bindgen::GenerateBindingsOptions [function] from_json validate
+stellar_colibri_bindgen::GenerateBindingsOptions [struct_field] client_name include_colibri output package_name provenance
+stellar_colibri_bindgen::GenerateBindingsOptions [trait_method] serialize
+stellar_colibri_bindgen::GeneratedBindings [struct_field] files scaffold warnings
+stellar_colibri_bindgen::GeneratedBindings [trait_method] serialize
+stellar_colibri_bindgen::LoadedBindingSource [struct_field] provenance spec
+stellar_colibri_bindgen::MethodBinding [struct_field] collision constant input method name
+stellar_colibri_bindgen::Output [trait_method] serialize
+stellar_colibri_bindgen::Output [variant] Files Package
+stellar_colibri_bindgen::SourceKind [trait_method] serialize
+stellar_colibri_bindgen::SourceKind [variant] Contract Hash Spec Wasm
+stellar_colibri_bindgen::WriteBindingsOptions [function] new
+stellar_colibri_bindgen::WriteBindingsOptions [struct_field] directory force
+stellar_colibri_bindgen::WriteBindingsResult [struct_field] preserved written
+stellar_colibri_bindgen::cli [constant] CLI_HELP
+stellar_colibri_bindgen::cli [enum] CliSource
+stellar_colibri_bindgen::cli [function] generate_from_options parse_cli_args read_answer resolve_cli_options run_cli validate_cli_value
+stellar_colibri_bindgen::cli [struct] CliFlags CliOptions Prompt Terminal
+stellar_colibri_bindgen::cli [trait] CliIo
+stellar_colibri_bindgen::cli::CliFlags [function] enabled get
+stellar_colibri_bindgen::cli::CliIo [function] ask interactive log
+stellar_colibri_bindgen::cli::CliOptions [struct_field] generate include_provenance source write
+stellar_colibri_bindgen::cli::CliSource [function] load
+stellar_colibri_bindgen::cli::CliSource [variant] Contract Hash Wasm
+stellar_colibri_bindgen::cli::Prompt [struct_field] choices default key message previous
+stellar_colibri_bindgen::cli::Terminal [function] is_interactive
+stellar_colibri_testkit [constant] DEFAULT_ENABLED_SERVICES QUICKSTART_ERRORS
+stellar_colibri_testkit [enum] LogLevel NetworkEnv QuickstartError QuickstartService ResourceLimits Storage
+stellar_colibri_testkit [external] TTO_QKS_001 TTO_QKS_002 TTO_QKS_003 TTO_QKS_004 TTO_QKS_005
+stellar_colibri_testkit [function] stream_container_logs
+stellar_colibri_testkit [module] image_tags recorder
+stellar_colibri_testkit [struct] ConsoleLogger ContainerConfig ContainerInspectInfo ContainerState DockerCommand DockerConnection DockerLogDecoder ExecutionRecorder ManagedContainer NetworkDetails QuickstartOptions StellarQuickstart TestObserver
+stellar_colibri_testkit [trait] Docker Logger QuickstartNetwork
+stellar_colibri_testkit [type_alias] QuickstartResult TestRecorder
+stellar_colibri_testkit::ContainerConfig [struct_field] cmd image labels
+stellar_colibri_testkit::ContainerInspectInfo [function] ip port
+stellar_colibri_testkit::ContainerInspectInfo [struct_field] config id name network_settings state
+stellar_colibri_testkit::ContainerState [struct_field] running status
+stellar_colibri_testkit::Docker [function] execute follow published_host pull
+stellar_colibri_testkit::DockerCommand [function] command new with_program
+stellar_colibri_testkit::DockerCommand [struct_field] connection
+stellar_colibri_testkit::DockerConnection [function] discover parse resolve
+stellar_colibri_testkit::DockerConnection [struct_field] endpoint published_host tls
+stellar_colibri_testkit::DockerLogDecoder [function] finish push
+stellar_colibri_testkit::ExecutionRecorder [function] authorization configured confirmed confirmed_changes confirmed_events diagnostic failed flush fragment_id from_env from_runner from_runner_config new observer options record_tests report simulation simulation_changes simulation_events submitted with_journal
+stellar_colibri_testkit::LogLevel [trait_method] cmp
+stellar_colibri_testkit::LogLevel [variant] Debug Error Info Silent Trace Warn
+stellar_colibri_testkit::Logger [function] log
+stellar_colibri_testkit::ManagedContainer [trait_method] serialize
+stellar_colibri_testkit::NetworkDetails [function] check_readiness network_config
+stellar_colibri_testkit::NetworkDetails [struct_field] allow_http friendbot_url horizon_url lab_url ledger_meta_url network_passphrase rpc_url transactions_explorer_url
+stellar_colibri_testkit::NetworkDetails [trait_method] serialize
+stellar_colibri_testkit::NetworkEnv [function] passphrase
+stellar_colibri_testkit::NetworkEnv [variant] Futurenet Local Testnet
+stellar_colibri_testkit::QuickstartError [function] code diagnostic message report
+stellar_colibri_testkit::QuickstartError [trait_method] fmt serialize
+stellar_colibri_testkit::QuickstartError [variant] Container DockerConfiguration Image InvalidConfiguration Readiness
+stellar_colibri_testkit::QuickstartNetwork [function] get_container get_container_ip_address get_network_configuration get_network_details
+stellar_colibri_testkit::QuickstartOptions [function] full_container_image_name network_details normalized
+stellar_colibri_testkit::QuickstartOptions [struct_field] container_image_name container_image_version container_name docker_host docker_socket_path emit_container_logs enabled_services limits log_level network pull_retries storage timeout use_running_ledger wait_for_services
+stellar_colibri_testkit::QuickstartService [function] name
+stellar_colibri_testkit::QuickstartService [trait_method] cmp
+stellar_colibri_testkit::QuickstartService [variant] Core Galexie Horizon Lab Rpc
+stellar_colibri_testkit::ResourceLimits [variant] Default Testnet Unlimited
+stellar_colibri_testkit::StellarQuickstart [function] container_id destroy full_container_image_name get_container get_container_ip_address get_network_configuration get_network_details inspect_container logs new options owner_handle pull_container_image reopen_managed restart start start_without_pull stop with_docker with_logger with_options with_readiness_http
+stellar_colibri_testkit::Storage [variant] Ephemeral Persistent
+stellar_colibri_testkit::TestObserver [function] attach capture capture_opaque capture_sync capture_with construct create flush hook listener log report skip suite test
+stellar_colibri_testkit::TestObserver [struct_field] file
+stellar_colibri_testkit::image_tags [constant] FUTURENET LATEST NIGHTLY NIGHTLY_NEXT TESTING
+stellar_colibri_testkit::recorder [constant] SCHEMA_VERSION
+stellar_colibri_testkit::recorder [enum] CaptureLevel ChainStatus Detail ExecutionKind RecordKind RunnerKind Status
+stellar_colibri_testkit::recorder [external] TTO_REC_001 TTO_REC_002
+stellar_colibri_testkit::recorder [function] aggregate byte_summary capture_if error_snapshot merge_fragments profile_groups reconcile_junit reconcile_node_results reconcile_rust_results render_report snapshot statistics summarize
+stellar_colibri_testkit::recorder [module] cli
+stellar_colibri_testkit::recorder [struct] Attribution AuthorizationOptions EventEvidence EvidenceLimits EvidenceRecord ExecutionEvidence ExecutionRecorder JournalEvent LedgerChangesEvidence ObservationOptions OperationEvidence ProfileGroup ProfilingOptions RecorderOptions RecorderReport ResourceProfile RunManifest StageEvidence Statistics Summary TestObserver
+stellar_colibri_testkit::recorder [trait] Observable
+stellar_colibri_testkit::recorder [type_alias] Evidence RecorderError Sanitizer TestRecorder
+stellar_colibri_testkit::recorder::Attribution [struct_field] call_id file test_id
+stellar_colibri_testkit::recorder::Attribution [trait_method] serialize
+stellar_colibri_testkit::recorder::AuthorizationOptions [struct_field] level signatures
+stellar_colibri_testkit::recorder::AuthorizationOptions [trait_method] serialize
+stellar_colibri_testkit::recorder::CaptureLevel [trait_method] serialize
+stellar_colibri_testkit::recorder::CaptureLevel [variant] Details Results Summary Trace
+stellar_colibri_testkit::recorder::ChainStatus [trait_method] serialize
+stellar_colibri_testkit::recorder::ChainStatus [variant] ConfirmedFailed ConfirmedSuccess NotSubmitted Unknown
+stellar_colibri_testkit::recorder::Detail [trait_method] serialize
+stellar_colibri_testkit::recorder::Detail [variant] Full None Summary
+stellar_colibri_testkit::recorder::EventEvidence [struct_field] contract_count count diagnostic_count items omitted system_count
+stellar_colibri_testkit::recorder::EventEvidence [trait_method] serialize
+stellar_colibri_testkit::recorder::EvidenceLimits [struct_field] depth entries records string_length
+stellar_colibri_testkit::recorder::EvidenceLimits [trait_method] serialize
+stellar_colibri_testkit::recorder::EvidenceRecord [function] new
+stellar_colibri_testkit::recorder::EvidenceRecord [struct_field] call_id data duration_ms ended_at error execution file id kind name parent_id path runner_status started_at status test_id
+stellar_colibri_testkit::recorder::EvidenceRecord [trait_method] serialize
+stellar_colibri_testkit::recorder::ExecutionEvidence [function] operations
+stellar_colibri_testkit::recorder::ExecutionEvidence [struct_field] authorization chain client contract events fee_charged hash inner_hash kind ledger_changes method network operation_details resource_fees simulations stages submitted
+stellar_colibri_testkit::recorder::ExecutionEvidence [trait_method] serialize
+stellar_colibri_testkit::recorder::ExecutionKind [trait_method] cmp serialize
+stellar_colibri_testkit::recorder::ExecutionKind [variant] Classic Custom Invoke Read
+stellar_colibri_testkit::recorder::ExecutionRecorder [function] authorization configured confirmed confirmed_changes confirmed_events diagnostic failed flush fragment_id from_env from_runner from_runner_config new observer options record_tests report simulation simulation_changes simulation_events submitted with_journal
+stellar_colibri_testkit::recorder::JournalEvent [struct_field] diagnostic fragment_id record run_id schema_version sequence
+stellar_colibri_testkit::recorder::JournalEvent [trait_method] serialize
+stellar_colibri_testkit::recorder::LedgerChangesEvidence [struct_field] created items removed restored ttl_extended ttl_unknown updated
+stellar_colibri_testkit::recorder::LedgerChangesEvidence [trait_method] serialize
+stellar_colibri_testkit::recorder::Observable [function] observe_pipelines
+stellar_colibri_testkit::recorder::ObservationOptions [function] named
+stellar_colibri_testkit::recorder::ObservationOptions [struct_field] metadata name network
+stellar_colibri_testkit::recorder::OperationEvidence [function] from_operation
+stellar_colibri_testkit::recorder::OperationEvidence [struct_field] contract extend_to host_function kind method
+stellar_colibri_testkit::recorder::OperationEvidence [trait_method] serialize
+stellar_colibri_testkit::recorder::ProfileGroup [struct_field] client contract disk_read_bytes duration_ms executions instructions kind method network write_bytes
+stellar_colibri_testkit::recorder::ProfileGroup [trait_method] serialize
+stellar_colibri_testkit::recorder::ProfilingOptions [struct_field] fees resources timings
+stellar_colibri_testkit::recorder::ProfilingOptions [trait_method] serialize
+stellar_colibri_testkit::recorder::RecordKind [trait_method] serialize
+stellar_colibri_testkit::recorder::RecordKind [variant] Call Create Execution Hook Log Suite Test
+stellar_colibri_testkit::recorder::RecorderOptions [function] sanitize validate
+stellar_colibri_testkit::recorder::RecorderOptions [struct_field] authorization capture events limits profiling
+stellar_colibri_testkit::recorder::RecorderOptions [trait_method] serialize
+stellar_colibri_testkit::recorder::RecorderReport [function] empty
+stellar_colibri_testkit::recorder::RecorderReport [struct_field] complete diagnostics exit_code records run_id schema_version
+stellar_colibri_testkit::recorder::RecorderReport [trait_method] serialize
+stellar_colibri_testkit::recorder::ResourceProfile [struct_field] disk_read_bytes events instructions ledger_changes min_resource_fee read_only_entries read_write_entries restoration stage write_bytes
+stellar_colibri_testkit::recorder::ResourceProfile [trait_method] serialize
+stellar_colibri_testkit::recorder::RunManifest [function] new
+stellar_colibri_testkit::recorder::RunManifest [struct_field] cwd ended_at exit_code html run_id runtime schema_version started_at
+stellar_colibri_testkit::recorder::RunManifest [trait_method] serialize
+stellar_colibri_testkit::recorder::RunnerKind [trait_method] serialize
+stellar_colibri_testkit::recorder::RunnerKind [variant] Deno Node Rust
+stellar_colibri_testkit::recorder::StageEvidence [struct_field] duration_ms error input name output started_at status
+stellar_colibri_testkit::recorder::StageEvidence [trait_method] serialize
+stellar_colibri_testkit::recorder::Statistics [struct_field] count max mean min p50 p95 standard_deviation variance
+stellar_colibri_testkit::recorder::Statistics [trait_method] serialize
+stellar_colibri_testkit::recorder::Status [trait_method] serialize
+stellar_colibri_testkit::recorder::Status [variant] Failed Passed Registered Running Skipped Unknown
+stellar_colibri_testkit::recorder::Summary [struct_field] execution_errors executions failed passed skipped tests unknown
+stellar_colibri_testkit::recorder::Summary [trait_method] fmt serialize
+stellar_colibri_testkit::recorder::TestObserver [function] attach capture capture_opaque capture_sync capture_with construct create flush hook listener log report skip suite test
+stellar_colibri_testkit::recorder::TestObserver [struct_field] file
+stellar_colibri_testkit::recorder::cli [constant] USAGE
+stellar_colibri_testkit::recorder::cli [function] forward_results main
+stellar_colibri_verify [constant] ARTIFACT_TO_COMPARISON_CONNECTOR_ID BUILD_VERIFICATION_PACKAGE_VERSION BUILD_VERIFICATION_PIPELINE_ID DEFAULT_BUILD_COMMAND_POLICY_ID DEFAULT_BUILD_OPTION_POLICY_ID DEFAULT_BUILD_VERIFICATION_LIMITS DEFAULT_SOURCE_RETRIEVAL_POLICY_ID EXECUTION_TO_ARTIFACT_CONNECTOR_ID IMAGE_TO_EXECUTION_CONNECTOR_ID INPUT_TO_RESOLVE_TARGET_CONNECTOR_ID METADATA_TO_RECIPE_CONNECTOR_ID OFFICIAL_STELLAR_IMAGE_POLICY_ID RECIPE_TO_SOURCE_CONNECTOR_ID SOURCE_TO_IMAGE_CONNECTOR_ID TARGET_TO_METADATA_CONNECTOR_ID
+stellar_colibri_verify [enum] BuildVerificationStage ContractBuildVerificationInput ContractBuildVerificationMode ContractBuildVerificationResult FailureStatus GitHubArchiveFormat Level NetworkInput NotApplicableReason PullPolicy RecipeProvenance ResolvedSourceContent ResolvedVerificationTarget SourceContent SourceKind TargetKind VerificationArchiveFormat VerificationLogFormat VerificationNetwork VerificationSource VerificationState VerificationStatus VerificationTarget
+stellar_colibri_verify [external] ColibriError DockerCommand DockerConnection ErrorCode Result codes
+stellar_colibri_verify [function] accumulate_verification_evidence assert_archive_limit assert_safe_artifact_relative_path attach_build_verification_error_context attach_docker_cleanup_failure attach_verification_logs build_container_arguments build_docker_command build_pinned_source_request build_pinned_source_request_with build_verification_artifact_to_comparison build_verification_execution_to_artifact build_verification_image_to_execution build_verification_input_to_resolve_target build_verification_metadata_to_recipe build_verification_recipe_to_source build_verification_source_to_image build_verification_target_to_metadata collect_bounded_docker_log_stream collect_bounded_source_response collect_source_dns_addresses compare_contract_wasm compare_wasm_bytes create_build_verification_pipeline create_contract_build_arguments create_default_build_verification_dependencies create_default_verification_policy create_verification_evidence create_verification_ledger_entries decode_archive decode_github_release_asset decode_github_revision demultiplex_docker_logs detect_archive_format detect_docker_options execute_contract_build extract_contract_metadata extract_contract_metadata_sections finalize_verification_evidence get_docker_user_from_source_owner get_required_build_verification_step_output has_sep58_metadata image_details_for_evidence is_complete_verification_state is_contract_build_verification_input is_credential_bearing_name materialize_archive_entries metadata_entries_for_evidence normalize_archive_path normalize_build_verification_limits normalize_source_path normalize_source_response_headers normalize_verification_network parse_container_image_reference parse_contract_metadata parse_out_of_band_recipe parse_sep58_recipe read_build_artifact_candidate record_verification_log redact_contract_build_verification_input redact_source_url redact_url_credentials render_text_event requested_recipe resolve_archive_destination resolve_build_image resolve_container_image resolve_docker_options resolve_source_archive resolve_verification_target retrieve_pinned_http_resource select_build_artifact select_build_artifact_candidate serialize_build_verification_error sha256_hex validate_build_recipe verification_error_codes verification_timestamp verify_contract_build write_verification_evidence write_verification_logs
+stellar_colibri_verify [module] archive artifacts cli connectors core image pipelines policy processes providers reporting runners source steps target
+stellar_colibri_verify [struct] ArchiveVerificationSourceProvider BoundedVerificationLogCollector BuildArtifactCandidate BuildRunnerCapabilities BuildVerificationFailureReport BuildVerificationLimits BuildVerificationPipeline BuildVerificationPipelineDependencies BuildVerificationRuntime BuildVerificationSteps ContainerExit ContainerImageDetails ContainerImageProvenance ContainerImageReference ContainerImageReferrer ContainerImageSbom ContractBuildPlan ContractBuildRecipe ContractBuildRunnerOutput ContractBuildVerificationEvidence ContractBuildVerifier ContractBuildVerifierOptions ContractMetadataEntry ContractMetadataSection DefaultBuildArtifactCollector DefaultBuildCommandPolicy DefaultBuildOptionPolicy DefaultSourceRetrievalPolicy DefaultVerificationArchiveExtractor DefaultVerificationSourceProvider DefaultVerificationTargetResolver DockerBuildRunner DockerBuildRunnerConfig DockerConnectionConfig DockerLogs ExecutedBuild ExtractedContractMetadata FileVerificationSourceProvider GitHubVerificationSourceProvider HttpVerificationSourceProvider ImageDetailsEvidence NormalizedVerificationNetwork OciContainerImageResolver OfficialStellarImagePolicy OutOfBandBuildRecipe ParsedMetadata PinnedAddressHttpTransport PinnedHttpClient PinnedHttpRequest PinnedHttpResource PolicyCheck PolicyDecision RecordVerificationLogInput ResolvedBuildImage ResolvedSource ResolvedVerificationSource SelectedBuildArtifact SourceHttpResponse SourceHttpTransportInput SourceRetrievalFacts StellarVerificationTargetResolver SystemBuildWorkspace SystemSourceAddressResolver TagEvidence ValidatedRecipe VerificationArchiveEntry VerificationArchiveExtractorInput VerificationArchiveExtractorOutput VerificationArtifactEvidence VerificationEvidencePatch VerificationExecutionEvidence VerificationExternalReferenceEvidence VerificationImageEvidence VerificationLedgerObservationEvidence VerificationLogEvent VerificationLogging VerificationMetadataEvidence VerificationNetworkEvidence VerificationPolicy VerificationProcessInput VerificationProcessRuntime VerificationRecipeEvidence VerificationSourceEvidence VerificationSourceProviderInput VerificationStep VerificationTargetData VerificationTargetEvidence VersionInfo WasmComparison
+stellar_colibri_verify [trait] BuildArtifactCollector BuildCommandPolicy BuildOptionPolicy BuildVerificationPipelinePlugin ContainerImagePolicy ContainerImageResolver ContractBuildRunner ContractBuildWorkspace DockerBuildClient SourceAddressResolver SourceHttpTransport SourceRetrievalPolicy VerificationArchiveExtractor VerificationEvidenceDocument VerificationLogger VerificationSourceProvider VerificationTargetResolver
+stellar_colibri_verify [type_alias] AttachedContainer BuildArtifactCandidateEvidence BuildArtifactSnapshot BuildVerificationChannel BuildVerificationContext BuildVerificationError BuildVerificationPipelineInput CompareContractWasmInput CompareContractWasmOutput CreateBuildVerificationPipelineArgs DefaultSourceRetrievalPolicyOptions DefaultVerificationSourceProviderOptions ExecuteContractBuildInput ExecuteContractBuildOutput GitHubVerificationSourceProviderOptions HttpVerificationSourceProviderOptions OciContainerImageResolverOptions OfficialStellarImagePolicyOptions ParseContractMetadataInput ParseContractMetadataOutput ResolveBuildImageInput ResolveBuildImageOutput ResolveSourceArchiveInput ResolveSourceArchiveOutput ResolveVerificationTargetInput ResolveVerificationTargetOutput SelectBuildArtifactInput SelectBuildArtifactOutput SourceHeaders SourceHeadersForUrl ValidateBuildRecipeInput ValidateBuildRecipeOutput VerificationClock VerificationConnector
+stellar_colibri_verify::BoundedVerificationLogCollector [function] events new
+stellar_colibri_verify::BuildArtifactCandidate [function] evidence new
+stellar_colibri_verify::BuildArtifactCandidate [struct_field] bytes path sha256 size
+stellar_colibri_verify::BuildArtifactCollector [function] collect snapshot
+stellar_colibri_verify::BuildCommandPolicy [function] evaluate
+stellar_colibri_verify::BuildOptionPolicy [function] evaluate
+stellar_colibri_verify::BuildRunnerCapabilities [struct_field] cpu_limit hard_disk_limit memory_limit network_isolation pid_limit read_only_root_filesystem timeout
+stellar_colibri_verify::BuildRunnerCapabilities [trait_method] serialize
+stellar_colibri_verify::BuildVerificationFailureReport [function] from_error with_fallback
+stellar_colibri_verify::BuildVerificationFailureReport [struct_field] error evidence logs status
+stellar_colibri_verify::BuildVerificationFailureReport [trait_method] serialize
+stellar_colibri_verify::BuildVerificationLimits [function] validate
+stellar_colibri_verify::BuildVerificationLimits [struct_field] cpus download_timeout_ms max_archive_bytes max_artifact_bytes max_extracted_bytes max_file_bytes max_files max_log_bytes max_log_events max_path_length max_redirects memory_bytes pids timeout_ms
+stellar_colibri_verify::BuildVerificationLimits [trait_method] serialize
+stellar_colibri_verify::BuildVerificationPipeline [function] add_plugin context convee dependencies graph id plugins remove_plugin run run_with validate with_plugin
+stellar_colibri_verify::BuildVerificationPipeline [struct_field] steps
+stellar_colibri_verify::BuildVerificationPipelineDependencies [struct_field] allow_build_network archive_extractor artifact_collector image_resolver network_evidence policy runner runtime source_provider target_resolver workspace
+stellar_colibri_verify::BuildVerificationPipelinePlugin [function] finally id on_error on_input on_output target
+stellar_colibri_verify::BuildVerificationRuntime [struct_field] dependencies
+stellar_colibri_verify::BuildVerificationStage [trait_method] cmp serialize
+stellar_colibri_verify::BuildVerificationStage [variant] CompareContractWasm ExecuteContractBuild ParseContractMetadata ResolveBuildImage ResolveSourceArchive ResolveVerificationTarget SelectBuildArtifact ValidateBuildRecipe
+stellar_colibri_verify::BuildVerificationSteps [struct_field] artifact_to_comparison compare_contract_wasm execute_contract_build execution_to_artifact image_to_execution input metadata_to_recipe parse_contract_metadata recipe_to_source resolve_build_image resolve_source_archive resolve_verification_target select_build_artifact source_to_image target_to_metadata validate_build_recipe
+stellar_colibri_verify::ContainerExit [struct_field] logs status
+stellar_colibri_verify::ContainerImageDetails [function] image_reference
+stellar_colibri_verify::ContainerImageDetails [struct_field] architecture config_digest entrypoint environment manifest_digest manifest_media_type os provenance reference referrers registry repository requested_digest resolved_through_index rustup_toolchain sbom user working_directory
+stellar_colibri_verify::ContainerImageDetails [trait_method] serialize
+stellar_colibri_verify::ContainerImagePolicy [function] evaluate evaluate_reference
+stellar_colibri_verify::ContainerImageProvenance [struct_field] parsed predicate_types present signature_verified source_repositories subject_digests
+stellar_colibri_verify::ContainerImageProvenance [trait_method] serialize
+stellar_colibri_verify::ContainerImageReference [struct_field] digest reference registry repository
+stellar_colibri_verify::ContainerImageReference [trait_method] serialize
+stellar_colibri_verify::ContainerImageReferrer [struct_field] annotations artifact_type digest media_type
+stellar_colibri_verify::ContainerImageReferrer [trait_method] serialize
+stellar_colibri_verify::ContainerImageResolver [function] resolve
+stellar_colibri_verify::ContainerImageSbom [struct_field] formats present
+stellar_colibri_verify::ContainerImageSbom [trait_method] serialize
+stellar_colibri_verify::ContractBuildPlan [struct_field] allow_network arguments image limits rustup_toolchain source_directory
+stellar_colibri_verify::ContractBuildRecipe [struct_field] arguments image metadata options source_sha256 source_uri
+stellar_colibri_verify::ContractBuildRecipe [trait_method] serialize
+stellar_colibri_verify::ContractBuildRunner [function] run
+stellar_colibri_verify::ContractBuildRunnerOutput [struct_field] capabilities duration_ms exit_code runner runtime_image_digest stderr stdout
+stellar_colibri_verify::ContractBuildRunnerOutput [trait_method] serialize
+stellar_colibri_verify::ContractBuildVerificationEvidence [struct_field] facts logs mode observed_at package
+stellar_colibri_verify::ContractBuildVerificationEvidence [trait_method] serialize
+stellar_colibri_verify::ContractBuildVerificationInput [function] from_json mode out_of_band redacted source strict target with_source
+stellar_colibri_verify::ContractBuildVerificationInput [trait_method] serialize
+stellar_colibri_verify::ContractBuildVerificationInput [variant] OutOfBand StrictSep58
+stellar_colibri_verify::ContractBuildVerificationMode [trait_method] serialize
+stellar_colibri_verify::ContractBuildVerificationMode [variant] OutOfBand StrictSep58
+stellar_colibri_verify::ContractBuildVerificationResult [function] evidence status
+stellar_colibri_verify::ContractBuildVerificationResult [trait_method] serialize
+stellar_colibri_verify::ContractBuildVerificationResult [variant] Mismatch NotApplicable Verified
+stellar_colibri_verify::ContractBuildVerifier [function] new verify verify_json
+stellar_colibri_verify::ContractBuildVerifier [struct_field] verification_pipe
+stellar_colibri_verify::ContractBuildVerifierOptions [struct_field] address_resolver allow_build_network archive_extractor artifact_collector docker github_token image_resolver limits logger network now plugins policy runner source_provider strict_logger target_resolver transport url_headers workspace
+stellar_colibri_verify::ContractBuildWorkspace [function] make_temp_dir remove
+stellar_colibri_verify::ContractMetadataEntry [function] new
+stellar_colibri_verify::ContractMetadataEntry [struct_field] key value
+stellar_colibri_verify::ContractMetadataEntry [trait_method] serialize
+stellar_colibri_verify::ContractMetadataSection [struct_field] contains_cli_version entries index
+stellar_colibri_verify::ContractMetadataSection [trait_method] serialize
+stellar_colibri_verify::DefaultSourceRetrievalPolicy [struct_field] allow_http allow_private_network allowed_hosts
+stellar_colibri_verify::DefaultVerificationArchiveExtractor [function] extract_into
+stellar_colibri_verify::DefaultVerificationSourceProvider [struct_field] client github_token url_headers
+stellar_colibri_verify::DefaultVerificationTargetResolver [function] new with_clock
+stellar_colibri_verify::DockerBuildClient [function] execute start
+stellar_colibri_verify::DockerBuildRunner [function] from_docker_client new
+stellar_colibri_verify::DockerBuildRunnerConfig [struct_field] connection container_name_prefix pull
+stellar_colibri_verify::DockerConnectionConfig [function] discover
+stellar_colibri_verify::DockerConnectionConfig [struct_field] docker_host docker_socket_path
+stellar_colibri_verify::DockerLogs [struct_field] stderr stdout
+stellar_colibri_verify::ExecutedBuild [struct_field] build_arguments candidates execution prior
+stellar_colibri_verify::ExtractedContractMetadata [struct_field] entries sections selected_section
+stellar_colibri_verify::ExtractedContractMetadata [trait_method] serialize
+stellar_colibri_verify::FailureStatus [trait_method] serialize
+stellar_colibri_verify::FailureStatus [variant] Failed
+stellar_colibri_verify::GitHubArchiveFormat [trait_method] serialize
+stellar_colibri_verify::GitHubArchiveFormat [variant] TarGzip Zip
+stellar_colibri_verify::GitHubVerificationSourceProvider [struct_field] client token
+stellar_colibri_verify::HttpVerificationSourceProvider [struct_field] client headers
+stellar_colibri_verify::ImageDetailsEvidence [struct_field] environment_variable_names image
+stellar_colibri_verify::ImageDetailsEvidence [trait_method] serialize
+stellar_colibri_verify::Level [trait_method] serialize
+stellar_colibri_verify::Level [variant] Debug Error Info Warning
+stellar_colibri_verify::NetworkInput [trait_method] serialize
+stellar_colibri_verify::NetworkInput [variant] NetworkConfig Rpc RpcUrl
+stellar_colibri_verify::NormalizedVerificationNetwork [struct_field] evidence ledger_entries
+stellar_colibri_verify::NotApplicableReason [trait_method] serialize
+stellar_colibri_verify::NotApplicableReason [variant] MissingSep58Metadata StellarAssetContract
+stellar_colibri_verify::OciContainerImageResolver [struct_field] client download_timeout_ms max_metadata_bytes max_redirects max_referrers
+stellar_colibri_verify::OfficialStellarImagePolicy [struct_field] registry repository source_repository
+stellar_colibri_verify::OutOfBandBuildRecipe [struct_field] arguments image metadata options source_sha256
+stellar_colibri_verify::OutOfBandBuildRecipe [trait_method] serialize
+stellar_colibri_verify::ParsedMetadata [struct_field] metadata prior
+stellar_colibri_verify::PinnedHttpClient [function] retrieve
+stellar_colibri_verify::PinnedHttpClient [struct_field] address_resolver policy transport
+stellar_colibri_verify::PinnedHttpRequest [function] new
+stellar_colibri_verify::PinnedHttpRequest [struct_field] accept_status headers headers_for_url limits max_bytes url
+stellar_colibri_verify::PinnedHttpResource [struct_field] bytes final_url headers policy requested_url status
+stellar_colibri_verify::PolicyCheck [function] new observed
+stellar_colibri_verify::PolicyCheck [struct_field] name passed
+stellar_colibri_verify::PolicyCheck [trait_method] serialize
+stellar_colibri_verify::PolicyDecision [function] new require
+stellar_colibri_verify::PolicyDecision [struct_field] accepted checks policy reasons version warnings
+stellar_colibri_verify::PolicyDecision [trait_method] serialize
+stellar_colibri_verify::PullPolicy [variant] Always Cached
+stellar_colibri_verify::RecipeProvenance [trait_method] serialize
+stellar_colibri_verify::RecipeProvenance [variant] CallerSupplied OnChainSep58Metadata
+stellar_colibri_verify::RecordVerificationLogInput [struct_field] event limits logging logs
+stellar_colibri_verify::ResolvedBuildImage [struct_field] image image_policy prior rustup_toolchain
+stellar_colibri_verify::ResolvedSource [struct_field] prior source
+stellar_colibri_verify::ResolvedSourceContent [variant] Archive Directory
+stellar_colibri_verify::ResolvedVerificationSource [function] archive directory
+stellar_colibri_verify::ResolvedVerificationSource [struct_field] content evidence
+stellar_colibri_verify::ResolvedVerificationTarget [function] evidence from_wasm wasm
+stellar_colibri_verify::ResolvedVerificationTarget [variant] StellarAssetContract Wasm
+stellar_colibri_verify::SelectedBuildArtifact [struct_field] artifact prior
+stellar_colibri_verify::SourceAddressResolver [function] resolve
+stellar_colibri_verify::SourceContent [trait_method] serialize
+stellar_colibri_verify::SourceContent [variant] Archive Directory
+stellar_colibri_verify::SourceHttpResponse [struct_field] bytes headers status
+stellar_colibri_verify::SourceHttpTransport [function] request
+stellar_colibri_verify::SourceHttpTransportInput [struct_field] approved_addresses headers max_bytes timeout_ms url
+stellar_colibri_verify::SourceKind [trait_method] serialize
+stellar_colibri_verify::SourceKind [variant] Archive GithubArchive GithubReleaseAsset MetadataUrl Path Url
+stellar_colibri_verify::SourceRetrievalFacts [struct_field] redirect resolved_addresses url
+stellar_colibri_verify::SourceRetrievalPolicy [function] evaluate
+stellar_colibri_verify::StellarVerificationTargetResolver [function] new with_clock
+stellar_colibri_verify::TagEvidence [struct_field] encoding value
+stellar_colibri_verify::TagEvidence [trait_method] serialize
+stellar_colibri_verify::TargetKind [trait_method] serialize
+stellar_colibri_verify::TargetKind [variant] ContractId ExternalRef Wasm WasmHash
+stellar_colibri_verify::ValidatedRecipe [struct_field] prior recipe
+stellar_colibri_verify::VerificationArchiveEntry [struct_field] bytes directory path
+stellar_colibri_verify::VerificationArchiveExtractor [function] extract
+stellar_colibri_verify::VerificationArchiveExtractorInput [struct_field] limits source workspace_directory
+stellar_colibri_verify::VerificationArchiveExtractorOutput [struct_field] extracted_bytes files format source_directory
+stellar_colibri_verify::VerificationArchiveFormat [trait_method] serialize
+stellar_colibri_verify::VerificationArchiveFormat [variant] Tar TarGzip Zip
+stellar_colibri_verify::VerificationArtifactEvidence [struct_field] path sha256 size
+stellar_colibri_verify::VerificationArtifactEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationEvidenceDocument [function] document
+stellar_colibri_verify::VerificationEvidencePatch [struct_field] artifact comparison execution image metadata network recipe recipe_provenance source target
+stellar_colibri_verify::VerificationEvidencePatch [trait_method] serialize
+stellar_colibri_verify::VerificationExecutionEvidence [struct_field] arguments candidates capabilities duration_ms exit_code image limits network_enabled runner runtime_image_digest rustup_toolchain stderr stdout
+stellar_colibri_verify::VerificationExecutionEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationExternalReferenceEvidence [struct_field] executable_owner instance reference tag
+stellar_colibri_verify::VerificationExternalReferenceEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationImageEvidence [struct_field] details policy
+stellar_colibri_verify::VerificationImageEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationLedgerObservationEvidence [struct_field] last_modified_ledger_seq observed_at_ledger
+stellar_colibri_verify::VerificationLedgerObservationEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationLogEvent [struct_field] code data level message stage timestamp
+stellar_colibri_verify::VerificationLogEvent [trait_method] serialize
+stellar_colibri_verify::VerificationLogFormat [trait_method] serialize
+stellar_colibri_verify::VerificationLogFormat [variant] Jsonl Text
+stellar_colibri_verify::VerificationLogger [function] log
+stellar_colibri_verify::VerificationLogging [function] record
+stellar_colibri_verify::VerificationLogging [struct_field] logger strict
+stellar_colibri_verify::VerificationMetadataEvidence [struct_field] entries section_count selected_section source
+stellar_colibri_verify::VerificationMetadataEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationNetwork [variant] NetworkConfig Rpc RpcUrl
+stellar_colibri_verify::VerificationNetworkEvidence [struct_field] allow_http input network_passphrase rpc_url
+stellar_colibri_verify::VerificationNetworkEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationPolicy [struct_field] command image options source
+stellar_colibri_verify::VerificationProcessInput [function] new
+stellar_colibri_verify::VerificationProcessInput [struct_field] dependencies state
+stellar_colibri_verify::VerificationProcessRuntime [struct_field] limits logging now
+stellar_colibri_verify::VerificationRecipeEvidence [struct_field] command_policy option_policy provenance recipe
+stellar_colibri_verify::VerificationRecipeEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationSource [function] archive path redacted url
+stellar_colibri_verify::VerificationSource [trait_method] serialize
+stellar_colibri_verify::VerificationSource [variant] Archive GithubArchive GithubReleaseAsset Path Url
+stellar_colibri_verify::VerificationSourceEvidence [struct_field] content content_type format kind policy requested_locator requested_revision resolved_locator resolved_revision sha256 size
+stellar_colibri_verify::VerificationSourceEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationSourceProvider [function] resolve
+stellar_colibri_verify::VerificationSourceProviderInput [struct_field] limits metadata_url source strict
+stellar_colibri_verify::VerificationState [function] evidence is_complete
+stellar_colibri_verify::VerificationState [variant] Active Complete
+stellar_colibri_verify::VerificationStatus [trait_method] serialize
+stellar_colibri_verify::VerificationStatus [variant] Mismatch NotApplicable Verified
+stellar_colibri_verify::VerificationStep [function] id new run_with
+stellar_colibri_verify::VerificationTarget [function] contract external hash label redacted wasm
+stellar_colibri_verify::VerificationTarget [trait_method] serialize
+stellar_colibri_verify::VerificationTarget [variant] ContractId ExternalRef Wasm WasmHash
+stellar_colibri_verify::VerificationTargetData [struct_field] request wasm wasm_hash
+stellar_colibri_verify::VerificationTargetEvidence [struct_field] contract_id external_reference kind label last_modified_ledger_seq observed_at wasm_hash wasm_length
+stellar_colibri_verify::VerificationTargetEvidence [trait_method] serialize
+stellar_colibri_verify::VerificationTargetResolver [function] resolve
+stellar_colibri_verify::VersionInfo [struct_field] name version
+stellar_colibri_verify::VersionInfo [trait_method] serialize
+stellar_colibri_verify::WasmComparison [struct_field] equal rebuilt_length target_length
+stellar_colibri_verify::WasmComparison [trait_method] serialize
+stellar_colibri_verify::archive [enum] ResolvedSourceContent
+stellar_colibri_verify::archive [function] assert_archive_limit decode_archive detect_archive_format materialize_archive_entries normalize_archive_path normalize_source_path resolve_archive_destination
+stellar_colibri_verify::archive [struct] DefaultVerificationArchiveExtractor ResolvedVerificationSource VerificationArchiveEntry VerificationArchiveExtractorInput VerificationArchiveExtractorOutput
+stellar_colibri_verify::archive [trait] VerificationArchiveExtractor
+stellar_colibri_verify::archive::DefaultVerificationArchiveExtractor [function] extract_into
+stellar_colibri_verify::archive::ResolvedSourceContent [variant] Archive Directory
+stellar_colibri_verify::archive::ResolvedVerificationSource [function] archive directory
+stellar_colibri_verify::archive::ResolvedVerificationSource [struct_field] content evidence
+stellar_colibri_verify::archive::VerificationArchiveEntry [struct_field] bytes directory path
+stellar_colibri_verify::archive::VerificationArchiveExtractor [function] extract
+stellar_colibri_verify::archive::VerificationArchiveExtractorInput [struct_field] limits source workspace_directory
+stellar_colibri_verify::archive::VerificationArchiveExtractorOutput [struct_field] extracted_bytes files format source_directory
+stellar_colibri_verify::artifacts [function] assert_safe_artifact_relative_path read_build_artifact_candidate select_build_artifact_candidate
+stellar_colibri_verify::artifacts [struct] BuildArtifactCandidate DefaultBuildArtifactCollector
+stellar_colibri_verify::artifacts [trait] BuildArtifactCollector
+stellar_colibri_verify::artifacts [type_alias] BuildArtifactSnapshot
+stellar_colibri_verify::artifacts::BuildArtifactCandidate [function] evidence new
+stellar_colibri_verify::artifacts::BuildArtifactCandidate [struct_field] bytes path sha256 size
+stellar_colibri_verify::artifacts::BuildArtifactCollector [function] collect snapshot
+stellar_colibri_verify::cli [constant] BUILD_VERIFICATION_CLI_HELP
+stellar_colibri_verify::cli [enum] BuildVerificationCliExitCode
+stellar_colibri_verify::cli [function] build_verification_failure_report format_build_verification_error_summary format_build_verification_progress format_build_verification_result_summary format_build_verification_spinner_status get_build_verification_string_flag parse_build_verification_flags run_build_verification_cli run_build_verification_cli_with verification_github_token_from_flags verification_input_from_flags verification_network_from_flags verification_source_from_flags verification_target_from_flags
+stellar_colibri_verify::cli [struct] BuildVerificationSpinner DefaultCliDependencies ParsedBuildVerificationFlags Terminal
+stellar_colibri_verify::cli [trait] BuildVerificationCliDependencies BuildVerificationCliIo CliVerifier
+stellar_colibri_verify::cli [type_alias] RawWriter
+stellar_colibri_verify::cli::BuildVerificationCliDependencies [function] create_verifier write_evidence write_logs
+stellar_colibri_verify::cli::BuildVerificationCliExitCode [variant] Failed Mismatch NotApplicable Verified
+stellar_colibri_verify::cli::BuildVerificationCliIo [function] env raw_writer read stderr stderr_is_terminal stdout
+stellar_colibri_verify::cli::BuildVerificationSpinner [function] new stop update
+stellar_colibri_verify::cli::CliVerifier [function] verify
+stellar_colibri_verify::cli::ParsedBuildVerificationFlags [function] has help value
+stellar_colibri_verify::connectors [constant] ARTIFACT_TO_COMPARISON_CONNECTOR_ID EXECUTION_TO_ARTIFACT_CONNECTOR_ID IMAGE_TO_EXECUTION_CONNECTOR_ID INPUT_TO_RESOLVE_TARGET_CONNECTOR_ID METADATA_TO_RECIPE_CONNECTOR_ID RECIPE_TO_SOURCE_CONNECTOR_ID SOURCE_TO_IMAGE_CONNECTOR_ID TARGET_TO_METADATA_CONNECTOR_ID
+stellar_colibri_verify::connectors [function] build_verification_artifact_to_comparison build_verification_execution_to_artifact build_verification_image_to_execution build_verification_input_to_resolve_target build_verification_metadata_to_recipe build_verification_recipe_to_source build_verification_source_to_image build_verification_target_to_metadata get_required_build_verification_step_output
+stellar_colibri_verify::connectors [type_alias] VerificationConnector
+stellar_colibri_verify::core [constant] BUILD_VERIFICATION_PACKAGE_VERSION DEFAULT_BUILD_COMMAND_POLICY_ID DEFAULT_BUILD_OPTION_POLICY_ID DEFAULT_BUILD_VERIFICATION_LIMITS DEFAULT_SOURCE_RETRIEVAL_POLICY_ID OFFICIAL_STELLAR_IMAGE_POLICY_ID
+stellar_colibri_verify::core [enum] BuildVerificationStage ContractBuildVerificationInput ContractBuildVerificationMode ContractBuildVerificationResult GitHubArchiveFormat Level NetworkInput NotApplicableReason RecipeProvenance SourceContent SourceKind TargetKind VerificationArchiveFormat VerificationSource VerificationState VerificationStatus VerificationTarget
+stellar_colibri_verify::core [function] accumulate_verification_evidence attach_build_verification_error_context attach_verification_logs compare_wasm_bytes create_contract_build_arguments create_default_verification_policy create_verification_evidence extract_contract_metadata extract_contract_metadata_sections finalize_verification_evidence has_sep58_metadata image_details_for_evidence is_complete_verification_state is_contract_build_verification_input is_credential_bearing_name metadata_entries_for_evidence parse_container_image_reference parse_out_of_band_recipe parse_sep58_recipe redact_contract_build_verification_input redact_url_credentials sha256_hex verification_error_codes
+stellar_colibri_verify::core [module] policy
+stellar_colibri_verify::core [struct] BuildRunnerCapabilities BuildVerificationLimits ContainerImageDetails ContainerImageProvenance ContainerImageReference ContainerImageReferrer ContainerImageSbom ContractBuildRecipe ContractBuildVerificationEvidence ContractMetadataEntry ContractMetadataSection DefaultBuildCommandPolicy DefaultBuildOptionPolicy DefaultSourceRetrievalPolicy ExtractedContractMetadata ImageDetailsEvidence OfficialStellarImagePolicy OutOfBandBuildRecipe PolicyCheck PolicyDecision SourceRetrievalFacts TagEvidence VerificationArtifactEvidence VerificationEvidencePatch VerificationExecutionEvidence VerificationExternalReferenceEvidence VerificationImageEvidence VerificationLedgerObservationEvidence VerificationLogEvent VerificationMetadataEvidence VerificationNetworkEvidence VerificationPolicy VerificationRecipeEvidence VerificationSourceEvidence VerificationTargetEvidence VersionInfo WasmComparison
+stellar_colibri_verify::core [trait] BuildCommandPolicy BuildOptionPolicy ContainerImagePolicy SourceRetrievalPolicy
+stellar_colibri_verify::core [type_alias] BuildArtifactCandidateEvidence DefaultSourceRetrievalPolicyOptions OfficialStellarImagePolicyOptions
+stellar_colibri_verify::core::BuildCommandPolicy [function] evaluate
+stellar_colibri_verify::core::BuildOptionPolicy [function] evaluate
+stellar_colibri_verify::core::BuildRunnerCapabilities [struct_field] cpu_limit hard_disk_limit memory_limit network_isolation pid_limit read_only_root_filesystem timeout
+stellar_colibri_verify::core::BuildRunnerCapabilities [trait_method] serialize
+stellar_colibri_verify::core::BuildVerificationLimits [function] validate
+stellar_colibri_verify::core::BuildVerificationLimits [struct_field] cpus download_timeout_ms max_archive_bytes max_artifact_bytes max_extracted_bytes max_file_bytes max_files max_log_bytes max_log_events max_path_length max_redirects memory_bytes pids timeout_ms
+stellar_colibri_verify::core::BuildVerificationLimits [trait_method] serialize
+stellar_colibri_verify::core::BuildVerificationStage [trait_method] cmp serialize
+stellar_colibri_verify::core::BuildVerificationStage [variant] CompareContractWasm ExecuteContractBuild ParseContractMetadata ResolveBuildImage ResolveSourceArchive ResolveVerificationTarget SelectBuildArtifact ValidateBuildRecipe
+stellar_colibri_verify::core::ContainerImageDetails [function] image_reference
+stellar_colibri_verify::core::ContainerImageDetails [struct_field] architecture config_digest entrypoint environment manifest_digest manifest_media_type os provenance reference referrers registry repository requested_digest resolved_through_index rustup_toolchain sbom user working_directory
+stellar_colibri_verify::core::ContainerImageDetails [trait_method] serialize
+stellar_colibri_verify::core::ContainerImagePolicy [function] evaluate evaluate_reference
+stellar_colibri_verify::core::ContainerImageProvenance [struct_field] parsed predicate_types present signature_verified source_repositories subject_digests
+stellar_colibri_verify::core::ContainerImageProvenance [trait_method] serialize
+stellar_colibri_verify::core::ContainerImageReference [struct_field] digest reference registry repository
+stellar_colibri_verify::core::ContainerImageReference [trait_method] serialize
+stellar_colibri_verify::core::ContainerImageReferrer [struct_field] annotations artifact_type digest media_type
+stellar_colibri_verify::core::ContainerImageReferrer [trait_method] serialize
+stellar_colibri_verify::core::ContainerImageSbom [struct_field] formats present
+stellar_colibri_verify::core::ContainerImageSbom [trait_method] serialize
+stellar_colibri_verify::core::ContractBuildRecipe [struct_field] arguments image metadata options source_sha256 source_uri
+stellar_colibri_verify::core::ContractBuildRecipe [trait_method] serialize
+stellar_colibri_verify::core::ContractBuildVerificationEvidence [struct_field] facts logs mode observed_at package
+stellar_colibri_verify::core::ContractBuildVerificationEvidence [trait_method] serialize
+stellar_colibri_verify::core::ContractBuildVerificationInput [function] from_json mode out_of_band redacted source strict target with_source
+stellar_colibri_verify::core::ContractBuildVerificationInput [trait_method] serialize
+stellar_colibri_verify::core::ContractBuildVerificationInput [variant] OutOfBand StrictSep58
+stellar_colibri_verify::core::ContractBuildVerificationMode [trait_method] serialize
+stellar_colibri_verify::core::ContractBuildVerificationMode [variant] OutOfBand StrictSep58
+stellar_colibri_verify::core::ContractBuildVerificationResult [function] evidence status
+stellar_colibri_verify::core::ContractBuildVerificationResult [trait_method] serialize
+stellar_colibri_verify::core::ContractBuildVerificationResult [variant] Mismatch NotApplicable Verified
+stellar_colibri_verify::core::ContractMetadataEntry [function] new
+stellar_colibri_verify::core::ContractMetadataEntry [struct_field] key value
+stellar_colibri_verify::core::ContractMetadataEntry [trait_method] serialize
+stellar_colibri_verify::core::ContractMetadataSection [struct_field] contains_cli_version entries index
+stellar_colibri_verify::core::ContractMetadataSection [trait_method] serialize
+stellar_colibri_verify::core::DefaultSourceRetrievalPolicy [struct_field] allow_http allow_private_network allowed_hosts
+stellar_colibri_verify::core::ExtractedContractMetadata [struct_field] entries sections selected_section
+stellar_colibri_verify::core::ExtractedContractMetadata [trait_method] serialize
+stellar_colibri_verify::core::GitHubArchiveFormat [trait_method] serialize
+stellar_colibri_verify::core::GitHubArchiveFormat [variant] TarGzip Zip
+stellar_colibri_verify::core::ImageDetailsEvidence [struct_field] environment_variable_names image
+stellar_colibri_verify::core::ImageDetailsEvidence [trait_method] serialize
+stellar_colibri_verify::core::Level [trait_method] serialize
+stellar_colibri_verify::core::Level [variant] Debug Error Info Warning
+stellar_colibri_verify::core::NetworkInput [trait_method] serialize
+stellar_colibri_verify::core::NetworkInput [variant] NetworkConfig Rpc RpcUrl
+stellar_colibri_verify::core::NotApplicableReason [trait_method] serialize
+stellar_colibri_verify::core::NotApplicableReason [variant] MissingSep58Metadata StellarAssetContract
+stellar_colibri_verify::core::OfficialStellarImagePolicy [struct_field] registry repository source_repository
+stellar_colibri_verify::core::OutOfBandBuildRecipe [struct_field] arguments image metadata options source_sha256
+stellar_colibri_verify::core::OutOfBandBuildRecipe [trait_method] serialize
+stellar_colibri_verify::core::PolicyCheck [function] new observed
+stellar_colibri_verify::core::PolicyCheck [struct_field] name passed
+stellar_colibri_verify::core::PolicyCheck [trait_method] serialize
+stellar_colibri_verify::core::PolicyDecision [function] new require
+stellar_colibri_verify::core::PolicyDecision [struct_field] accepted checks policy reasons version warnings
+stellar_colibri_verify::core::PolicyDecision [trait_method] serialize
+stellar_colibri_verify::core::RecipeProvenance [trait_method] serialize
+stellar_colibri_verify::core::RecipeProvenance [variant] CallerSupplied OnChainSep58Metadata
+stellar_colibri_verify::core::SourceContent [trait_method] serialize
+stellar_colibri_verify::core::SourceContent [variant] Archive Directory
+stellar_colibri_verify::core::SourceKind [trait_method] serialize
+stellar_colibri_verify::core::SourceKind [variant] Archive GithubArchive GithubReleaseAsset MetadataUrl Path Url
+stellar_colibri_verify::core::SourceRetrievalFacts [struct_field] redirect resolved_addresses url
+stellar_colibri_verify::core::SourceRetrievalPolicy [function] evaluate
+stellar_colibri_verify::core::TagEvidence [struct_field] encoding value
+stellar_colibri_verify::core::TagEvidence [trait_method] serialize
+stellar_colibri_verify::core::TargetKind [trait_method] serialize
+stellar_colibri_verify::core::TargetKind [variant] ContractId ExternalRef Wasm WasmHash
+stellar_colibri_verify::core::VerificationArchiveFormat [trait_method] serialize
+stellar_colibri_verify::core::VerificationArchiveFormat [variant] Tar TarGzip Zip
+stellar_colibri_verify::core::VerificationArtifactEvidence [struct_field] path sha256 size
+stellar_colibri_verify::core::VerificationArtifactEvidence [trait_method] serialize
+stellar_colibri_verify::core::VerificationEvidencePatch [struct_field] artifact comparison execution image metadata network recipe recipe_provenance source target
+stellar_colibri_verify::core::VerificationEvidencePatch [trait_method] serialize
+stellar_colibri_verify::core::VerificationExecutionEvidence [struct_field] arguments candidates capabilities duration_ms exit_code image limits network_enabled runner runtime_image_digest rustup_toolchain stderr stdout
+stellar_colibri_verify::core::VerificationExecutionEvidence [trait_method] serialize
+stellar_colibri_verify::core::VerificationExternalReferenceEvidence [struct_field] executable_owner instance reference tag
+stellar_colibri_verify::core::VerificationExternalReferenceEvidence [trait_method] serialize
+stellar_colibri_verify::core::VerificationImageEvidence [struct_field] details policy
+stellar_colibri_verify::core::VerificationImageEvidence [trait_method] serialize
+stellar_colibri_verify::core::VerificationLedgerObservationEvidence [struct_field] last_modified_ledger_seq observed_at_ledger
+stellar_colibri_verify::core::VerificationLedgerObservationEvidence [trait_method] serialize
+stellar_colibri_verify::core::VerificationLogEvent [struct_field] code data level message stage timestamp
+stellar_colibri_verify::core::VerificationLogEvent [trait_method] serialize
+stellar_colibri_verify::core::VerificationMetadataEvidence [struct_field] entries section_count selected_section source
+stellar_colibri_verify::core::VerificationMetadataEvidence [trait_method] serialize
+stellar_colibri_verify::core::VerificationNetworkEvidence [struct_field] allow_http input network_passphrase rpc_url
+stellar_colibri_verify::core::VerificationNetworkEvidence [trait_method] serialize
+stellar_colibri_verify::core::VerificationPolicy [struct_field] command image options source
+stellar_colibri_verify::core::VerificationRecipeEvidence [struct_field] command_policy option_policy provenance recipe
+stellar_colibri_verify::core::VerificationRecipeEvidence [trait_method] serialize
+stellar_colibri_verify::core::VerificationSource [function] archive path redacted url
+stellar_colibri_verify::core::VerificationSource [trait_method] serialize
+stellar_colibri_verify::core::VerificationSource [variant] Archive GithubArchive GithubReleaseAsset Path Url
+stellar_colibri_verify::core::VerificationSourceEvidence [struct_field] content content_type format kind policy requested_locator requested_revision resolved_locator resolved_revision sha256 size
+stellar_colibri_verify::core::VerificationSourceEvidence [trait_method] serialize
+stellar_colibri_verify::core::VerificationState [function] evidence is_complete
+stellar_colibri_verify::core::VerificationState [variant] Active Complete
+stellar_colibri_verify::core::VerificationStatus [trait_method] serialize
+stellar_colibri_verify::core::VerificationStatus [variant] Mismatch NotApplicable Verified
+stellar_colibri_verify::core::VerificationTarget [function] contract external hash label redacted wasm
+stellar_colibri_verify::core::VerificationTarget [trait_method] serialize
+stellar_colibri_verify::core::VerificationTarget [variant] ContractId ExternalRef Wasm WasmHash
+stellar_colibri_verify::core::VerificationTargetEvidence [struct_field] contract_id external_reference kind label last_modified_ledger_seq observed_at wasm_hash wasm_length
+stellar_colibri_verify::core::VerificationTargetEvidence [trait_method] serialize
+stellar_colibri_verify::core::VersionInfo [struct_field] name version
+stellar_colibri_verify::core::VersionInfo [trait_method] serialize
+stellar_colibri_verify::core::WasmComparison [struct_field] equal rebuilt_length target_length
+stellar_colibri_verify::core::WasmComparison [trait_method] serialize
+stellar_colibri_verify::core::policy [constant] DEFAULT_BUILD_COMMAND_POLICY_ID DEFAULT_BUILD_OPTION_POLICY_ID DEFAULT_SOURCE_RETRIEVAL_POLICY_ID OFFICIAL_STELLAR_IMAGE_POLICY_ID
+stellar_colibri_verify::core::policy [function] create_default_verification_policy parse_container_image_reference
+stellar_colibri_verify::core::policy [struct] ContainerImageDetails ContainerImageProvenance ContainerImageReference ContainerImageReferrer ContainerImageSbom DefaultBuildCommandPolicy DefaultBuildOptionPolicy DefaultSourceRetrievalPolicy OfficialStellarImagePolicy PolicyCheck PolicyDecision SourceRetrievalFacts VerificationPolicy
+stellar_colibri_verify::core::policy [trait] BuildCommandPolicy BuildOptionPolicy ContainerImagePolicy SourceRetrievalPolicy
+stellar_colibri_verify::core::policy [type_alias] DefaultSourceRetrievalPolicyOptions OfficialStellarImagePolicyOptions
+stellar_colibri_verify::core::policy::BuildCommandPolicy [function] evaluate
+stellar_colibri_verify::core::policy::BuildOptionPolicy [function] evaluate
+stellar_colibri_verify::core::policy::ContainerImageDetails [function] image_reference
+stellar_colibri_verify::core::policy::ContainerImageDetails [struct_field] architecture config_digest entrypoint environment manifest_digest manifest_media_type os provenance reference referrers registry repository requested_digest resolved_through_index rustup_toolchain sbom user working_directory
+stellar_colibri_verify::core::policy::ContainerImageDetails [trait_method] serialize
+stellar_colibri_verify::core::policy::ContainerImagePolicy [function] evaluate evaluate_reference
+stellar_colibri_verify::core::policy::ContainerImageProvenance [struct_field] parsed predicate_types present signature_verified source_repositories subject_digests
+stellar_colibri_verify::core::policy::ContainerImageProvenance [trait_method] serialize
+stellar_colibri_verify::core::policy::ContainerImageReference [struct_field] digest reference registry repository
+stellar_colibri_verify::core::policy::ContainerImageReference [trait_method] serialize
+stellar_colibri_verify::core::policy::ContainerImageReferrer [struct_field] annotations artifact_type digest media_type
+stellar_colibri_verify::core::policy::ContainerImageReferrer [trait_method] serialize
+stellar_colibri_verify::core::policy::ContainerImageSbom [struct_field] formats present
+stellar_colibri_verify::core::policy::ContainerImageSbom [trait_method] serialize
+stellar_colibri_verify::core::policy::DefaultSourceRetrievalPolicy [struct_field] allow_http allow_private_network allowed_hosts
+stellar_colibri_verify::core::policy::OfficialStellarImagePolicy [struct_field] registry repository source_repository
+stellar_colibri_verify::core::policy::PolicyCheck [function] new observed
+stellar_colibri_verify::core::policy::PolicyCheck [struct_field] name passed
+stellar_colibri_verify::core::policy::PolicyCheck [trait_method] serialize
+stellar_colibri_verify::core::policy::PolicyDecision [function] new require
+stellar_colibri_verify::core::policy::PolicyDecision [struct_field] accepted checks policy reasons version warnings
+stellar_colibri_verify::core::policy::PolicyDecision [trait_method] serialize
+stellar_colibri_verify::core::policy::SourceRetrievalFacts [struct_field] redirect resolved_addresses url
+stellar_colibri_verify::core::policy::SourceRetrievalPolicy [function] evaluate
+stellar_colibri_verify::core::policy::VerificationPolicy [struct_field] command image options source
+stellar_colibri_verify::image [function] resolve_container_image
+stellar_colibri_verify::image [struct] OciContainerImageResolver
+stellar_colibri_verify::image [trait] ContainerImageResolver
+stellar_colibri_verify::image [type_alias] OciContainerImageResolverOptions
+stellar_colibri_verify::image::ContainerImageResolver [function] resolve
+stellar_colibri_verify::image::OciContainerImageResolver [struct_field] client download_timeout_ms max_metadata_bytes max_redirects max_referrers
+stellar_colibri_verify::pipelines [constant] ARTIFACT_TO_COMPARISON_CONNECTOR_ID BUILD_VERIFICATION_PIPELINE_ID EXECUTION_TO_ARTIFACT_CONNECTOR_ID IMAGE_TO_EXECUTION_CONNECTOR_ID INPUT_TO_RESOLVE_TARGET_CONNECTOR_ID METADATA_TO_RECIPE_CONNECTOR_ID RECIPE_TO_SOURCE_CONNECTOR_ID SOURCE_TO_IMAGE_CONNECTOR_ID TARGET_TO_METADATA_CONNECTOR_ID
+stellar_colibri_verify::pipelines [function] build_verification_artifact_to_comparison build_verification_execution_to_artifact build_verification_image_to_execution build_verification_input_to_resolve_target build_verification_metadata_to_recipe build_verification_recipe_to_source build_verification_source_to_image build_verification_target_to_metadata create_build_verification_pipeline get_required_build_verification_step_output
+stellar_colibri_verify::pipelines [module] connectors
+stellar_colibri_verify::pipelines [struct] BuildVerificationPipeline BuildVerificationRuntime BuildVerificationSteps VerificationStep
+stellar_colibri_verify::pipelines [trait] BuildVerificationPipelinePlugin
+stellar_colibri_verify::pipelines [type_alias] BuildVerificationChannel BuildVerificationContext BuildVerificationPipelineInput VerificationConnector
+stellar_colibri_verify::pipelines::BuildVerificationPipeline [function] add_plugin context convee dependencies graph id plugins remove_plugin run run_with validate with_plugin
+stellar_colibri_verify::pipelines::BuildVerificationPipeline [struct_field] steps
+stellar_colibri_verify::pipelines::BuildVerificationPipelinePlugin [function] finally id on_error on_input on_output target
+stellar_colibri_verify::pipelines::BuildVerificationRuntime [struct_field] dependencies
+stellar_colibri_verify::pipelines::BuildVerificationSteps [struct_field] artifact_to_comparison compare_contract_wasm execute_contract_build execution_to_artifact image_to_execution input metadata_to_recipe parse_contract_metadata recipe_to_source resolve_build_image resolve_source_archive resolve_verification_target select_build_artifact source_to_image target_to_metadata validate_build_recipe
+stellar_colibri_verify::pipelines::VerificationStep [function] id new run_with
+stellar_colibri_verify::pipelines::connectors [constant] ARTIFACT_TO_COMPARISON_CONNECTOR_ID EXECUTION_TO_ARTIFACT_CONNECTOR_ID IMAGE_TO_EXECUTION_CONNECTOR_ID INPUT_TO_RESOLVE_TARGET_CONNECTOR_ID METADATA_TO_RECIPE_CONNECTOR_ID RECIPE_TO_SOURCE_CONNECTOR_ID SOURCE_TO_IMAGE_CONNECTOR_ID TARGET_TO_METADATA_CONNECTOR_ID
+stellar_colibri_verify::pipelines::connectors [function] build_verification_artifact_to_comparison build_verification_execution_to_artifact build_verification_image_to_execution build_verification_input_to_resolve_target build_verification_metadata_to_recipe build_verification_recipe_to_source build_verification_source_to_image build_verification_target_to_metadata get_required_build_verification_step_output
+stellar_colibri_verify::pipelines::connectors [type_alias] VerificationConnector
+stellar_colibri_verify::policy [constant] DEFAULT_BUILD_COMMAND_POLICY_ID DEFAULT_BUILD_OPTION_POLICY_ID DEFAULT_SOURCE_RETRIEVAL_POLICY_ID OFFICIAL_STELLAR_IMAGE_POLICY_ID
+stellar_colibri_verify::policy [function] create_default_verification_policy parse_container_image_reference
+stellar_colibri_verify::policy [struct] ContainerImageDetails ContainerImageProvenance ContainerImageReference ContainerImageReferrer ContainerImageSbom DefaultBuildCommandPolicy DefaultBuildOptionPolicy DefaultSourceRetrievalPolicy OfficialStellarImagePolicy PolicyCheck PolicyDecision SourceRetrievalFacts VerificationPolicy
+stellar_colibri_verify::policy [trait] BuildCommandPolicy BuildOptionPolicy ContainerImagePolicy SourceRetrievalPolicy
+stellar_colibri_verify::policy [type_alias] DefaultSourceRetrievalPolicyOptions OfficialStellarImagePolicyOptions
+stellar_colibri_verify::policy::BuildCommandPolicy [function] evaluate
+stellar_colibri_verify::policy::BuildOptionPolicy [function] evaluate
+stellar_colibri_verify::policy::ContainerImageDetails [function] image_reference
+stellar_colibri_verify::policy::ContainerImageDetails [struct_field] architecture config_digest entrypoint environment manifest_digest manifest_media_type os provenance reference referrers registry repository requested_digest resolved_through_index rustup_toolchain sbom user working_directory
+stellar_colibri_verify::policy::ContainerImageDetails [trait_method] serialize
+stellar_colibri_verify::policy::ContainerImagePolicy [function] evaluate evaluate_reference
+stellar_colibri_verify::policy::ContainerImageProvenance [struct_field] parsed predicate_types present signature_verified source_repositories subject_digests
+stellar_colibri_verify::policy::ContainerImageProvenance [trait_method] serialize
+stellar_colibri_verify::policy::ContainerImageReference [struct_field] digest reference registry repository
+stellar_colibri_verify::policy::ContainerImageReference [trait_method] serialize
+stellar_colibri_verify::policy::ContainerImageReferrer [struct_field] annotations artifact_type digest media_type
+stellar_colibri_verify::policy::ContainerImageReferrer [trait_method] serialize
+stellar_colibri_verify::policy::ContainerImageSbom [struct_field] formats present
+stellar_colibri_verify::policy::ContainerImageSbom [trait_method] serialize
+stellar_colibri_verify::policy::DefaultSourceRetrievalPolicy [struct_field] allow_http allow_private_network allowed_hosts
+stellar_colibri_verify::policy::OfficialStellarImagePolicy [struct_field] registry repository source_repository
+stellar_colibri_verify::policy::PolicyCheck [function] new observed
+stellar_colibri_verify::policy::PolicyCheck [struct_field] name passed
+stellar_colibri_verify::policy::PolicyCheck [trait_method] serialize
+stellar_colibri_verify::policy::PolicyDecision [function] new require
+stellar_colibri_verify::policy::PolicyDecision [struct_field] accepted checks policy reasons version warnings
+stellar_colibri_verify::policy::PolicyDecision [trait_method] serialize
+stellar_colibri_verify::policy::SourceRetrievalFacts [struct_field] redirect resolved_addresses url
+stellar_colibri_verify::policy::SourceRetrievalPolicy [function] evaluate
+stellar_colibri_verify::policy::VerificationPolicy [struct_field] command image options source
+stellar_colibri_verify::processes [function] compare_contract_wasm execute_contract_build parse_contract_metadata requested_recipe resolve_build_image resolve_source_archive resolve_verification_target select_build_artifact validate_build_recipe
+stellar_colibri_verify::processes [struct] ExecutedBuild ParsedMetadata ResolvedBuildImage ResolvedSource SelectedBuildArtifact ValidatedRecipe VerificationProcessInput VerificationTargetData
+stellar_colibri_verify::processes [type_alias] CompareContractWasmInput CompareContractWasmOutput ExecuteContractBuildInput ExecuteContractBuildOutput ParseContractMetadataInput ParseContractMetadataOutput ResolveBuildImageInput ResolveBuildImageOutput ResolveSourceArchiveInput ResolveSourceArchiveOutput ResolveVerificationTargetInput ResolveVerificationTargetOutput SelectBuildArtifactInput SelectBuildArtifactOutput ValidateBuildRecipeInput ValidateBuildRecipeOutput
+stellar_colibri_verify::processes::ExecutedBuild [struct_field] build_arguments candidates execution prior
+stellar_colibri_verify::processes::ParsedMetadata [struct_field] metadata prior
+stellar_colibri_verify::processes::ResolvedBuildImage [struct_field] image image_policy prior rustup_toolchain
+stellar_colibri_verify::processes::ResolvedSource [struct_field] prior source
+stellar_colibri_verify::processes::SelectedBuildArtifact [struct_field] artifact prior
+stellar_colibri_verify::processes::ValidatedRecipe [struct_field] prior recipe
+stellar_colibri_verify::processes::VerificationProcessInput [function] new
+stellar_colibri_verify::processes::VerificationProcessInput [struct_field] dependencies state
+stellar_colibri_verify::processes::VerificationTargetData [struct_field] request wasm wasm_hash
+stellar_colibri_verify::providers [enum] ResolvedVerificationTarget VerificationNetwork
+stellar_colibri_verify::providers [function] build_pinned_source_request build_pinned_source_request_with collect_bounded_source_response collect_source_dns_addresses create_verification_ledger_entries decode_github_release_asset decode_github_revision normalize_source_response_headers normalize_verification_network redact_source_url resolve_container_image retrieve_pinned_http_resource
+stellar_colibri_verify::providers [module] image source target
+stellar_colibri_verify::providers [struct] ArchiveVerificationSourceProvider DefaultVerificationSourceProvider DefaultVerificationTargetResolver FileVerificationSourceProvider GitHubVerificationSourceProvider HttpVerificationSourceProvider NormalizedVerificationNetwork OciContainerImageResolver PinnedAddressHttpTransport PinnedHttpClient PinnedHttpRequest PinnedHttpResource SourceHttpResponse SourceHttpTransportInput StellarVerificationTargetResolver SystemSourceAddressResolver VerificationSourceProviderInput
+stellar_colibri_verify::providers [trait] ContainerImageResolver SourceAddressResolver SourceHttpTransport VerificationSourceProvider VerificationTargetResolver
+stellar_colibri_verify::providers [type_alias] DefaultVerificationSourceProviderOptions GitHubVerificationSourceProviderOptions HttpVerificationSourceProviderOptions OciContainerImageResolverOptions SourceHeaders SourceHeadersForUrl
+stellar_colibri_verify::providers::ContainerImageResolver [function] resolve
+stellar_colibri_verify::providers::DefaultVerificationSourceProvider [struct_field] client github_token url_headers
+stellar_colibri_verify::providers::DefaultVerificationTargetResolver [function] new with_clock
+stellar_colibri_verify::providers::GitHubVerificationSourceProvider [struct_field] client token
+stellar_colibri_verify::providers::HttpVerificationSourceProvider [struct_field] client headers
+stellar_colibri_verify::providers::NormalizedVerificationNetwork [struct_field] evidence ledger_entries
+stellar_colibri_verify::providers::OciContainerImageResolver [struct_field] client download_timeout_ms max_metadata_bytes max_redirects max_referrers
+stellar_colibri_verify::providers::PinnedHttpClient [function] retrieve
+stellar_colibri_verify::providers::PinnedHttpClient [struct_field] address_resolver policy transport
+stellar_colibri_verify::providers::PinnedHttpRequest [function] new
+stellar_colibri_verify::providers::PinnedHttpRequest [struct_field] accept_status headers headers_for_url limits max_bytes url
+stellar_colibri_verify::providers::PinnedHttpResource [struct_field] bytes final_url headers policy requested_url status
+stellar_colibri_verify::providers::ResolvedVerificationTarget [function] evidence from_wasm wasm
+stellar_colibri_verify::providers::ResolvedVerificationTarget [variant] StellarAssetContract Wasm
+stellar_colibri_verify::providers::SourceAddressResolver [function] resolve
+stellar_colibri_verify::providers::SourceHttpResponse [struct_field] bytes headers status
+stellar_colibri_verify::providers::SourceHttpTransport [function] request
+stellar_colibri_verify::providers::SourceHttpTransportInput [struct_field] approved_addresses headers max_bytes timeout_ms url
+stellar_colibri_verify::providers::StellarVerificationTargetResolver [function] new with_clock
+stellar_colibri_verify::providers::VerificationNetwork [variant] NetworkConfig Rpc RpcUrl
+stellar_colibri_verify::providers::VerificationSourceProvider [function] resolve
+stellar_colibri_verify::providers::VerificationSourceProviderInput [struct_field] limits metadata_url source strict
+stellar_colibri_verify::providers::VerificationTargetResolver [function] resolve
+stellar_colibri_verify::providers::image [function] resolve_container_image
+stellar_colibri_verify::providers::image [struct] OciContainerImageResolver
+stellar_colibri_verify::providers::image [trait] ContainerImageResolver
+stellar_colibri_verify::providers::image [type_alias] OciContainerImageResolverOptions
+stellar_colibri_verify::providers::image::ContainerImageResolver [function] resolve
+stellar_colibri_verify::providers::image::OciContainerImageResolver [struct_field] client download_timeout_ms max_metadata_bytes max_redirects max_referrers
+stellar_colibri_verify::providers::source [function] build_pinned_source_request build_pinned_source_request_with collect_bounded_source_response collect_source_dns_addresses decode_github_release_asset decode_github_revision normalize_source_response_headers redact_source_url retrieve_pinned_http_resource
+stellar_colibri_verify::providers::source [struct] ArchiveVerificationSourceProvider DefaultVerificationSourceProvider FileVerificationSourceProvider GitHubVerificationSourceProvider HttpVerificationSourceProvider PinnedAddressHttpTransport PinnedHttpClient PinnedHttpRequest PinnedHttpResource SourceHttpResponse SourceHttpTransportInput SystemSourceAddressResolver VerificationSourceProviderInput
+stellar_colibri_verify::providers::source [trait] SourceAddressResolver SourceHttpTransport VerificationSourceProvider
+stellar_colibri_verify::providers::source [type_alias] DefaultVerificationSourceProviderOptions GitHubVerificationSourceProviderOptions HttpVerificationSourceProviderOptions SourceHeaders SourceHeadersForUrl
+stellar_colibri_verify::providers::source::DefaultVerificationSourceProvider [struct_field] client github_token url_headers
+stellar_colibri_verify::providers::source::GitHubVerificationSourceProvider [struct_field] client token
+stellar_colibri_verify::providers::source::HttpVerificationSourceProvider [struct_field] client headers
+stellar_colibri_verify::providers::source::PinnedHttpClient [function] retrieve
+stellar_colibri_verify::providers::source::PinnedHttpClient [struct_field] address_resolver policy transport
+stellar_colibri_verify::providers::source::PinnedHttpRequest [function] new
+stellar_colibri_verify::providers::source::PinnedHttpRequest [struct_field] accept_status headers headers_for_url limits max_bytes url
+stellar_colibri_verify::providers::source::PinnedHttpResource [struct_field] bytes final_url headers policy requested_url status
+stellar_colibri_verify::providers::source::SourceAddressResolver [function] resolve
+stellar_colibri_verify::providers::source::SourceHttpResponse [struct_field] bytes headers status
+stellar_colibri_verify::providers::source::SourceHttpTransport [function] request
+stellar_colibri_verify::providers::source::SourceHttpTransportInput [struct_field] approved_addresses headers max_bytes timeout_ms url
+stellar_colibri_verify::providers::source::VerificationSourceProvider [function] resolve
+stellar_colibri_verify::providers::source::VerificationSourceProviderInput [struct_field] limits metadata_url source strict
+stellar_colibri_verify::providers::target [enum] ResolvedVerificationTarget VerificationNetwork
+stellar_colibri_verify::providers::target [function] create_verification_ledger_entries normalize_verification_network
+stellar_colibri_verify::providers::target [struct] DefaultVerificationTargetResolver NormalizedVerificationNetwork StellarVerificationTargetResolver
+stellar_colibri_verify::providers::target [trait] VerificationTargetResolver
+stellar_colibri_verify::providers::target::DefaultVerificationTargetResolver [function] new with_clock
+stellar_colibri_verify::providers::target::NormalizedVerificationNetwork [struct_field] evidence ledger_entries
+stellar_colibri_verify::providers::target::ResolvedVerificationTarget [function] evidence from_wasm wasm
+stellar_colibri_verify::providers::target::ResolvedVerificationTarget [variant] StellarAssetContract Wasm
+stellar_colibri_verify::providers::target::StellarVerificationTargetResolver [function] new with_clock
+stellar_colibri_verify::providers::target::VerificationNetwork [variant] NetworkConfig Rpc RpcUrl
+stellar_colibri_verify::providers::target::VerificationTargetResolver [function] resolve
+stellar_colibri_verify::reporting [enum] FailureStatus VerificationLogFormat
+stellar_colibri_verify::reporting [function] record_verification_log render_text_event serialize_build_verification_error write_verification_evidence write_verification_logs
+stellar_colibri_verify::reporting [struct] BoundedVerificationLogCollector BuildVerificationFailureReport RecordVerificationLogInput VerificationLogging
+stellar_colibri_verify::reporting [trait] VerificationEvidenceDocument VerificationLogger
+stellar_colibri_verify::reporting::BoundedVerificationLogCollector [function] events new
+stellar_colibri_verify::reporting::BuildVerificationFailureReport [function] from_error with_fallback
+stellar_colibri_verify::reporting::BuildVerificationFailureReport [struct_field] error evidence logs status
+stellar_colibri_verify::reporting::BuildVerificationFailureReport [trait_method] serialize
+stellar_colibri_verify::reporting::FailureStatus [trait_method] serialize
+stellar_colibri_verify::reporting::FailureStatus [variant] Failed
+stellar_colibri_verify::reporting::RecordVerificationLogInput [struct_field] event limits logging logs
+stellar_colibri_verify::reporting::VerificationEvidenceDocument [function] document
+stellar_colibri_verify::reporting::VerificationLogFormat [trait_method] serialize
+stellar_colibri_verify::reporting::VerificationLogFormat [variant] Jsonl Text
+stellar_colibri_verify::reporting::VerificationLogger [function] log
+stellar_colibri_verify::reporting::VerificationLogging [function] record
+stellar_colibri_verify::reporting::VerificationLogging [struct_field] logger strict
+stellar_colibri_verify::runners [enum] PullPolicy
+stellar_colibri_verify::runners [external] DockerCommand DockerConnection
+stellar_colibri_verify::runners [function] attach_docker_cleanup_failure build_container_arguments build_docker_command collect_bounded_docker_log_stream demultiplex_docker_logs detect_docker_options get_docker_user_from_source_owner resolve_docker_options
+stellar_colibri_verify::runners [struct] ContainerExit ContractBuildPlan ContractBuildRunnerOutput DockerBuildRunner DockerBuildRunnerConfig DockerConnectionConfig DockerLogs
+stellar_colibri_verify::runners [trait] ContractBuildRunner DockerBuildClient
+stellar_colibri_verify::runners [type_alias] AttachedContainer
+stellar_colibri_verify::runners::ContainerExit [struct_field] logs status
+stellar_colibri_verify::runners::ContractBuildPlan [struct_field] allow_network arguments image limits rustup_toolchain source_directory
+stellar_colibri_verify::runners::ContractBuildRunner [function] run
+stellar_colibri_verify::runners::ContractBuildRunnerOutput [struct_field] capabilities duration_ms exit_code runner runtime_image_digest stderr stdout
+stellar_colibri_verify::runners::ContractBuildRunnerOutput [trait_method] serialize
+stellar_colibri_verify::runners::DockerBuildClient [function] execute start
+stellar_colibri_verify::runners::DockerBuildRunner [function] from_docker_client new
+stellar_colibri_verify::runners::DockerBuildRunnerConfig [struct_field] connection container_name_prefix pull
+stellar_colibri_verify::runners::DockerConnectionConfig [function] discover
+stellar_colibri_verify::runners::DockerConnectionConfig [struct_field] docker_host docker_socket_path
+stellar_colibri_verify::runners::DockerLogs [struct_field] stderr stdout
+stellar_colibri_verify::runners::PullPolicy [variant] Always Cached
+stellar_colibri_verify::source [function] build_pinned_source_request build_pinned_source_request_with collect_bounded_source_response collect_source_dns_addresses decode_github_release_asset decode_github_revision normalize_source_response_headers redact_source_url retrieve_pinned_http_resource
+stellar_colibri_verify::source [struct] ArchiveVerificationSourceProvider DefaultVerificationSourceProvider FileVerificationSourceProvider GitHubVerificationSourceProvider HttpVerificationSourceProvider PinnedAddressHttpTransport PinnedHttpClient PinnedHttpRequest PinnedHttpResource SourceHttpResponse SourceHttpTransportInput SystemSourceAddressResolver VerificationSourceProviderInput
+stellar_colibri_verify::source [trait] SourceAddressResolver SourceHttpTransport VerificationSourceProvider
+stellar_colibri_verify::source [type_alias] DefaultVerificationSourceProviderOptions GitHubVerificationSourceProviderOptions HttpVerificationSourceProviderOptions SourceHeaders SourceHeadersForUrl
+stellar_colibri_verify::source::DefaultVerificationSourceProvider [struct_field] client github_token url_headers
+stellar_colibri_verify::source::GitHubVerificationSourceProvider [struct_field] client token
+stellar_colibri_verify::source::HttpVerificationSourceProvider [struct_field] client headers
+stellar_colibri_verify::source::PinnedHttpClient [function] retrieve
+stellar_colibri_verify::source::PinnedHttpClient [struct_field] address_resolver policy transport
+stellar_colibri_verify::source::PinnedHttpRequest [function] new
+stellar_colibri_verify::source::PinnedHttpRequest [struct_field] accept_status headers headers_for_url limits max_bytes url
+stellar_colibri_verify::source::PinnedHttpResource [struct_field] bytes final_url headers policy requested_url status
+stellar_colibri_verify::source::SourceAddressResolver [function] resolve
+stellar_colibri_verify::source::SourceHttpResponse [struct_field] bytes headers status
+stellar_colibri_verify::source::SourceHttpTransport [function] request
+stellar_colibri_verify::source::SourceHttpTransportInput [struct_field] approved_addresses headers max_bytes timeout_ms url
+stellar_colibri_verify::source::VerificationSourceProvider [function] resolve
+stellar_colibri_verify::source::VerificationSourceProviderInput [struct_field] limits metadata_url source strict
+stellar_colibri_verify::steps [constant] COMPARE_CONTRACT_WASM_STEP_ID EXECUTE_CONTRACT_BUILD_STEP_ID PARSE_CONTRACT_METADATA_STEP_ID RESOLVE_BUILD_IMAGE_STEP_ID RESOLVE_SOURCE_ARCHIVE_STEP_ID RESOLVE_VERIFICATION_TARGET_STEP_ID SELECT_BUILD_ARTIFACT_STEP_ID VALIDATE_BUILD_RECIPE_STEP_ID
+stellar_colibri_verify::steps [external] NamedStep
+stellar_colibri_verify::steps [function] create_compare_contract_wasm_step create_execute_contract_build_step create_parse_contract_metadata_step create_resolve_build_image_step create_resolve_source_archive_step create_resolve_verification_target_step create_select_build_artifact_step create_validate_build_recipe_step
+stellar_colibri_verify::target [enum] ResolvedVerificationTarget VerificationNetwork
+stellar_colibri_verify::target [function] create_verification_ledger_entries normalize_verification_network
+stellar_colibri_verify::target [struct] DefaultVerificationTargetResolver NormalizedVerificationNetwork StellarVerificationTargetResolver
+stellar_colibri_verify::target [trait] VerificationTargetResolver
+stellar_colibri_verify::target::DefaultVerificationTargetResolver [function] new with_clock
+stellar_colibri_verify::target::NormalizedVerificationNetwork [struct_field] evidence ledger_entries
+stellar_colibri_verify::target::ResolvedVerificationTarget [function] evidence from_wasm wasm
+stellar_colibri_verify::target::ResolvedVerificationTarget [variant] StellarAssetContract Wasm
+stellar_colibri_verify::target::StellarVerificationTargetResolver [function] new with_clock
+stellar_colibri_verify::target::VerificationNetwork [variant] NetworkConfig Rpc RpcUrl
+stellar_colibri_verify::target::VerificationTargetResolver [function] resolve

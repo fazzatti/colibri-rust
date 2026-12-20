@@ -1,0 +1,179 @@
+{
+  "read": {
+    "rpc": [
+      "simulateTransaction"
+    ],
+    "stages": [
+      "build-transaction",
+      "simulate-transaction"
+    ],
+    "envelopes": [
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLACYloAAAAAAAAAAAgAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAJaW5jcmVtZW50AAAAAAAAAQAAAAMAAAAyAAAAAAAAAAAAAAAA"
+    ],
+    "polls": [],
+    "value": "AAAAAwAAADI="
+  },
+  "classic": {
+    "rpc": [
+      "getAccount",
+      "sendTransaction",
+      "getTransaction"
+    ],
+    "stages": [
+      "build-transaction",
+      "envelope-signing-requirements",
+      "sign-envelope",
+      "send-transaction",
+      "parse-classic-transaction-outcome"
+    ],
+    "envelopes": [
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAGQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAAAAAAAAAAAAfQAAAAAAAAABFEbSLAAAAEBqCQntHFkGyZBKw5QpjvV64gqzHWbPg6AoRAL2lg1IC8x2WZo7BbRAFlvF4dQcvNTCkmh6j/veKofL7ug4zckJ"
+    ],
+    "polls": [
+      "afc04dd2188da3b6c24df19c393cc901ed28e9a5383efc4be7e412c0e6dc0a75"
+    ],
+    "hash": "afc04dd2188da3b6c24df19c393cc901ed28e9a5383efc4be7e412c0e6dc0a75",
+    "ledger": 411,
+    "createdAt": 1700000000,
+    "fee": "125"
+  },
+  "poll": {
+    "rpc": [
+      "getAccount",
+      "sendTransaction",
+      "getTransaction",
+      "getTransaction"
+    ],
+    "stages": [
+      "build-transaction",
+      "envelope-signing-requirements",
+      "sign-envelope",
+      "send-transaction",
+      "parse-classic-transaction-outcome"
+    ],
+    "envelopes": [
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAGQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAAAAAAAAAAAAfQAAAAAAAAABFEbSLAAAAEBqCQntHFkGyZBKw5QpjvV64gqzHWbPg6AoRAL2lg1IC8x2WZo7BbRAFlvF4dQcvNTCkmh6j/veKofL7ug4zckJ"
+    ],
+    "polls": [
+      "afc04dd2188da3b6c24df19c393cc901ed28e9a5383efc4be7e412c0e6dc0a75",
+      "afc04dd2188da3b6c24df19c393cc901ed28e9a5383efc4be7e412c0e6dc0a75"
+    ],
+    "hash": "afc04dd2188da3b6c24df19c393cc901ed28e9a5383efc4be7e412c0e6dc0a75",
+    "ledger": 411,
+    "createdAt": 1700000000,
+    "fee": "125"
+  },
+  "rejected": {
+    "rpc": [
+      "getAccount",
+      "sendTransaction"
+    ],
+    "stages": [
+      "build-transaction",
+      "envelope-signing-requirements",
+      "sign-envelope",
+      "send-transaction"
+    ],
+    "envelopes": [
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAGQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAAAAAAAAAAAAfQAAAAAAAAABFEbSLAAAAEBqCQntHFkGyZBKw5QpjvV64gqzHWbPg6AoRAL2lg1IC8x2WZo7BbRAFlvF4dQcvNTCkmh6j/veKofL7ug4zckJ"
+    ],
+    "polls": [],
+    "error": "STX_005"
+  },
+  "transport": {
+    "rpc": [
+      "getAccount",
+      "sendTransaction"
+    ],
+    "stages": [
+      "build-transaction",
+      "envelope-signing-requirements",
+      "sign-envelope",
+      "send-transaction"
+    ],
+    "envelopes": [
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAGQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAAAAAAAAAAAAfQAAAAAAAAABFEbSLAAAAEBqCQntHFkGyZBKw5QpjvV64gqzHWbPg6AoRAL2lg1IC8x2WZo7BbRAFlvF4dQcvNTCkmh6j/veKofL7ug4zckJ"
+    ],
+    "polls": [],
+    "error": "STX_002"
+  },
+  "invoke": {
+    "rpc": [
+      "getAccount",
+      "simulateTransaction",
+      "getLatestLedger",
+      "sendTransaction",
+      "getTransaction"
+    ],
+    "stages": [
+      "build-transaction",
+      "simulate-transaction",
+      "sign-auth-entries",
+      "assemble-for-enforcement",
+      "enforce-simulation",
+      "assemble-transaction",
+      "envelope-signing-requirements",
+      "sign-envelope",
+      "send-transaction"
+    ],
+    "envelopes": [
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAGQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAJaW5jcmVtZW50AAAAAAAAAQAAAAMAAAAyAAAAAAAAAAAAAAAA",
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAToQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAJaW5jcmVtZW50AAAAAAAAAQAAAAMAAAAyAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAV4AAAAAAAAAAAAAAAAAABOIAAAAAEURtIsAAAAQEdJAFavhNVdAlKJxbXKNNS7BeUDDCo/ELt1pXoX41r/SU/ObQdmcTSug3BWpQ41c2GFv/rMgEqz2HP7IsfIjwE="
+    ],
+    "polls": [
+      "66e3ca42336803cadef1c5807d44ea0ef75c3298c80e317ad5efa8ddf1a56c3b"
+    ],
+    "hash": "66e3ca42336803cadef1c5807d44ea0ef75c3298c80e317ad5efa8ddf1a56c3b",
+    "ledger": 411,
+    "createdAt": 1700000000,
+    "value": "AAAAAwAAADM="
+  },
+  "delegated": {
+    "rpc": [
+      "getAccount",
+      "simulateTransaction",
+      "getLatestLedger",
+      "simulateTransaction",
+      "sendTransaction",
+      "getTransaction"
+    ],
+    "stages": [
+      "build-transaction",
+      "simulate-transaction",
+      "sign-auth-entries",
+      "assemble-for-enforcement",
+      "enforce-simulation",
+      "assemble-transaction",
+      "envelope-signing-requirements",
+      "sign-envelope",
+      "send-transaction"
+    ],
+    "envelopes": [
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAGQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAJaW5jcmVtZW50AAAAAAAAAQAAAAMAAAAyAAAAAAAAAAAAAAAA",
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAToQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAJaW5jcmVtZW50AAAAAAAAAQAAAAMAAAAyAAAAAQAAAAMAAAABCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkAAAAAAAAAEwAAAakAAAABAAAAAQAAAAAAAAAAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3YoAAAAQAAAAAQAAAAEAAAARAAAAAQAAAAIAAAAPAAAACnB1YmxpY19rZXkAAAAAAA0AAAAgURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3YoAAAAPAAAACXNpZ25hdHVyZQAAAAAAAA0AAABABmrvoFW8ubMxXiYAN6TruepaILK9h68DJdE6PYBiQJQ7JC5OpPmOd/kplt1FZMAoTiXQDAjg3956m39ohErzBwAAAAAAAAAAAAAAAQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAAAACWluY3JlbWVudAAAAAAAAAEAAAADAAAAMgAAAAAAAAABAAAAAAAAAAAAAAAAAAAFeAAAAAAAAAAAAAAAAAAATiAAAAAA",
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAdZQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAJaW5jcmVtZW50AAAAAAAAAQAAAAMAAAAyAAAAAQAAAAMAAAABCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkAAAAAAAAAEwAAAakAAAABAAAAAQAAAAAAAAAAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3YoAAAAQAAAAAQAAAAEAAAARAAAAAQAAAAIAAAAPAAAACnB1YmxpY19rZXkAAAAAAA0AAAAgURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3YoAAAAPAAAACXNpZ25hdHVyZQAAAAAAAA0AAABABmrvoFW8ubMxXiYAN6TruepaILK9h68DJdE6PYBiQJQ7JC5OpPmOd/kplt1FZMAoTiXQDAjg3956m39ohErzBwAAAAAAAAAAAAAAAQICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAAAACWluY3JlbWVudAAAAAAAAAEAAAADAAAAMgAAAAAAAAABAAAAAAAAAAAAAAAAAAAFeAAAAAAAAAAAAAAAAAAAdTAAAAABFEbSLAAAAEA7nRysfNs987UAVpDJn3yLGQO0DY2mlAiQLzuaSlywBsay4qBeTv1Jlb8YAzHGA9X3aMUV7UXxHeErK7Tb33EC"
+    ],
+    "polls": [
+      "3f266b5172802f96237a766b6bc289bb74a072cd1db3d099beb9a49750e2d08d"
+    ],
+    "hash": "3f266b5172802f96237a766b6bc289bb74a072cd1db3d099beb9a49750e2d08d",
+    "ledger": 411,
+    "createdAt": 1700000000,
+    "value": "AAAAAwAAADM="
+  },
+  "simulationError": {
+    "rpc": [
+      "getAccount",
+      "simulateTransaction"
+    ],
+    "stages": [
+      "build-transaction",
+      "simulate-transaction"
+    ],
+    "envelopes": [
+      "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAGQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAAAAJaW5jcmVtZW50AAAAAAAAAQAAAAMAAAAyAAAAAAAAAAAAAAAA"
+    ],
+    "polls": [],
+    "error": "SIM_002"
+  }
+}

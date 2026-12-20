@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["amount", "codec", "read", "signer", "stream", "throughput"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.93"
+publish = false
+
+[workspace.dependencies]
+# Rename the dependency to exercise Cargo's public crate boundary.
+colibri = { package = "stellar-colibri", path = "../../stellar-colibri", version = "=1.0.0" }
+tokio = { version = "1", features = ["macros", "rt"] }
+serde_json = "1"
+
+# Integration binaries share the same library and can otherwise accumulate
+# many gigabytes of debug symbols. Use CARGO_PROFILE_DEV_DEBUG=2 for a debugger.
+[profile.dev]
+debug = 0
+
+[profile.release]
+lto = "thin"
+overflow-checks = true

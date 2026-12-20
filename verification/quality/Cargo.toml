@@ -1,0 +1,15 @@
+[package]
+name = "stellar-colibri-quality"
+version = "0.0.0"
+edition = "2024"
+publish = false
+default-run = "stellar-colibri-quality"
+
+[workspace]
+
+[dependencies]
+proc-macro2 = { version = "1", features = ["span-locations"] }
+syn = { version = "2", features = ["full", "visit"] }
+
+[lints.rust]
+unsafe_code = "forbid"

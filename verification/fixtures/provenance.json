@@ -1,0 +1,170 @@
+{
+  "source": "https://github.com/fazzatti/colibri",
+  "revision": "1fdee8e1fa97210fdc0d58f2f4669af36ba02748",
+  "files": {
+    "contracts/bindings-fixture.sha256.json": {
+      "source": "_internal/tests/compiled-contracts/bindings-fixture.sha256.json",
+      "sha256": "10181bf525bf3656c3560bae59bd1759097b34c519d0255eb50d284fd0d56fd0"
+    },
+    "contracts/bindings_demo_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/bindings_demo_contract.wasm",
+      "sha256": "13a4c2de0e52b07130a95f1562a9a67e9263b519de4c908cd6bcc738e23992a6"
+    },
+    "contracts/delegated-auth-fixtures.sha256.json": {
+      "source": "_internal/tests/compiled-contracts/delegated-auth-fixtures.sha256.json",
+      "sha256": "69a6ed57ba9570e6d5650a37aedb68af9f1ab9ac35e2a26ac9bd761ee699506e"
+    },
+    "contracts/delegated_asset_account_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/delegated_asset_account_contract.wasm",
+      "sha256": "0a3ba1e77f9e496f672ffeca76922657ce04072e03bbdbed6d5941a2d1f88d03"
+    },
+    "contracts/errors_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/errors_contract.wasm",
+      "sha256": "39111205f89f1c74a05459deb7f7d064e00fcb6cb176e6cf46a2a4f92474c00e"
+    },
+    "contracts/executable-ref-fixture.sha256.json": {
+      "source": "_internal/tests/compiled-contracts/executable-ref-fixture.sha256.json",
+      "sha256": "c35ae78de23dbdf37135a78054736ad5411a769ecba3245814fe239b8be597d9"
+    },
+    "contracts/executable_ref_manager_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/executable_ref_manager_contract.wasm",
+      "sha256": "4ff2417229fcef1fc0b69ddbbd75e4c5f498fad6bc44c15d82a23774ea72e529"
+    },
+    "contracts/fungible_token_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/fungible_token_contract.wasm",
+      "sha256": "a803841ef67cff66ad8fa19b9cb573e609e8a8daa5cda0a96593da01a067a041"
+    },
+    "contracts/passkey_account_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/passkey_account_contract.wasm",
+      "sha256": "4d4ab4baf70b0864b7f83988b3c820e0778876006df4a00c3842dc4b572d5a66"
+    },
+    "contracts/protocol_28_compatibility_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/protocol_28_compatibility_contract.wasm",
+      "sha256": "0f0235300202dd5e2780ceeb9d4bd9b00bfe5418eb07a6609ba48b232bffc52c"
+    },
+    "contracts/recursive_delegate_account_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/recursive_delegate_account_contract.wasm",
+      "sha256": "576ab95c6dfcb81ca7823874273c936a150966c542aae3b991e064da94a70ebc"
+    },
+    "contracts/sep41-fixture.sha256.json": {
+      "source": "_internal/tests/compiled-contracts/sep41-fixture.sha256.json",
+      "sha256": "618c555eb3293cb6552508d2a66ae2634c26405eca9f8e8687383fef8b567d4b"
+    },
+    "contracts/sep41_token_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/sep41_token_contract.wasm",
+      "sha256": "57384f4ac321d01d8f450850300e082dd6a3cfed42f18093fedad737a9e96299"
+    },
+    "contracts/sep57_identity_claims_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/sep57_identity_claims_contract.wasm",
+      "sha256": "cea345443e2b0b1791cbccba96937b6dcf245cd5504dd33e4f7d910d7982af4a"
+    },
+    "contracts/signatureless_account_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/signatureless_account_contract.wasm",
+      "sha256": "7f1d4c29ed2e1b3f15409fcdb0e0325fa4835a4479bc3520785632058bb1b947"
+    },
+    "contracts/types_harness.wasm": {
+      "source": "_internal/tests/compiled-contracts/types_harness.wasm",
+      "sha256": "1708b3f19409a8083c4fa89434de0155f33c19cc95c21daf799be91843c4db02"
+    },
+    "contracts/web_auth_contract.wasm": {
+      "source": "_internal/tests/compiled-contracts/web_auth_contract.wasm",
+      "sha256": "7466b7e1f52fa1d126bd45bc6e27e5272d3cfe448ae01427453f4ebf00093e38"
+    },
+    "contracts/webauth-fixtures.sha256.json": {
+      "source": "_internal/tests/compiled-contracts/webauth-fixtures.sha256.json",
+      "sha256": "55ca97188723138caefe3e2591350b5115414d71d3deea221f1ddaef53ae4b36"
+    },
+    "identicon/vectors.json": {
+      "source": "_internal/identicon/vectors.json",
+      "sha256": "3379e7d2ea608a96172ac74c8ed2e36a2481d02b9b5caaa3924c061ac40548f5"
+    },
+    "ledgers/xdr_lcm-v0_30000000.json": {
+      "source": "_internal/tests/fixtures/rpc/get_ledgers/xdr_lcm-v0_30000000.json",
+      "sha256": "7a9e9e9b403ebf7f05417c2fc56dae467315f754da91225b8848c9e3dc1dca5d"
+    },
+    "ledgers/xdr_lcm-v1_55000000.json": {
+      "source": "_internal/tests/fixtures/rpc/get_ledgers/xdr_lcm-v1_55000000.json",
+      "sha256": "c1760f751edab32acef67965768d6dd3d0aee1ee75e7d034a6e4c153ec121a6b"
+    },
+    "ledgers/xdr_lcm-v2_60661500.json": {
+      "source": "_internal/tests/fixtures/rpc/get_ledgers/xdr_lcm-v2_60661500.json",
+      "sha256": "bf58470c38c716b02ed38b0c2337435440919c6b72197cbcf08fa28a9921d6cd"
+    },
+    "ledgers/xdr_lcm-v2_60661501.json": {
+      "source": "_internal/tests/fixtures/rpc/get_ledgers/xdr_lcm-v2_60661501.json",
+      "sha256": "3fbcc15fafe4ad73ff841e95011f7f9e5b0f8831fbe6cc0b1a6a728097b558d9"
+    },
+    "events/protocol-28-events.json": {
+      "source": "_internal/tests/protocol-28-events.json",
+      "sha256": "5a0aa48752f2790e05090857e792dfc63e5e293b0a84cdd70fc45c80e439a390"
+    },
+    "build/manifest.json": {
+      "source": "_internal/build-verification/fixtures/manifest.json",
+      "sha256": "691751fd059fd260cc1a3282fa9015e0d605a3bd8346121679c2e84d51b55f37"
+    },
+    "build/public-source-hello-world.json": {
+      "source": "_internal/build-verification/fixtures/public-source-hello-world.json",
+      "sha256": "5a091dd6475446e46125bb2ceee2eb27c160b1c23cb83a5f35b6436d7d66306b"
+    },
+    "build/public-source-hello-world.wasm": {
+      "source": "_internal/build-verification/fixtures/public-source-hello-world.wasm",
+      "sha256": "ba789fe6627de52ebfbd5353f5eb6b7efef23d7e8633ab59051c1a22b2f00a88"
+    },
+    "build/upgradeable-v1.wasm": {
+      "source": "_internal/build-verification/fixtures/upgradeable-v1.wasm",
+      "sha256": "5fdf963895895d6f9420b737172087489681eb45725a6bea32b5802a0f17907e"
+    },
+    "build/upgradeable-v2.wasm": {
+      "source": "_internal/build-verification/fixtures/upgradeable-v2.wasm",
+      "sha256": "bb32277027fa9a4370b907cd33fbd6aea48ed8864e6e87ca3643c8f5e4c1c136"
+    },
+    "LICENSE": {
+      "source": "LICENSE",
+      "sha256": "c144e090e6c898908b10f97846a1cfc8da0e4abeb7952efe8f65624cd0950279"
+    },
+    "ledgers/xdr_lcm-v2_60044284.json": {
+      "source": "https://archive-rpc.lightsail.network/",
+      "method": "getLedgers",
+      "params": {
+        "startLedger": 60044284,
+        "pagination": {
+          "limit": 1
+        }
+      },
+      "projection": "result.ledgers[0]",
+      "hash": "13904e4a27fc594c666d62697dc2ee639eebd8ea3788f650f661762e1d4816b5",
+      "sha256": "54b69ed623848d98f324c97545e506e2d28dc5ee87979657edcedc6dceaaf4cf"
+    },
+    "ledgers/cap83.record": {
+      "source": "_internal/tests/fixtures/cap83-empty-tx-set.ts",
+      "projection": "CAP83_EMPTY_TX_SET_LEDGER_CLOSE_META_RECORD_BASE64 decoded",
+      "sha256": "4d0c7e6a0b0d6c7db0bf892f688e1f26cd719d732d39b6bd4c6db822e354b046"
+    },
+    "ledgers/xdr_lcm-v2_59895694.json": {
+      "source": "https://archive-rpc.lightsail.network/",
+      "method": "getLedgers",
+      "params": {
+        "startLedger": 59895694,
+        "pagination": {
+          "limit": 2
+        }
+      },
+      "projection": "result.ledgers[0]",
+      "hash": "5f940b4ffeab1b61777bf93578fe6d31823b0d47363afbefa9b190a40277c907",
+      "sha256": "eb25e329617fc703f68f63c045af8886476c3f084f32bbc90ae988ed3cae339b"
+    },
+    "ledgers/xdr_lcm-v2_59895695.json": {
+      "source": "https://archive-rpc.lightsail.network/",
+      "method": "getLedgers",
+      "params": {
+        "startLedger": 59895694,
+        "pagination": {
+          "limit": 2
+        }
+      },
+      "projection": "result.ledgers[1]",
+      "hash": "579519828581b44070e768700dffa6cb42e20a3189eea5e12c6ff8ab13b5c902",
+      "sha256": "a936623db79f0422411cedd44bb8b4f2e1cc42e40957e12b872259cc6f0ca1e6"
+    }
+  }
+}

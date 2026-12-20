@@ -1,0 +1,169 @@
+# Verify Stellar Colibri
+
+Run the commands here from the repository root. For application development, Rust and Cargo are enough. For the verification scripts, use Python 3.9 or newer and Git. The workspace selects its Rust version and components with [rust-toolchain.toml](../rust-toolchain.toml).
+
+The normal Rust suite covers all four packages, including both library and CLI behavior. It uses local sockets, temporary files and a pseudo-terminal. It makes no public ledger writes. The Docker, public network and build-reproduction targets are marked ignored and have their own runners. Leave `COLIBRI_LIVE_ARCHIVE` unset for offline tests. Avoid running every ignored target together.
+
+## GitHub Actions
+
+The [CI workflow](../.github/workflows/ci.yml) runs on pull requests and pushes to branches other than `main`. The [release workflow](../.github/workflows/release.yml) calls the same checks on the exact commit pushed to `main` before it evaluates [publication eligibility](RELEASE.md).
+
+Require the **Colibri CI** check on `main`. It reports the result of each job and fails if any required job fails, is cancelled or is skipped. Open the first unsuccessful job for the underlying logs. Only the `public` job may be skipped by default. To include public endpoint checks, run **Colibri SDK** manually with `public_reads` selected. A manual run cannot publish.
+
+CI uses the same [Makefile](../Makefile) as a local checkout. Pull requests show `make test-unit` and `make test-integration` as separate steps. Pushes, including the release workflow, run `make test` for a combined summary. The compatibility matrix runs `make test-unit` and checks examples, generated bindings and independent consumers on Linux with Rust 1.93.0 and on macOS and Windows with stable Rust. The documentation, archive, coverage, proof, mutation and example checks have separate jobs. Use `make help` for the full command list.
+
+## Everyday checks
+
+Run from the SDK root. Use GNU Make, Cargo and rustup. The Rust test commands need no Python interpreter. On Windows use a shell with GNU Make available. Expect Cargo to fetch locked dependencies on a new machine.
+
+```sh
+make test-unit
+make test-integration
+make test
+```
+
+Choose one of the three. `make test-unit` runs the all-feature workspace suite including doctests. It covers native APIs, CLI behavior, local transports and offline fixtures. Cargo marks Docker and live tests as ignored in this phase. `make test-integration` runs the local service suites explicitly. `make test` runs both phases and stops on failure. Terminal output includes the running commands, individual verdicts, elapsed time and pass/fail totals.
+
+### Run one file
+
+```sh
+make test-file FILE=stellar-colibri/tests/contracts/calls.rs
+make test-file FILE=stellar-colibri/tests/contracts/calls.rs FILTER=invocation_value_and_receipt
+make test-file FILE=stellar-colibri/tests/unit/memoize.rs
+make test-file FILE=stellar-colibri/tests/quickstart/assets.rs FILTER=issued_lifecycle
+```
+
+Supply a test file under one of the four workspace crates. A target's `main.rs` selects that suite. A module selects its tests. An optional `FILTER` narrows the module to matching test names. A missing file or a selection with no tests fails. Quickstart files start the appropriate managed ledger. Public-read targets access external services. The public Testnet deployment target is excluded.
+
+## Integration profiles
+
+Start Docker and check `docker info`. Use a dedicated Docker environment for contract builds. The [test runner](quality/src/bin/sdk-tests/main.rs) reuses local images after looking up their exact digests. If absent it pulls the reviewed images. It gives the Quickstart image a dedicated local tag, leaving `latest` unchanged. Each ledger uses its own name, waits for readiness and is torn down after the child exits. Allow several minutes for first builds. A forced process kill may leave a container behind.
+
+| Phase | Scope |
+| --- | --- |
+| SDK Quickstart | Accounts, contracts, authorization, ledger queries, pipelines, assets, markets, signing, plugins and streams on a disposable ledger |
+| Testkit | Docker discovery, lifecycle, restart, borrowing and cleanup |
+| Verifier Docker | Reproducible builds, isolation, timeouts, failure handling and source downloads |
+| Verifier Quickstart | Local deployment, rebuilding by hash or contract ID and upgrades |
+
+For just the first phase run `make test-quickstart`. The underlying Rust [test-network runner](../stellar-colibri-testkit/examples/test-network.rs) lives in the testkit and launches the runtime's `quickstart` target. It also accepts `--verify-builds` for the verifier. Use `cargo run --locked -p stellar-colibri-testkit --example test-network -- --hold` to inspect a network interactively. Press Ctrl-C to destroy it.
+
+`make prepare-builds` verifies the two archives in `.local/build` and downloads missing files. Integration tests do this automatically. On a checksum failure, inspect the named file and move it aside before retrying. Registry and source downloads may still be necessary with cached images. All deployments in the automated suite stay on the private ledger.
+
+`make test-public` additionally exercises the archive, public RPC, GET, simulation and public source profiles. Those tests depend on endpoint availability and rate limits. The [public Testnet deployment](../stellar-colibri-verify/tests/testnet/main.rs) is a separately guarded manual operation.
+
+### Recorder reports
+
+Use the same selectors when you need a permanent record. Start Docker for the demo, the combined suite or a Quickstart file.
+
+```sh
+make test-recorder-demo
+make test-record
+make test-record FILE=stellar-colibri/tests/contracts/calls.rs FILTER=invocation_value_and_receipt
+make test-recorder-tooling
+```
+
+The demo records Quickstart activity, including a read and a signed transfer. `make test-record` wraps `make test` or the selected file. It streams Cargo progress, prints a summary and writes `report.html`, `report.json` and the raw fragments under a fresh directory in `target/recordings`. The report includes native test verdicts and detailed SDK observations where tests opt in. A failed test still fails the command. `make test-recorder-tooling` checks the recorder itself without Docker.
+
+To regenerate reports from one run, pass the printed directory to `make test-record-merge DIR=target/recordings/<run>`. In a manual **Colibri SDK** workflow, select `record_evidence` to run both suites through the recorder and save the results as a workflow artifact. Review the reports for sensitive data before sharing.
+
+## Examples and generated clients
+
+```sh
+make check-bindings
+make check-examples
+make test-examples
+make test-public-examples
+make check-fixtures
+```
+
+The first commands verify generated Rust clients and run the offline lessons. The local examples run on a managed ledger. Public examples perform reads and download sources for local builds. The fixture check installs pinned guest tooling and verifies Wasm and XDR digests. See the [example guide](../examples/README.md) for the behavior of individual lessons.
+
+## Coverage and CRAP
+
+```sh
+make coverage
+make coverage-summary
+make check-coverage
+make check-crap
+make coverage-stable
+```
+
+`make coverage` runs the all-feature workspace suite under LLVM instrumentation without Docker. It prints covered, total and missed counts, percentages, maximum CRAP and maximum complexity. A normal test run does not regenerate these measurements. Quickstart and public network tests run separately and do not contribute to the coverage percentages.
+
+The first run installs missing verification tools under `.local/quality`. It uses `cargo-llvm-cov 0.9.4`, nightly Rust `2026-08-21` and LLVM tools for branch instrumentation. The stable run independently checks lines, functions and regions using the pinned workspace compiler. Use `CARGO_NET_OFFLINE=true make coverage` after caching the dependencies.
+
+| Command | Result |
+| --- | --- |
+| `make coverage-summary` | Print the last completed report without rerunning tests. A changed source or test invalidates the report. |
+| `make check-coverage` | Verify the existing LLVM data, branch outcomes and changed lines. |
+| `make check-crap` | Recalculate per-function complexity and CRAP from the existing coverage. |
+| `make coverage-html` | Run a fresh measurement and print the path to `target/coverage/html/index.html`. |
+| `make coverage-lcov` | Run a fresh measurement and print the path to `target/coverage/lines.lcov`. |
+| `make test-coverage` | Run the reporting and gate tests without collecting coverage. |
+
+One `make coverage` already produces both files. Stable reports go to `target/stable-coverage`.
+
+- [The inventory](inventory.py) requires LLVM to report every executable Rust production source in the four packages. Tests, examples, generated clients, verification programs and dependencies are outside this metric. Nine declaration-only modules are explicitly inventoried. Adding executable content there requires review. The source scanner rejects disabled instrumentation.
+- The gate requires **100% of instrumented lines, functions, regions and branch outcomes** in the nightly JSON, per file and overall. [The raw check](branches.py) independently examines source intervals and both outcomes at each branch location, including async paths. Equivalent compiler instantiations share source positions. Individual generic instantiations and MC/DC do not have a percentage gate.
+- LCOV independently supplies line locations. Its export omits functions and branches because the pinned Apple Silicon exporter can fail on async branch records. The full LLVM JSON remains authoritative for those measurements.
+- [Patch coverage](patch_coverage.py) uses the merge base of `origin/main` by default. Set `--base REF` for another comparison. Local mode includes untracked production files. CI uses `--committed`. Every changed line with a counter must execute. The report separately counts changed source lines that have no counter.
+- [The Rust scanner](quality/src/main.rs) uses `syn` to measure decisions before macro expansion. Functions, implemented methods and closures start at one. It counts conditional branches, loops, `let-else`, `?`, Boolean short circuits, additional match arms and guards. It also handles `matches!`, the local `active!` guard, `tokio::select!` branches and nested JSON expressions. An async block belongs to its enclosing body. Nested functions and closures receive separate scores. General macro templates remain opaque.
+- [The CRAP calculation](quality.py) uses the executed fraction `L` of instrumented source lines in each function span. For complexity `C` the score is `C² × (1 − L)³ + C`. Both `C` and this line-based CRAP proxy must be **at most 15**. Overlapping spans can share counters. The single compiler-unreachable `match self {}` on `Infallible` is checked by its exact implementation and scored with zero coverage. Any additional unmeasured function fails the gate.
+
+Read `summary.json`, `llvm.json` and `lines.lcov` for the counts and raw locations. The nightly run also emits `crap.json` and `patch.json`. These metrics cannot establish all-path correctness.
+
+## Formal checks and mutation controls
+
+```sh
+python3 -B verification/formal.py --audit
+make formal
+make mutations
+```
+
+The audit checks the proof inventory without running solvers. Setup uses `curl`, `unzip`, Rust and pinned tool distributions in `.local/formal`. Subsequent full checks can use `python3 -B verification/formal.py --jobs 2`. The [setup code](proof_tools.py) lists supported hosts and archive hashes. The full result is `target/formal/summary.json`. Kani uses its default SAT solver for 30 harnesses and Z3 4.14.1 for one additional arithmetic check. Z3 ships in the pinned Dafny distribution, which `--setup` provisions even with `--rust-only`. When provisioning the tools manually, put the exact Z3 version on `PATH`. Use `--rust-only`, `--models-only` or `--proofs-only` for development. Partial runs do not substitute for the complete proof and control suite.
+
+| Check | Scope | Boundary |
+| --- | --- | --- |
+| [Kani 0.68.0](proofs/lib.rs) | 31 harnesses directly import production decisions for amounts, prices, fees, resources, TOIDs, authorization, stream progress, deadlines, channel leases and Wasm equality. | Symbolic inputs use the Rust types and stated harness assumptions. The SMT check matches the quotient and remainder rule for every clamped instruction product by using one unit and an arbitrary rate. A separate SAT check covers every unit and rate for saturation. Another compares the direct ceiling formula at the first and last 65,536 metered values. Artifact checks cover all length pairs through eight bytes and two differing positions in sixteen bytes. |
+| [Dafny 4.11.0](models/) | Nine mathematical models and 41 lemmas include ordering, arithmetic bounds, FIFO admission, expiry, checkpoint and submission rules, owned Docker IDs and exact artifact selection. | Properties of the written models. No automatic refinement proof connects the entire async Rust implementation to those models. |
+| [Proof controls](proof_controls.py) | A deliberate change must break each Kani harness and 17 separate model changes must invalidate specified claims. | A missing solver, compile error or unrelated failure is insufficient. |
+| [Runtime mutations](runtime_mutations.py) | Each change in the [mutation catalog](runtime-mutants.jsonl) is enabled in isolation in a temporary source copy. | The named baseline test must pass and then fail under that exact change. A timeout, compiler failure or unrelated failing test does not count. Results are in `target/mutation/report.json`. |
+
+These proofs cover selected properties of the SDK. They do not verify network behavior, Docker isolation, third-party code, cryptographic primitives or an arbitrary deployed contract.
+
+## Architecture, dependency and distribution checks
+
+```sh
+make check-format lint
+make check
+make test-tools
+make check-consumers
+make check-packages
+```
+
+The [architecture gate](architecture.py) checks the reviewed crate boundary, resolved dependencies, runtime imports, docs policy and absence of SDK feature selection. The [consumer experiment](consumers/README.md) builds independent applications. [Distribution verification](distribution.py) checks all four archives and builds an application against the unpacked bytes. It never uploads a crate. See [the release procedure](RELEASE.md) for committed provenance and the protected merge workflow.
+
+Use `cargo-audit 0.23.0` and `python3 -B verification/advisories.py` for the dependency gate. Set `CARGO_AUDIT` to the executable if it is outside `PATH`. The scan needs the RustSec database and registry. It inventories every lockfile, including those in examples.
+
+The gate blocks vulnerabilities, unsound packages and yanked versions in maintained builds. It displays maintenance notices separately. For example, the baseline lockfiles include `chrono 0.4.46`, which has an [unmaintained notice](https://rustsec.org/advisories/RUSTSEC-2026-0543.html). On 2026-12-20, `cargo tree --locked --workspace --all-features --target all -i chrono` found no active dependency path in the SDK, example applications, generated consumer or verification consumers. Repeat that check in each workspace after changing dependencies.
+
+**Historical fixture limitation.** The six maintained lockfiles have no advisory exceptions. Five upstream guest contract locks reproduce exact example Wasm and retain known advisories and yanked versions. These include findings against `crypto-bigint`, `curve25519-dalek`, `heapless` and `serde_json` and yanked versions of `serde` and `pin-project-lite`. [The audit rules](advisories.py) permit only the recorded finding and version on a byte-identical upstream snapshot. New findings or changed guest locks require review. Keep these guests as reproduction fixtures. For a new contract, resolve maintained dependencies and review the resulting build separately.
+
+## SDK documentation
+
+Open the [guide](../docs/README.md) or [API reference](../docs/reference/README.md) directly in Markdown. For native Rust documentation use `cargo doc --locked --workspace --no-deps --open`.
+
+The book checker uses Python 3.9+, the workspace toolchain and the `nightly-2026-08-21` rustdoc JSON toolchain. Install it once with `rustup toolchain install nightly-2026-08-21 --profile minimal`. It looks for the local quality toolchain first, then the normal rustup installation. Run these commands at the repository root with those tools provisioned.
+
+```sh
+make check-docs
+make test-docs
+```
+
+Open `target/guide/index.html` directly. Search accepts a guide phrase, symbol, module path or error code. Press `/` to open it, use the arrow keys to move and press Enter to follow a result. If the browser blocks clipboard access, the copy button selects the code for manual copying. The generated site uses relative links to source and examples in the checkout. It needs no server.
+
+- Edit task guides in `docs/guides` and the landing page in `docs/README.md`. Keep an example in each guide. Mark offline examples `rust` and service-dependent ones `no_run`. The checker runs the former and type-checks the latter. It generates a fresh counter package in a temporary directory for the consumer example.
+- Edit API descriptions in the Rust source. The generator combines public paths from rustdoc JSON with stable declarations. It keeps aliases, specialized methods, same-name fields, variant payloads and source locations. Update `verification/book/topics.py` for navigation or external imports and `recovery.py` for new error contexts.
+- Run `python3 -B verification/book/build.py --write --html` to refresh `docs/SUMMARY.md` and `docs/reference` after a deliberate change. Review the Markdown diff. Without `--write` the checker fails on stale output. A new public API still requires review of the [public Rust path snapshot](book/public-paths.txt).
+- Use `python3 -B verification/book/snippets.py` for a fast check of just the task guide examples. The package READMEs have their own Cargo doctests.

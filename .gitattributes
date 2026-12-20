@@ -1,0 +1,3 @@
+# Preserve byte-checked fixtures and generated clients on every CI runner.
+* text=auto eol=lf
+*.wasm binary

@@ -1,0 +1,436 @@
+{
+  "lessons": [
+    {
+      "target": "build-verification/verify-from-github.rs",
+      "kind": "binary",
+      "name": "verify-from-github",
+      "group": "build"
+    },
+    {
+      "target": "build-verification/verify-sep58-testnet.rs",
+      "kind": "binary",
+      "name": "verify-sep58-testnet",
+      "group": "build"
+    },
+    {
+      "target": "channel-accounts/parallel-payments.rs",
+      "kind": "binary",
+      "name": "parallel-payments",
+      "group": "network"
+    },
+    {
+      "target": "channel-accounts/sponsored-muxed-transfers.rs",
+      "kind": "binary",
+      "name": "sponsored-muxed-transfers",
+      "group": "network"
+    },
+    {
+      "target": "claimable-balance/claim-before-expiry.rs",
+      "kind": "binary",
+      "name": "claim-before-expiry",
+      "group": "network"
+    },
+    {
+      "target": "claimable-balance/refund-after-expiry.rs",
+      "kind": "binary",
+      "name": "refund-after-expiry",
+      "group": "network"
+    },
+    {
+      "target": "contract/counter.rs",
+      "kind": "binary",
+      "name": "counter",
+      "group": "network"
+    },
+    {
+      "target": "contract/known-error.rs",
+      "kind": "binary",
+      "name": "known-error",
+      "group": "network"
+    },
+    {
+      "target": "contract/raw-invocation.rs",
+      "kind": "binary",
+      "name": "raw-invocation",
+      "group": "network"
+    },
+    {
+      "target": "contract-bindings/calls.rs",
+      "kind": "binary",
+      "name": "calls",
+      "group": "network"
+    },
+    {
+      "target": "contract-bindings/errors.rs",
+      "kind": "binary",
+      "name": "errors",
+      "group": "network"
+    },
+    {
+      "target": "contract-bindings/events.rs",
+      "kind": "binary",
+      "name": "events",
+      "group": "network"
+    },
+    {
+      "target": "contract-bindings/generate-package.rs",
+      "kind": "binary",
+      "name": "generate-package",
+      "group": "offline"
+    },
+    {
+      "target": "contract-bindings/values.rs",
+      "kind": "binary",
+      "name": "values",
+      "group": "offline"
+    },
+    {
+      "target": "contract-metadata/claims.rs",
+      "kind": "binary",
+      "name": "claims",
+      "group": "offline"
+    },
+    {
+      "target": "contract-metadata/interface.rs",
+      "kind": "binary",
+      "name": "interface",
+      "group": "offline"
+    },
+    {
+      "target": "delegated-signers/branching-delegates.rs",
+      "kind": "binary",
+      "name": "branching-delegates",
+      "group": "network"
+    },
+    {
+      "target": "contracts.py",
+      "kind": "guest-build"
+    },
+    {
+      "target": "delegated-signers/contracts/artifacts/delegated_asset_account_contract.wasm",
+      "kind": "embedded-spec",
+      "specSha256": "b5913ca50ae485903ff3137258fbf415a20b45a6878c9b3154a9d0a956a49e00"
+    },
+    {
+      "target": "delegated-signers/contracts/artifacts/recursive_delegate_account_contract.wasm",
+      "kind": "embedded-spec",
+      "specSha256": "aa81d064edd22b3a542087731305d51c918c111c667139597c9cae1ece71bfdd"
+    },
+    {
+      "target": "delegated-signers/direct-delegate.rs",
+      "kind": "binary",
+      "name": "direct-delegate",
+      "group": "network"
+    },
+    {
+      "target": "delegated-signers/nested-delegates.rs",
+      "kind": "binary",
+      "name": "nested-delegates",
+      "group": "network"
+    },
+    {
+      "target": "delegated-signers/recursive-delegate.rs",
+      "kind": "binary",
+      "name": "recursive-delegate",
+      "group": "network"
+    },
+    {
+      "target": "event-streamer/ingest-archive.rs",
+      "kind": "binary",
+      "name": "ingest-archive",
+      "group": "public"
+    },
+    {
+      "target": "event-streamer/ingest-live.rs",
+      "kind": "binary",
+      "name": "ingest-live",
+      "group": "public"
+    },
+    {
+      "target": "fee-bump/sponsored-payment.rs",
+      "kind": "binary",
+      "name": "sponsored-payment",
+      "group": "network"
+    },
+    {
+      "target": "fees/base.rs",
+      "kind": "binary",
+      "name": "fees-base",
+      "group": "network"
+    },
+    {
+      "target": "fees/inclusion.rs",
+      "kind": "binary",
+      "name": "fees-inclusion",
+      "group": "network"
+    },
+    {
+      "target": "fees/soroban-max.rs",
+      "kind": "binary",
+      "name": "fees-soroban-max",
+      "group": "network"
+    },
+    {
+      "target": "hash-x-signer/hash-x.rs",
+      "kind": "binary",
+      "name": "hash-x",
+      "group": "network"
+    },
+    {
+      "target": "identicon/render.rs",
+      "kind": "binary",
+      "name": "render",
+      "group": "offline"
+    },
+    {
+      "target": "liquidity-pool/deposit-and-withdraw.rs",
+      "kind": "binary",
+      "name": "deposit-and-withdraw",
+      "group": "network"
+    },
+    {
+      "target": "memo-required/missing-memo.rs",
+      "kind": "binary",
+      "name": "missing-memo",
+      "group": "network"
+    },
+    {
+      "target": "memo-required/payment-with-memo.rs",
+      "kind": "binary",
+      "name": "payment-with-memo",
+      "group": "network"
+    },
+    {
+      "target": "message-signing/sign-and-verify.rs",
+      "kind": "binary",
+      "name": "sign-and-verify",
+      "group": "offline"
+    },
+    {
+      "target": "pre-authorized-transaction-signer/pre-authorized-transaction.rs",
+      "kind": "binary",
+      "name": "pre-authorized-transaction",
+      "group": "network"
+    },
+    {
+      "target": "reserve-sponsorship/sponsored-trustline.rs",
+      "kind": "binary",
+      "name": "sponsored-trustline",
+      "group": "network"
+    },
+    {
+      "target": "resources/calculator.rs",
+      "kind": "binary",
+      "name": "resources-calculator",
+      "group": "network"
+    },
+    {
+      "target": "resources/override.rs",
+      "kind": "binary",
+      "name": "resources-override",
+      "group": "network"
+    },
+    {
+      "target": "resources/padding.rs",
+      "kind": "binary",
+      "name": "resources-padding",
+      "group": "network"
+    },
+    {
+      "target": "sdex/buy-offer.rs",
+      "kind": "binary",
+      "name": "buy-offer",
+      "group": "network"
+    },
+    {
+      "target": "sdex/prices.rs",
+      "kind": "binary",
+      "name": "prices",
+      "group": "offline"
+    },
+    {
+      "target": "sdex/sell-offer.rs",
+      "kind": "binary",
+      "name": "sell-offer",
+      "group": "network"
+    },
+    {
+      "target": "sep41-compliance/inspect.rs",
+      "kind": "binary",
+      "name": "inspect",
+      "group": "public",
+      "args": [
+        "mainnet",
+        "CBIJBDNZNF4X35BJ4FFZWCDBSCKOP5NB4PLG4SNENRMLAPYG4P5FM6VN"
+      ]
+    },
+    {
+      "target": "sep41-token/allowance.rs",
+      "kind": "binary",
+      "name": "allowance",
+      "group": "network"
+    },
+    {
+      "target": "signed-payload-signer/signed-payload.rs",
+      "kind": "binary",
+      "name": "signed-payload",
+      "group": "network"
+    },
+    {
+      "target": "stellar-asset/authorization.rs",
+      "kind": "binary",
+      "name": "authorization",
+      "group": "network"
+    },
+    {
+      "target": "stellar-asset/clawback.rs",
+      "kind": "binary",
+      "name": "clawback",
+      "group": "network"
+    },
+    {
+      "target": "stellar-asset/mint-transfer-burn.rs",
+      "kind": "binary",
+      "name": "mint-transfer-burn",
+      "group": "network"
+    },
+    {
+      "target": "stellar-quickstart/tests/quickstart.rs",
+      "kind": "tests"
+    },
+    {
+      "target": "stellar-quickstart/restart-quickstart.rs",
+      "kind": "binary",
+      "name": "restart-quickstart",
+      "group": "lifecycle"
+    },
+    {
+      "target": "stellar-quickstart/run-transactions.rs",
+      "kind": "binary",
+      "name": "run-transactions",
+      "group": "lifecycle"
+    },
+    {
+      "target": "stellar-quickstart/src/lib.rs",
+      "kind": "support"
+    },
+    {
+      "target": "stellar-quickstart/start-quickstart.rs",
+      "kind": "binary",
+      "name": "start-quickstart",
+      "group": "lifecycle"
+    },
+    {
+      "target": "stellar-quickstart/stop-quickstart.rs",
+      "kind": "binary",
+      "name": "stop-quickstart",
+      "group": "lifecycle"
+    },
+    {
+      "target": "test-recorder/output/html.rs",
+      "kind": "binary",
+      "name": "record-html",
+      "group": "recorder"
+    },
+    {
+      "target": "test-recorder/output/json.rs",
+      "kind": "binary",
+      "name": "record-json",
+      "group": "recorder"
+    },
+    {
+      "target": "test-recorder/output/summary.rs",
+      "kind": "binary",
+      "name": "record-summary",
+      "group": "recorder"
+    },
+    {
+      "target": "test-recorder/recording.rs",
+      "kind": "support"
+    },
+    {
+      "target": "test-recorder/tests/classic.rs",
+      "kind": "tests"
+    },
+    {
+      "target": "test-recorder/tests/token.rs",
+      "kind": "tests"
+    },
+    {
+      "target": "transaction-streamer/payments.rs",
+      "kind": "binary",
+      "name": "payments",
+      "group": "network"
+    },
+    {
+      "target": "transaction-streamer/transactions.rs",
+      "kind": "binary",
+      "name": "transactions",
+      "group": "network"
+    },
+    {
+      "target": "contracts.py",
+      "kind": "guest-build"
+    },
+    {
+      "target": "webauth/contracts/artifacts/passkey_account_contract.wasm",
+      "kind": "embedded-spec",
+      "specSha256": "79344ea7fd0d1bb5b408259617b8a150745524c97f62d7e5453b956131897f81"
+    },
+    {
+      "target": "webauth/contracts/artifacts/web_auth_contract.wasm",
+      "kind": "embedded-spec",
+      "specSha256": "0c6a986d29c62da3da4abc300dc517a90edaec0122e3036f1fbe7b5d40cae7e9"
+    },
+    {
+      "target": "webauth/deploy-testnet.rs",
+      "kind": "support"
+    },
+    {
+      "target": "webauth/sep10.rs",
+      "kind": "binary",
+      "name": "sep10",
+      "group": "loopback",
+      "args": [
+        "--local"
+      ]
+    },
+    {
+      "target": "webauth/sep45.rs",
+      "kind": "binary",
+      "name": "sep45",
+      "group": "network"
+    },
+    {
+      "target": "webauth/server.rs",
+      "kind": "support"
+    },
+    {
+      "target": "getting-started/contract-transfer/transfer.rs",
+      "kind": "binary",
+      "name": "contract-transfer",
+      "group": "network"
+    },
+    {
+      "target": "getting-started/handling-errors/handling-errors.rs",
+      "kind": "binary",
+      "name": "handling-errors",
+      "group": "offline"
+    },
+    {
+      "target": "getting-started/issue-asset/issue-asset.rs",
+      "kind": "binary",
+      "name": "issue-asset",
+      "group": "network"
+    },
+    {
+      "target": "getting-started/native-payment/payment.rs",
+      "kind": "binary",
+      "name": "native-payment",
+      "group": "network"
+    }
+  ],
+  "additional": [
+    "test-quickstart"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "BTX_002": {
+    "message": "Base fee is too low!",
+    "diagnostic": {
+      "rootCause": "The base fee provided is less than or equal to 0.",
+      "suggestion": "Provide a valid base fee greater than 0. Ideally over 100 stroops as the network base fee is set to 100.",
+      "materials": [
+        "https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering"
+      ]
+    },
+    "details": "The base fee must be greater than zero."
+  }
+}

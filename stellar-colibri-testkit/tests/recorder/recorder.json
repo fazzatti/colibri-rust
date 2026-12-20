@@ -1,0 +1,175 @@
+{
+  "fragment": "{\"schemaVersion\":1,\"runId\":\"recording\",\"fragmentId\":\"worker\",\"sequence\":1,\"record\":{\"file\":\"ledger.rs\",\"startedAt\":\"2026-01-02T03:04:05.000Z\",\"kind\":\"test\",\"id\":\"t1\",\"name\":\"balance\",\"status\":\"running\"}}\n{\"schemaVersion\":1,\"runId\":\"recording\",\"fragmentId\":\"worker\",\"sequence\":2,\"record\":{\"file\":\"ledger.rs\",\"startedAt\":\"2026-01-02T03:04:05.000Z\",\"kind\":\"execution\",\"id\":\"exe1\",\"testId\":\"t1\",\"name\":\"balance\",\"status\":\"passed\",\"durationMs\":25,\"execution\":{\"kind\":\"read\",\"client\":\"Tokens\",\"network\":\"Standalone\",\"method\":\"balance\",\"contract\":\"asset\",\"operations\":[\"invokeHostFunction\"],\"chain\":\"not-submitted\",\"stages\":[],\"simulations\":[{\"stage\":\"record\",\"instructions\":200,\"diskReadBytes\":9,\"writeBytes\":0}]}}}\n{\"schemaVersion\":1,\"runId\":\"recording\",\"fragmentId\":\"worker\",\"sequence\":3,\"record\":{\"file\":\"ledger.rs\",\"startedAt\":\"2026-01-02T03:04:05.000Z\",\"kind\":\"execution\",\"id\":\"exe2\",\"testId\":\"t1\",\"name\":\"balance\",\"status\":\"passed\",\"durationMs\":45,\"execution\":{\"kind\":\"read\",\"client\":\"Tokens\",\"network\":\"Standalone\",\"method\":\"balance\",\"contract\":\"asset\",\"operations\":[\"invokeHostFunction\"],\"chain\":\"not-submitted\",\"stages\":[],\"simulations\":[{\"stage\":\"enforce\",\"instructions\":400}]}}}\n{\"schemaVersion\":1,\"runId\":\"recording\",\"fragmentId\":\"worker\",\"sequence\":4,\"record\":{\"file\":\"ledger.rs\",\"startedAt\":\"2026-01-02T03:04:05.000Z\",\"kind\":\"test\",\"id\":\"t1\",\"name\":\"balance\",\"status\":\"passed\",\"runnerStatus\":\"failed\"}}\n",
+  "report": {
+    "schemaVersion": 1,
+    "runId": "recording",
+    "records": [
+      {
+        "file": "ledger.rs",
+        "startedAt": "2026-01-02T03:04:05.000Z",
+        "kind": "test",
+        "id": "t1",
+        "name": "balance",
+        "status": "passed",
+        "runnerStatus": "failed"
+      },
+      {
+        "file": "ledger.rs",
+        "startedAt": "2026-01-02T03:04:05.000Z",
+        "kind": "execution",
+        "id": "exe1",
+        "testId": "t1",
+        "name": "balance",
+        "status": "passed",
+        "durationMs": 25,
+        "execution": {
+          "kind": "read",
+          "client": "Tokens",
+          "network": "Standalone",
+          "method": "balance",
+          "contract": "asset",
+          "operations": [
+            "invokeHostFunction"
+          ],
+          "chain": "not-submitted",
+          "stages": [],
+          "simulations": [
+            {
+              "stage": "record",
+              "instructions": 200,
+              "diskReadBytes": 9,
+              "writeBytes": 0
+            }
+          ]
+        }
+      },
+      {
+        "file": "ledger.rs",
+        "startedAt": "2026-01-02T03:04:05.000Z",
+        "kind": "execution",
+        "id": "exe2",
+        "testId": "t1",
+        "name": "balance",
+        "status": "passed",
+        "durationMs": 45,
+        "execution": {
+          "kind": "read",
+          "client": "Tokens",
+          "network": "Standalone",
+          "method": "balance",
+          "contract": "asset",
+          "operations": [
+            "invokeHostFunction"
+          ],
+          "chain": "not-submitted",
+          "stages": [],
+          "simulations": [
+            {
+              "stage": "enforce",
+              "instructions": 400
+            }
+          ]
+        }
+      }
+    ],
+    "diagnostics": [],
+    "complete": false
+  },
+  "summary": {
+    "tests": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "unknown": 0,
+    "executions": 2,
+    "executionErrors": 0
+  },
+  "profiles": [
+    {
+      "network": "Standalone",
+      "client": "Tokens",
+      "contract": "asset",
+      "method": "balance",
+      "kind": "read",
+      "executions": 2,
+      "durationMs": {
+        "count": 2,
+        "min": 25,
+        "max": 45,
+        "mean": 35,
+        "p50": 25,
+        "p95": 45,
+        "variance": 100,
+        "standardDeviation": 10
+      },
+      "instructions": {
+        "count": 2,
+        "min": 200,
+        "max": 400,
+        "mean": 300,
+        "p50": 200,
+        "p95": 400,
+        "variance": 10000,
+        "standardDeviation": 100
+      },
+      "diskReadBytes": {
+        "count": 1,
+        "min": 9,
+        "max": 9,
+        "mean": 9,
+        "p50": 9,
+        "p95": 9,
+        "variance": 0,
+        "standardDeviation": 0
+      },
+      "writeBytes": {
+        "count": 1,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "variance": 0,
+        "standardDeviation": 0
+      }
+    }
+  ],
+  "stats": {
+    "count": 5,
+    "min": 1,
+    "max": 5,
+    "mean": 3,
+    "p50": 3,
+    "p95": 5,
+    "variance": 2,
+    "standardDeviation": 1.4142135623730951
+  },
+  "values": {
+    "credential": "abc",
+    "id": 12,
+    "fields": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "home": "test",
+    "secret": "redact",
+    "XDR": "some xdr"
+  },
+  "snapshot": {
+    "credential": "[redacted]",
+    "id": 12,
+    "fields": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "home": "test",
+    "secret": "[redacted]",
+    "XDR": "[redacted]"
+  }
+}
