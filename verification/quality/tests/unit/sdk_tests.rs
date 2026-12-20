@@ -1,6 +1,107 @@
 use super::*;
 
 #[test]
+fn coverage_collects_only_current_test_and_cli_objects() {
+    let artifacts = coverage::artifacts(br#"{"reason":"compiler-artifact","target":{"kind":["test"]},"executable":"tests/contracts"}
+{"reason":"compiler-artifact","target":{"kind":["example"]},"executable":"examples/demo"}
+{"reason":"compiler-artifact","target":{"kind":["bin"]},"executable":"bin/verifier"}
+{"reason":"compiler-artifact","target":{"kind":["lib"]},"executable":null}
+{"reason":"build-finished","success":true}"#).unwrap();
+    assert_eq!(artifacts.len(), 2);
+    assert!(artifacts.contains(std::path::Path::new("tests/contracts")));
+    assert!(artifacts.contains(std::path::Path::new("bin/verifier")));
+}
+
+#[test]
+fn coverage_rejects_an_empty_build_instead_of_scanning_old_binaries() {
+    assert!(coverage::artifacts(br#"{"reason":"build-finished","success":true}"#).is_err());
+}
+
+fn llvm_sample() -> serde_json::Value {
+    serde_json::json!({"data":[{
+        "files":[
+            {"filename":"src/z.rs","summary":{
+                "branches":{"covered":0,"count":0},
+                "functions":{"covered":1,"count":1},
+                "lines":{"covered":1,"count":1}
+            }},
+            {"filename":"src/a.rs","summary":{
+                "branches":{"covered":1,"count":2},
+                "functions":{"covered":1,"count":3},
+                "lines":{"covered":2,"count":9}
+            }}
+        ],
+        "totals":{
+            "branches":{"covered":1,"count":2},
+            "functions":{"covered":2,"count":4},
+            "lines":{"covered":3,"count":10}
+        }
+    }]})
+}
+
+#[test]
+fn terminal_coverage_lists_sorted_files_and_weighted_totals() {
+    let table = table::render(&llvm_sample(), std::path::Path::new("."), false).unwrap();
+    assert_eq!(
+        table,
+        concat!(
+            "| File      | Branch % | Function % | Line % |\n",
+            "| --------- | -------- | ---------- | ------ |\n",
+            "| src/a.rs  |     50.0 |       33.3 |   22.2 |\n",
+            "| src/z.rs  |        — |      100.0 |  100.0 |\n",
+            "| All files |     50.0 |       50.0 |   30.0 |\n"
+        )
+    );
+}
+
+#[test]
+fn stable_coverage_labels_regions_instead_of_claiming_branch_data() {
+    let mut data = llvm_sample();
+    let report = &mut data["data"][0];
+    report["totals"]["branches"] = serde_json::json!({"count":0,"covered":0});
+    report["totals"]["regions"] = serde_json::json!({"count":7,"covered":4});
+    report["files"][0]["summary"]["regions"] = serde_json::json!({"count":2,"covered":2});
+    report["files"][1]["summary"]["regions"] = serde_json::json!({"count":5,"covered":2});
+    let table = table::render(&data, std::path::Path::new("."), false).unwrap();
+    assert!(table.starts_with("| File      | Region % |"));
+    assert!(table.contains("| All files |     57.1 |"));
+}
+
+#[test]
+fn near_complete_line_coverage_never_rounds_to_full_coverage() {
+    let mut data = llvm_sample();
+    data["data"][0]["totals"]["lines"] = serde_json::json!({"covered":26033,"count":26034});
+    let table = table::render(&data, std::path::Path::new("."), false).unwrap();
+    assert!(table.ends_with("|   <100 |\n"));
+}
+
+#[test]
+fn absent_llvm_counts_are_an_error() {
+    assert!(
+        table::render(
+            &serde_json::json!({"data":[]}),
+            std::path::Path::new("."),
+            false
+        )
+        .is_err()
+    );
+}
+
+#[test]
+fn empty_source_selection_cannot_report_full_coverage() {
+    let mut data = llvm_sample();
+    data["data"][0]["totals"]["lines"] = serde_json::json!({"covered":0,"count":0});
+    assert!(table::render(&data, std::path::Path::new("."), false).is_err());
+}
+
+#[test]
+fn coverage_rejects_more_hits_than_instrumented_lines() {
+    let mut data = llvm_sample();
+    data["data"][0]["totals"]["lines"] = serde_json::json!({"covered":2,"count":1});
+    assert!(table::render(&data, std::path::Path::new("."), false).is_err());
+}
+
+#[test]
 fn partial_lines_are_visible_before_the_build_finishes() {
     let mut output = Vec::new();
     let mut totals = Totals::default();

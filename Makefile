@@ -6,18 +6,22 @@ QUALITY := verification/quality/Cargo.toml
 COVERAGE := target/coverage
 export FILE FILTER
 
-.PHONY: help test test-unit test-integration test-quickstart test-file test-public prepare-builds
+.PHONY: help test test-unit test-integration test-quickstart test-file test-public test-summary prepare-builds
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z][-a-z]+:.*## / {printf "  make %-21s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-test: ## Run all local workspace tests, including real Docker integrations
-test-unit: ## Run the workspace suite and doctests without Docker
-test-integration: ## Run SDK E2E, Docker lifecycle, contract builds and deployment verification
+test: ## Run both suites and print their combined coverage
+test-unit: ## Run workspace tests and doctests without Docker and print coverage
+test-integration: ## Run SDK E2E, Docker lifecycle, contract builds and deployment checks with coverage
 test-quickstart: ## Run just the SDK against a disposable Quickstart ledger
 test-file: ## Run one file with FILE=stellar-colibri/tests/contracts/calls.rs [FILTER=name]
 test-public: ## Opt into live archive, public RPC and source reads
 test test-unit test-integration test-quickstart test-file test-public prepare-quickstart prepare-integration:
 	$(CARGO) run --locked --manifest-path $(QUALITY) --bin sdk-tests -- $@
+
+SUITE ?= test-unit
+test-summary: ## Redisplay a saved table with SUITE=test-unit, test-integration or test
+	$(CARGO) run --locked --manifest-path $(QUALITY) --bin sdk-tests -- report "target/test-coverage/$(SUITE).json"
 
 prepare-builds: ## Fetch and verify the pinned build fixtures
 	$(CARGO) run --locked -p stellar-colibri-verify --example prepare-builds
@@ -80,8 +84,9 @@ coverage: ## Run branch coverage, CRAP and changed-line checks and generate HTML
 coverage-stable: ## Run a second coverage pass with the pinned stable compiler
 	$(PYTHON) -B verification/coverage.py --setup --stable
 
-coverage-summary: ## Print the last verified coverage and CRAP totals without rerunning tests
+coverage-summary: ## Print the last full branch coverage and CRAP report without rerunning tests
 	$(PYTHON) -B verification/coverage.py --summary
+	$(CARGO) run --locked --manifest-path $(QUALITY) --bin sdk-tests -- report "$(COVERAGE)/llvm.json"
 
 coverage-html: ## Generate fresh coverage and show the HTML report location
 	$(MAKE) coverage

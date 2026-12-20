@@ -77,13 +77,16 @@ Keep monetary amounts exact. Parse classic decimal text into `Amount`. Supply to
 
 ## Test the SDK
 
-Run these from the checkout root with GNU Make and Rust. The workspace selects Rust 1.96.0. Start Docker before running the integration suite.
+Run these from the checkout root with GNU Make and Rust. The workspace selects Rust 1.96.0. For branch coverage, the runner reuses nightly Rust 2026-08-21 and LLVM tools, installing them under `.local/quality` on the first run if missing. Start Docker before running the integration suite.
+
+**`make test-unit`, `make test-integration` and `make test` each print a fresh coverage table when the tests finish.** It lists branch, function and line percentages for every instrumented SDK file, then a weighted `All files` row. Each command measures only its own run. The combined command merges both phases before calculating percentages. No extra command or Python interpreter is needed.
 
 | Command | What runs |
 | --- | --- |
 | `make test-unit` | Workspace tests and doctests for all four crates, without Docker |
 | `make test-integration` | SDK end-to-end tests, Docker lifecycle, contract builds and verification against disposable ledgers |
-| `make test` | Both suites in order, with live progress and a combined terminal summary |
+| `make test` | Both suites in order, with live progress, total results and combined coverage |
+| `make test-summary SUITE=test-unit` | Redisplay a saved coverage table without rerunning tests. Also accepts `test-integration` or `test`. |
 | `make test-quickstart` | Just the SDK end-to-end tests on a managed Stellar Quickstart instance |
 | `make test-record` | Both suites or a selected file, with a terminal summary and saved JSON and HTML [reports](verification/README.md#recorder-reports) |
 | `make test-public` | Optional reads against public endpoints |
@@ -100,6 +103,6 @@ The runner prepares the required images and contract sources, discovers the loca
 
 ## Coverage and documentation
 
-Run `make coverage` to measure the workspace suite without Docker. It prints a terminal summary, checks coverage and CRAP, and writes `target/coverage/html/index.html` and `target/coverage/lines.lcov`. Use `make coverage-summary` to see current totals again, or `make check-coverage` and `make check-crap` to recheck the reports. [Coverage tooling](verification/README.md#coverage-and-crap) uses Python 3.9+ and provisions the pinned LLVM tools separately from the Rust test commands.
+Find each suite’s JSON summary in `target/test-coverage/`. For branch coverage, CRAP and browsable reports, run `make coverage`. This separate check instruments the workspace suite without Docker, checks changed lines and writes `target/coverage/html/index.html` and `target/coverage/lines.lcov`. Use `make coverage-summary` to see those results again, or `make check-coverage` and `make check-crap` to recheck them. [The full coverage check](verification/README.md#coverage-and-crap) uses Python 3.9+ and the pinned nightly compiler.
 
 `make docs` opens Rustdoc for all four crates. `make check-docs` validates the [searchable guide](verification/README.md#sdk-documentation), API reference and examples. See [verification](verification/README.md) for the release checks, dependency audits, mutation tests and formal verification.

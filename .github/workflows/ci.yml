@@ -48,13 +48,26 @@ jobs:
         run: make test-unit
       - name: Run Docker, Quickstart and build integration tests
         if: github.event_name == 'pull_request'
+        env:
+          COLIBRI_TEST_GITHUB_TOKEN: ${{ github.token }}
         run: make test-integration
       - name: Run both suites with a combined summary
         if: github.event_name != 'pull_request' && !inputs.record_evidence
+        env:
+          COLIBRI_TEST_GITHUB_TOKEN: ${{ github.token }}
         run: make test
       - name: Record both suites with a combined summary
         if: github.event_name == 'workflow_dispatch' && inputs.record_evidence
+        env:
+          COLIBRI_TEST_GITHUB_TOKEN: ${{ github.token }}
         run: make test-record
+      - name: Save suite coverage summaries
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: test-coverage
+          path: target/test-coverage/*.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         if: always() && github.event_name == 'workflow_dispatch' && inputs.record_evidence
         with:
@@ -89,10 +102,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Install the selected Rust toolchain
-        run: rustup toolchain install ${{ matrix.toolchain }} --profile minimal --no-self-update
+        run: rustup toolchain install ${{ matrix.toolchain }} --profile minimal --component llvm-tools-preview --no-self-update
       - name: Run the native all-feature suite
         env:
           RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+          COLIBRI_TEST_TOOLCHAIN: active
         shell: bash
         run: make test-unit
       - name: Check examples, generated bindings and independent consumers

@@ -24,6 +24,26 @@ make test
 
 Choose one of the three. `make test-unit` runs the all-feature workspace suite including doctests. It covers native APIs, CLI behavior, local transports and offline fixtures. Cargo marks Docker and live tests as ignored in this phase. `make test-integration` runs the local service suites explicitly. `make test` runs both phases and stops on failure. Terminal output includes the running commands, individual verdicts, elapsed time and pass/fail totals.
 
+### Automatic coverage
+
+All three commands finish with a fresh coverage table. Each row shows the repository-relative source path and branch, function and line percentages. A dash means the file has no counters for that metric. The `All files` row uses total covered counters divided by total counters across the four production source directories. A value just below 100% appears as `<100` so rounding cannot hide a miss.
+
+The build stage uses Cargo’s `--no-run` output to identify the current test and CLI binaries. It executes no tests. The runner instruments only workspace crates, runs the selected suite once and merges only this invocation’s LLVM profiles.
+
+| Command | Coverage inputs | Saved LLVM summary |
+| --- | --- | --- |
+| `make test-unit` | Workspace phase only | `target/test-coverage/test-unit.json` |
+| `make test-integration` | Managed Quickstart and Docker phases only | `target/test-coverage/test-integration.json` |
+| `make test` | Union of the two phases in this run | `target/test-coverage/test.json` |
+
+The source set stays the same so a suite that touches only part of the SDK can show lower percentages. A failed suite still fails the command. When test verdicts are available the runner also prints partial coverage and saves it with a `.partial.json` suffix. CI uploads the suite reports as the `test-coverage` artifact.
+
+To redisplay a saved table without building the SDK or running tests, use `make test-summary SUITE=test-unit`, `make test-summary SUITE=test-integration` or `make test-summary SUITE=test`. These are snapshots of the last successful run for that suite. They may predate local edits.
+
+The first instrumented build takes longer. Cargo reuses it under `target/sdk-coverage-build`. Branch coverage requires Rust nightly 2026-08-21 with LLVM tools. The runner checks the repository’s quality toolchain and your installed rustup toolchains before installing it under `.local/quality/rustup`. This leaves your default toolchain unchanged. For offline use, cache the tools and dependencies, then set `CARGO_NET_OFFLINE=true`.
+
+To run under your current Rust compiler, use `COLIBRI_TEST_TOOLCHAIN=active make test-unit` or the corresponding integration or combined command. The CI compatibility matrix uses this mode. Install `llvm-tools-preview` for that toolchain if missing. This mode reports region coverage in place of branch coverage. Focused file runs skip coverage collection. For CRAP, changed-line checks and HTML see [Coverage and CRAP](#coverage-and-crap).
+
 ### Run one file
 
 ```sh
@@ -89,7 +109,7 @@ make check-crap
 make coverage-stable
 ```
 
-`make coverage` runs the all-feature workspace suite under LLVM instrumentation without Docker. It prints covered, total and missed counts, percentages, maximum CRAP and maximum complexity. A normal test run does not regenerate these measurements. Quickstart and public network tests run separately and do not contribute to the coverage percentages.
+`make coverage` runs the all-feature workspace suite under nightly LLVM instrumentation without Docker. It prints per-file percentages, covered, total and missed counts, maximum CRAP and maximum complexity. This gate excludes the Quickstart and public network suites. The [automatic suite summaries](#automatic-coverage) have no minimum percentage requirement.
 
 The first run installs missing verification tools under `.local/quality`. It uses `cargo-llvm-cov 0.9.4`, nightly Rust `2026-08-21` and LLVM tools for branch instrumentation. The stable run independently checks lines, functions and regions using the pinned workspace compiler. Use `CARGO_NET_OFFLINE=true make coverage` after caching the dependencies.
 

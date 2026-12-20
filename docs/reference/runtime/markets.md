@@ -133,7 +133,7 @@ A named pool bound may be either an exact ratio or a decimal.
 
 The decentralized exchange reuses a classic pipeline. The operation source is pinned before a plugin can select a channel for the envelope.
 
-`pub struct SDEX` · [Source](../../../stellar-colibri/src/markets/sdex.rs#L5)
+`pub struct Sdex` · [Source](../../../stellar-colibri/src/markets/sdex.rs#L5)
 
 | Public field | Behavior |
 | --- | --- |

@@ -7,7 +7,10 @@ use std::{
     time::Instant,
 };
 
+mod coverage;
 mod select;
+mod table;
+use coverage::Coverage;
 use select::Selection;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -126,27 +129,37 @@ impl Totals {
             }
         }
     }
+}
 
+struct Runner {
+    totals: Totals,
+    coverage: Option<Coverage>,
+}
+
+impl Runner {
     fn run(&mut self, label: &str, command: &mut Command) -> Result<()> {
         println!("\n== {label} ==");
         let start = Instant::now();
-        let before = self.passed;
+        let before = self.totals.passed;
+        if let Some(coverage) = &self.coverage {
+            coverage.instrument(command);
+        }
         let mut child = command.stdout(Stdio::piped()).spawn()?;
-        let streamed = self.stream(
+        let streamed = self.totals.stream(
             child.stdout.take().expect("piped stdout"),
             io::stdout().lock(),
         );
         let status = child.wait()?;
         streamed?;
-        if !status.success() || self.failed != 0 {
+        if !status.success() || self.totals.failed != 0 {
             return Err(format!("{label} failed ({status})").into());
         }
-        if self.passed == before {
+        if self.totals.passed == before {
             return Err(format!("No tests ran for {label}. Check the file and filter.").into());
         }
         println!(
             "{label}: {} passed in {:.1}s",
-            self.passed - before,
+            self.totals.passed - before,
             start.elapsed().as_secs_f64()
         );
         Ok(())
@@ -261,12 +274,25 @@ impl Totals {
 }
 
 fn main() -> Result<()> {
+    if coverage::compiler_invocation()? {
+        return Ok(());
+    }
     let mode = env::args()
         .nth(1)
         .ok_or("Choose a test target with make help")?;
+    if mode == "report" {
+        let path = env::args_os().nth(2).ok_or("Choose an LLVM summary file")?;
+        let bytes = std::fs::read(&path)
+            .map_err(|err| format!("{}: {err}", std::path::Path::new(&path).display()))?;
+        return coverage::print_report(&bytes);
+    }
     let start = Instant::now();
-    let mut totals = Totals::default();
-    let result = totals.execute(&mode);
+    let mut runner = Runner {
+        totals: Totals::default(),
+        coverage: Coverage::start(&mode)?,
+    };
+    let result = runner.execute(&mode);
+    let totals = runner.totals;
     let verdict = if result.is_ok() { "PASS" } else { "FAIL" };
     println!(
         "\n{mode} {verdict} | {} passed | {} failed | {:.1}s",
@@ -279,6 +305,13 @@ fn main() -> Result<()> {
             "{} tests require separate profiles. Use make test-integration for local services.",
             totals.ignored
         );
+    }
+    if let Some(coverage) = runner.coverage
+        && totals.passed + totals.failed > 0
+        && let Err(err) = coverage.report(&mode, result.is_err())
+    {
+        eprintln!("Coverage failed: {err}");
+        return result.and(Err(err));
     }
     result
 }

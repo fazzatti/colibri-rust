@@ -3,7 +3,9 @@ from pathlib import Path
 import posixpath
 import re
 import subprocess
+import sys
 import unittest
+from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +26,12 @@ def relative(source, link):
 
 
 class DocumentationTests(unittest.TestCase):
+    def test_case_only_rustdoc_alias_keeps_the_declared_type_name(self):
+        with patch.object(sys, "path", [str(ROOT / "verification/book"), *sys.path]):
+            from extract import signature
+            page = '<pre class="rust item-decl"><code>pub struct SDEX&lt;T&gt; {}</code></pre>'
+            self.assertEqual(signature(page, False, "struct", "Sdex"), "pub struct Sdex<T>")
+
     def test_relative_links_resolve_against_the_guide(self):
         self.assertEqual(relative("examples/token/README.md", "../README.md#token"), "examples/README.md")
 

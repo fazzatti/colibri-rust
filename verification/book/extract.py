@@ -64,6 +64,11 @@ def signature(html, field, kind, name):
     text = plain(found[1])
     if kind in {"enum", "struct", "trait"}:
         text = text.split(" {", 1)[0]
+        # Rustdoc emits one file per alias. Case-insensitive filesystems
+        # can serve an alias (SDEX) at the definition's path (Sdex).
+        # Restore only the identifier, retaining the actual generic bounds.
+        text = re.sub(rf"^(pub {kind} )(?i:{re.escape(name)})\b",
+                      lambda match: match[1] + name, text)
     return text
 
 
