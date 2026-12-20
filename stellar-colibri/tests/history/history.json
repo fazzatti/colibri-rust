@@ -1,0 +1,130 @@
+{
+  "30000000": {
+    "ledger": {
+      "sequence": 30000000,
+      "hash": "2f5e2e058ded160b73e13ade692c9cd2aedb25c3fdacd00f9b509a7d7ca5dd64",
+      "ledgerCloseTime": "1591454431",
+      "closedAt": "2020-06-06T14:40:31.000Z",
+      "version": "v0",
+      "protocolVersion": 12,
+      "transactionCount": 51,
+      "totalCoins": "1054439020873472865",
+      "feePool": "18138040892861",
+      "previousLedgerHash": "7e2a673f7960c7cc0aa809866d8e9ad562dd6edca772a93d759f0bc2fd1be0ac"
+    },
+    "types": [
+      "changeTrust",
+      "createAccount",
+      "manageBuyOffer",
+      "manageSellOffer",
+      "pathPaymentStrictReceive",
+      "payment"
+    ],
+    "transactions": "639522463e10a08bd5db1eae23eb3487e85a7e38dde6ddadf868a89cdba18cc0"
+  },
+  "55000000": {
+    "ledger": {
+      "sequence": 55000000,
+      "hash": "196aab0cbd895564fad9d77846cf43b7166ffd17cfb571918b653dd6bf2fe8aa",
+      "ledgerCloseTime": "1735223573",
+      "closedAt": "2024-12-26T14:32:53.000Z",
+      "version": "v1",
+      "protocolVersion": 22,
+      "transactionCount": 335,
+      "totalCoins": "1054439020873472865",
+      "feePool": "50887827762453",
+      "previousLedgerHash": "da823a3b1aa9b7868ffda17e411cafc4735f8a81e5c5f260f8a037d4f028f39f"
+    },
+    "types": [
+      "allowTrust",
+      "bumpSequence",
+      "claimClaimableBalance",
+      "clawback",
+      "createAccount",
+      "manageBuyOffer",
+      "manageSellOffer",
+      "pathPaymentStrictReceive",
+      "pathPaymentStrictSend",
+      "payment",
+      "setOptions",
+      "setTrustLineFlags"
+    ],
+    "transactions": "3d5db0f66a5aca1823962ed1c31be3b5b02a35cc76bb5390c160cad8e987d912"
+  },
+  "60044284": {
+    "ledger": {
+      "sequence": 60044284,
+      "hash": "13904e4a27fc594c666d62697dc2ee639eebd8ea3788f650f661762e1d4816b5",
+      "ledgerCloseTime": "1764265663",
+      "closedAt": "2025-11-27T17:47:43.000Z",
+      "version": "v2",
+      "protocolVersion": 24,
+      "transactionCount": 278,
+      "totalCoins": "1054439020873472865",
+      "feePool": "85629573330960",
+      "previousLedgerHash": "314c64d4c0f7cbb47ca71327f489e87ffcd512349f685b6e2a499771aad3b94c"
+    },
+    "types": [
+      "changeTrust",
+      "claimClaimableBalance",
+      "createAccount",
+      "invokeHostFunction",
+      "manageBuyOffer",
+      "manageSellOffer",
+      "pathPaymentStrictReceive",
+      "pathPaymentStrictSend",
+      "payment",
+      "setOptions"
+    ],
+    "transactions": "e39ec17f05cba01c01b1f97ae1b79018424e6277e1b72f09dffc0468be8227c3"
+  },
+  "60661500": {
+    "ledger": {
+      "sequence": 60661500,
+      "hash": "bd4bae1aeb8e693654041d65d41335d0e339ae224f604d159b53cc9133d78cb9",
+      "ledgerCloseTime": "1767808963",
+      "closedAt": "2026-01-07T18:02:43.000Z",
+      "version": "v2",
+      "protocolVersion": 24,
+      "transactionCount": 257,
+      "totalCoins": "1054439020873472865",
+      "feePool": "90412340647339",
+      "previousLedgerHash": "96d37ca30b1626d40a0860ada98eb79c3d296653b9153d1c60c09fdc55a2098b"
+    },
+    "types": [
+      "changeTrust",
+      "invokeHostFunction",
+      "manageBuyOffer",
+      "manageSellOffer",
+      "pathPaymentStrictReceive",
+      "pathPaymentStrictSend",
+      "payment"
+    ],
+    "transactions": "85539f61da0f9b2a5e0b0490bf47f90664fed1f7e3e8ad296734b8f853627bba"
+  },
+  "60661501": {
+    "ledger": {
+      "sequence": 60661501,
+      "hash": "fcd0882148b37ba9fab0cf2b83aed59a6fbaf6fa5daea45c4e4dffa1fa575aa4",
+      "ledgerCloseTime": "1767808969",
+      "closedAt": "2026-01-07T18:02:49.000Z",
+      "version": "v2",
+      "protocolVersion": 24,
+      "transactionCount": 244,
+      "totalCoins": "1054439020873472865",
+      "feePool": "90412346250103",
+      "previousLedgerHash": "bd4bae1aeb8e693654041d65d41335d0e339ae224f604d159b53cc9133d78cb9"
+    },
+    "types": [
+      "changeTrust",
+      "createAccount",
+      "invokeHostFunction",
+      "manageBuyOffer",
+      "manageSellOffer",
+      "pathPaymentStrictReceive",
+      "pathPaymentStrictSend",
+      "payment"
+    ],
+    "transactions": "29f203323b19830db2aea27e6058bafca988e2c81a33b76c36c2f0e0e13ea64d"
+  }
+}

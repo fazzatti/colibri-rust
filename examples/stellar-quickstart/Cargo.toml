@@ -1,0 +1,40 @@
+[package]
+name = "colibri-examples-stellar-quickstart"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+autobins = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+stellar-colibri.workspace = true
+stellar-colibri-testkit.workspace = true
+tokio = { workspace = true, features = ["process"] }
+colibri-examples.workspace = true
+serde_json.workspace = true
+serde = { version = "1", features = ["derive"] }
+hex.workspace = true
+tempfile = "3"
+
+[[bin]]
+name = "start-quickstart"
+path = "start-quickstart.rs"
+
+[[bin]]
+name = "stop-quickstart"
+path = "stop-quickstart.rs"
+
+[[bin]]
+name = "restart-quickstart"
+path = "restart-quickstart.rs"
+
+[[bin]]
+name = "run-transactions"
+path = "run-transactions.rs"
+
+[[bin]]
+name = "test-quickstart"
+path = "test-quickstart.rs"

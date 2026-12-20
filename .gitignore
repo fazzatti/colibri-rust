@@ -1,0 +1,10 @@
+/target/
+/examples/target/
+/verification/quality/target/
+/verification/proofs/target/
+/verification/consumers/target/
+__pycache__/
+.local/
+*.profraw
+.DS_Store
+.env

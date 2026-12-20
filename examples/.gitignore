@@ -1,0 +1,5 @@
+**/target/
+/contract-bindings/package/
+**/.local/
+**/.env
+/identicon/.output/

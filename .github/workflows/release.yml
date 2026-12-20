@@ -1,0 +1,118 @@
+name: Publish Stellar Colibri
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stellar-colibri-release
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    uses: ./.github/workflows/ci.yml
+
+  review:
+    needs: quality
+    if: github.repository == 'fazzatti/colibri-rust' && github.ref == 'refs/heads/main' && !github.event.forced && !github.event.deleted
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      publish: ${{ steps.review.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a merged PR that explicitly prepares this version
+        id: review
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B verification/release.py review
+
+  publish:
+    needs: review
+    if: needs.review.outputs.publish == 'true'
+    environment: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recheck the protected head, verify archives and resolve the publication order
+        id: plan
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B verification/release.py plan
+      - name: Exchange GitHub identity for an update token
+        if: steps.plan.outputs.packages != '' && steps.plan.outputs.initial == 'false'
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9
+        id: auth
+      - name: Publish only packages missing from the registry
+        if: steps.plan.outputs.packages != ''
+        working-directory: ${{ runner.temp }}/colibri-publish
+        env:
+          PACKAGES: ${{ steps.plan.outputs.packages }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.plan.outputs.initial == 'true' && secrets.CARGO_REGISTRY_TOKEN || steps.auth.outputs.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${CARGO_REGISTRY_TOKEN:?Configure the initial registry credential or the trusted publisher for all four crates}"
+          read -ra names <<< "$PACKAGES"
+          selection=()
+          for name in "${names[@]}"; do
+            selection+=(-p "$name")
+          done
+          cargo publish --registry crates-io --locked "${selection[@]}"
+
+  verify:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compare exact published bytes and run a fresh registry consumer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B verification/release.py verify
+      - name: Require published documentation for every package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B verification/release.py docs
+
+  release:
+    needs: [publish, verify]
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Bind the GitHub release to the verified commit and the reviewed change notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.publish.outputs.tag }}
+        run: |
+          python3 -B verification/release.py confirm
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Stellar Colibri $TAG" --notes-file "$RUNNER_TEMP/colibri-notes.md"

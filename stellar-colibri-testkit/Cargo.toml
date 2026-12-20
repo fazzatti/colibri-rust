@@ -1,0 +1,38 @@
+[package]
+name = "stellar-colibri-testkit"
+description = "Stellar Quickstart lifecycle and test evidence for Rust"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+include = ["/Cargo.toml", "/README.md", "/LICENSE", "/src/**", "/COLIBRI_PROVENANCE.json"]
+keywords = ["stellar", "soroban", "quickstart", "testing", "docker"]
+categories = ["development-tools::testing", "asynchronous"]
+
+[package.metadata.docs.rs]
+all-features = true
+targets = []
+
+[lints]
+workspace = true
+
+[dependencies]
+base64.workspace = true
+hex.workspace = true
+stellar-colibri.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_with = { version = "3", default-features = false, features = ["macros"] }
+roxmltree = "0.21"
+time.workspace = true
+tempfile.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["process", "fs", "signal"] }
+url.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

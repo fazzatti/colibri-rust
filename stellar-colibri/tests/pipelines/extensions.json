@@ -1,0 +1,69 @@
+{
+  "success": {
+    "hooks": [
+      "one:in",
+      "two:in",
+      "one:out",
+      "two:out",
+      "one:finally",
+      "two:finally"
+    ],
+    "ok": true,
+    "envelope": "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAGQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAAAAAAAAAAAAfQAAAAAAAAAA"
+  },
+  "invalid": {
+    "hooks": [
+      "one:in",
+      "two:in",
+      "one:error",
+      "two:error",
+      "one:finally",
+      "two:finally"
+    ],
+    "ok": false,
+    "code": "BTX_010"
+  },
+  "recovery": {
+    "hooks": [
+      "one:in",
+      "two:in",
+      "one:error",
+      "one:out",
+      "two:out",
+      "one:finally",
+      "two:finally"
+    ],
+    "ok": true,
+    "envelope": "AAAAAgAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAGQAAAAAAAAAIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAADqSmxj4pxSCr71UHsTLsX5lUd2rr6+e5JCHuppFEbSLAAAAAAAAAAAAAAAfQAAAAAAAAAA"
+  },
+  "gate": {
+    "hooks": [
+      "one:in",
+      "one:finally",
+      "two:finally"
+    ],
+    "ok": false
+  },
+  "cleanup": {
+    "hooks": [
+      "one:in",
+      "two:in",
+      "one:out",
+      "two:out",
+      "one:finally",
+      "two:finally"
+    ],
+    "ok": false
+  },
+  "invalidWithCleanup": {
+    "hooks": [
+      "one:in",
+      "two:in",
+      "one:error",
+      "two:error",
+      "one:finally",
+      "two:finally"
+    ],
+    "ok": false
+  }
+}

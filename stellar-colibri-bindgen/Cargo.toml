@@ -1,0 +1,33 @@
+[package]
+name = "stellar-colibri-bindgen"
+description = "Generate typed off-chain Rust clients for Stellar contracts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+include = ["/Cargo.toml", "/README.md", "/LICENSE", "/src/**", "/COLIBRI_PROVENANCE.json"]
+keywords = ["stellar", "soroban", "bindings", "codegen"]
+categories = ["development-tools", "command-line-utilities"]
+
+[package.metadata.docs.rs]
+all-features = true
+targets = []
+
+[lints]
+workspace = true
+
+[dependencies]
+stellar-colibri.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+heck = "0.5"
+syn = { version = "2", features = ["full", "parsing"] }
+prettyplease = "0.2"
+hex.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["termios"] }

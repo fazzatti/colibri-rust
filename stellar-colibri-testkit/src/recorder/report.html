@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-{{HASH}}'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colibri · Test report</title>
+<style>
+:root{color-scheme:light;--paper:#fafbf8;--card:white;--ink:#192b2a;--mute:#5c6b69;--line:#dae3dc;--accent:#026353;--green:#dcf4e6;--bad:#9e3425;--danger:#ffebe5;--amber:#916107;--warn:#fff4d5;--wash:#f0f4ef}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#101717;--card:#192322;--ink:#e5f1ec;--mute:#abc1ba;--line:#314440;--accent:#7bdebb;--green:#164338;--bad:#ffada1;--danger:#4b2925;--amber:#ffce7d;--warn:#43361b;--wash:#222f2c}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:1350px;margin:auto;padding:32px clamp(1rem,4vw,4rem) 70px}
+header,.brand,.toolbar,.meta,nav,.between{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.between{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:23px}
+h1,h2,p{margin:0}h1{font-size:24px;font-weight:650;letter-spacing:-.6px}h2{font-size:18px;letter-spacing:-.35px}.brand svg{color:var(--accent)}
+.meta,small,footer,#count{color:var(--mute);font-size:13px}.meta code{overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border:1px solid var(--line);background:var(--card);border-radius:13px;margin:23px 0;overflow:hidden}
+.stats div{padding:16px 20px}.stats strong{display:block;font:600 28px/1.3 system-ui;font-variant-numeric:tabular-nums}.good{color:var(--accent)}.bad{color:var(--bad)}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);padding:8px 13px;border-radius:8px}button,select,summary{cursor:pointer}button:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}nav{gap:4px;margin:27px 0 15px}nav button{border-color:transparent;font-weight:600;color:var(--mute);background:none}nav button[aria-pressed=true]{background:var(--green);color:var(--accent)}
+.toolbar{margin-bottom:14px;gap:8px}input{min-width:190px;flex:1}
+.note{padding:12px 16px;background:var(--warn);color:var(--amber);border-radius:10px;overflow-wrap:anywhere}
+.box,details.case{background:var(--card);border:1px solid var(--line);overflow:hidden;border-radius:10px}.box{overflow-x:auto;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}th,td{padding:11px 14px;vertical-align:top;min-width:84px;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}th{background:var(--wash);color:var(--mute);font-weight:550}td{font-variant-numeric:tabular-nums}td:first-child{min-width:165px}tr:last-child td{border-bottom:none}
+summary{padding:11px 14px;overflow-wrap:anywhere}summary::marker{color:var(--mute)}details.case+details{margin-top:7px}details.case[open]>summary{border-bottom:1px solid var(--line)}
+.label{font-weight:600}.pill,.tag{font-size:12px;display:inline-block;padding:2px 8px;border-radius:6px;background:var(--wash);color:var(--mute);margin-right:6px;vertical-align:1px}
+.failed{background:var(--danger);color:var(--bad)}.passed{background:var(--green);color:var(--accent)}.unknown,.skipped,.running{background:var(--warn);color:var(--amber)}
+.body{padding:16px;overflow-wrap:anywhere}.body p{margin-bottom:10px}.body h2{margin:16px 0 10px;font-size:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem;overflow-y:auto;background:var(--wash);padding:14px;font:13px/1.6 ui-monospace,monospace;border-radius:8px}#more{margin:18px auto}#count{margin-bottom:12px}footer{padding-top:26px}.num{float:right;font-variant-numeric:tabular-nums}.empty{padding:32px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M1 2L27 18 39 12 30 22 22 29 15 39 18 25 6 16 16 18Z"/><path d="M12 1 28 15 25 15Z" opacity=".6"/></svg><h1>Colibri <span style="font-weight:400">/ Test report</span></h1></div>
+<div class="meta" id="meta"></div>
+</header>
+<noscript>Enable JavaScript to browse this offline report or open report.json for the original observations.</noscript>
+<div class="stats" id="stats"></div>
+<section id="diagnostics" hidden></section>
+<nav aria-label="Report view"><button aria-pressed="true" data-tab="observations">Observations</button><button aria-pressed="false" data-tab="executions">Executions</button><button aria-pressed="false" data-tab="profiles">Profiles</button></nav>
+<div class="toolbar">
+<input id="search" aria-label="Search records" placeholder="Search by test, contract, method, hash or file" type="search">
+<select id="kind" aria-label="Kind"><option value="">All kinds</option></select>
+<select id="status" aria-label="Result"><option value="">All statuses</option></select>
+<button id="clear">Clear</button>
+</div>
+<div role="status" id="count"></div>
+<div id="results"></div>
+<button id="more" hidden>Show another 100</button>
+<footer>Rust test recorder · Runner outcomes and callback results are tracked separately. Missing values are shown as a dash.</footer>
+</main>
+<script type="application/json" id="evidence">{{PAYLOAD}}</script>
+<script>{{APP}}</script>
+</body></html>

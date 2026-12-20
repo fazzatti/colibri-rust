@@ -1,0 +1,54 @@
+{
+  "build-verification/contract/hello-world.wasm": {
+    "package": null,
+    "cli": "26.1.0",
+    "wasmSha256": "ba789fe6627de52ebfbd5353f5eb6b7efef23d7e8633ab59051c1a22b2f00a88",
+    "specSha256": "08add3a29b3579446dc004afdfb8305966a6fbc373c4a422f191d4278cc7d548"
+  },
+  "contract/contract/counter.wasm": {
+    "package": "colibri-example-counter",
+    "cli": "26.1.0",
+    "wasmSha256": "d968511e368613355c0e8aea2ad419c6bea98b35b03dd89955190a134d8b900a",
+    "specSha256": "cb0b7f64707d395789401da9e41f9e434ff204fbed4d8e1774ab35a95c5d907c"
+  },
+  "contract-bindings/contract/counter.wasm": {
+    "package": "colibri-bindings-counter",
+    "cli": "26.1.0",
+    "wasmSha256": "fc54930bf3b4f9a302633be99bd1f9f054a39b8bc32f426c1cf9a4aa659f5631",
+    "specSha256": "19c3ff53921ea8f111331eaba90152c1aee4752be489cd8152d2c9e4a76d70e4"
+  },
+  "delegated-signers/contracts/artifacts/delegated_asset_account_contract.wasm": {
+    "package": "delegated-asset-account-contract",
+    "cli": "27.0.0",
+    "wasmSha256": "539bad623e11f4c73dff0e972068d75ced4aedc0d590360adde1d2980c2bf22e",
+    "specSha256": "b5913ca50ae485903ff3137258fbf415a20b45a6878c9b3154a9d0a956a49e00",
+    "artifactManifest": true
+  },
+  "delegated-signers/contracts/artifacts/recursive_delegate_account_contract.wasm": {
+    "package": "recursive-delegate-account-contract",
+    "cli": "27.0.0",
+    "wasmSha256": "a872f3d4f7b9b27f24ad179ac96cd2e30fd66d1b00fef794410e9a7ad0099e6d",
+    "specSha256": "aa81d064edd22b3a542087731305d51c918c111c667139597c9cae1ece71bfdd",
+    "artifactManifest": true
+  },
+  "sep41-token/contract/token.wasm": {
+    "package": "colibri-example-token",
+    "cli": "26.1.0",
+    "wasmSha256": "9d5110bc27dbf07ffe673bde761a9a0a06a8904676041f9dbed3d51dc718e8f5",
+    "specSha256": "2344bb7ec346546777cae59a684b3c9804c404e72f4535e60a85743fcff4c7ac"
+  },
+  "webauth/contracts/artifacts/passkey_account_contract.wasm": {
+    "package": "passkey-account-contract",
+    "cli": "26.1.0",
+    "wasmSha256": "a92848c08649d4c1b7a504c99133ca912387686e7518035b0daadfa1e3d5466f",
+    "specSha256": "79344ea7fd0d1bb5b408259617b8a150745524c97f62d7e5453b956131897f81",
+    "artifactManifest": true
+  },
+  "webauth/contracts/artifacts/web_auth_contract.wasm": {
+    "package": "web-auth-contract",
+    "cli": "26.1.0",
+    "wasmSha256": "6c378c8aebd7fe922f9dca6909f4b15396ad6779bd3acbc9030106452e8bd1d1",
+    "specSha256": "0c6a986d29c62da3da4abc300dc517a90edaec0122e3036f1fbe7b5d40cae7e9",
+    "artifactManifest": true
+  }
+}

@@ -1,0 +1,1335 @@
+{
+  "ACC_NAT_001": {
+    "message": "The provided ED25519 public key is invalid!",
+    "diagnostic": {
+      "rootCause": "The public key is not properly formatted.",
+      "suggestion": "Ensure the public key is a valid ED25519 key and properly encoded in standard Strkey format for Stellar addresses.",
+      "materials": [
+        "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md"
+      ]
+    }
+  },
+  "ACC_NAT_002": {
+    "message": "The provided Muxed ID is invalid!",
+    "diagnostic": {
+      "rootCause": "The Muxed ID is not a valid uint64 string.",
+      "suggestion": "Ensure the Muxed ID is a valid uint64 string representing the desired Muxed Account ID.",
+      "materials": [
+        "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0027.md"
+      ]
+    }
+  },
+  "ACC_NAT_003": {
+    "message": "The Muxed Address generated is invalid!",
+    "details": "Something went wrong when generating the Muxed Address with the provided id. Check the parameters used under the 'meta' section and make sure they are correct."
+  },
+  "ACC_NAT_004": {
+    "message": "The master signer is missing!",
+    "details": "The master signer is required for this operation but is missing. Make sure to provide a valid master signer when creating the NativeAccount instance.",
+    "diagnostic": {
+      "rootCause": "The account has no master signer.",
+      "suggestion": "Attach a signer with NativeAccount::with_master_signer or construct the account with NativeAccount::from_master_signer.",
+      "materials": []
+    }
+  },
+  "ACC_NAT_005": {
+    "message": "The provided address type is unsupported!",
+    "diagnostic": {
+      "rootCause": "The address type is not supported by NativeAccount.",
+      "suggestion": "Use an ED25519 public key as the address for NativeAccount instances.",
+      "materials": []
+    }
+  },
+  "ADDR_MTBA_001": {
+    "message": "Invalid muxed address!"
+  },
+  "ADDR_MTBA_002": {
+    "message": "Failed to load muxed account from address!",
+    "details": "The muxed account could not be loaded from the address provided. See the cause for more details."
+  },
+  "ADDR_MTBA_003": {
+    "message": "Failed to retrieve the base account ID!",
+    "details": "The base account ID could not be retrieved from the muxed account. See the cause for more details."
+  },
+  "AFE_000": {
+    "message": "Unexpected assembly-for-enforcement failure!",
+    "details": "See the underlying cause for additional details."
+  },
+  "AFE_001": {
+    "message": "Missing required argument: transaction",
+    "details": "The transaction is required for assembly before enforcement."
+  },
+  "AFE_002": {
+    "message": "Missing required argument: authorizedOperation",
+    "details": "The authorized operation is required for assembly before enforcement."
+  },
+  "AMNT_001": {
+    "message": "Amount must be a nonnegative plain decimal string."
+  },
+  "AMNT_002": {
+    "message": "Amount exceeds seven decimal places; no rounding is performed."
+  },
+  "AMNT_003": {
+    "message": "Amount exceeds the native signed-64-bit range."
+  },
+  "AMNT_004": {
+    "message": "Amount units must fit a nonnegative signed 64-bit integer."
+  },
+  "ASM_000": {
+    "message": "An unexpected error occurred!",
+    "details": "See the underlying cause for additional details"
+  },
+  "ASM_002": {
+    "message": "The transaction is not a smart contract transaction!",
+    "details": "The transaction provided does not contain any smart contract operations."
+  },
+  "ASM_003": {
+    "message": "Unsupported operation!"
+  },
+  "ASM_004": {
+    "message": "Failed to assemble transaction!",
+    "details": "Something went wrong during assembly, verify the simulation details and original transaction."
+  },
+  "ASM_005": {
+    "message": "Failed to build transaction!",
+    "details": "The transaction could not be built. This indicates that some inner parameters of the transaction could be invalid."
+  },
+  "ASM_006": {
+    "message": "Failed to build Soroban data!",
+    "details": "The Soroban data could not be built."
+  },
+  "ASM_007": {
+    "message": "Invalid transaction fee configuration!",
+    "details": "The transaction fee must define exactly one of 'base', 'inclusion', or 'max'."
+  },
+  "ASM_008": {
+    "message": "Invalid base fee!"
+  },
+  "ASM_009": {
+    "message": "Invalid inclusion fee!"
+  },
+  "ASM_010": {
+    "message": "Invalid maximum transaction fee!"
+  },
+  "ASM_011": {
+    "message": "Base fee is too low!"
+  },
+  "ASM_012": {
+    "message": "Inclusion fee is too low!"
+  },
+  "ASM_013": {
+    "message": "Maximum transaction fee is too low!"
+  },
+  "ASM_014": {
+    "message": "Transaction fee is too high!"
+  },
+  "ASM_015": {
+    "message": "Transaction fee is lower than its resource fee!"
+  },
+  "ASM_016": {
+    "message": "Invalid resource fee!"
+  },
+  "ASM_017": {
+    "message": "Resource fee is below the simulated minimum!"
+  },
+  "AST_SEP11_001": {
+    "details": "A non-native SEP-11 asset string requires an issuer account id."
+  },
+  "AUTH_COT_000": {
+    "message": "Unexpected error occurred!"
+  },
+  "AUTH_COT_001": {
+    "message": "Error identifying the source account!"
+  },
+  "BTX_000": {
+    "message": "An unexpected error occurred!"
+  },
+  "BTX_001": {
+    "message": "Invalid Base Fee!",
+    "diagnostic": {
+      "rootCause": "The base fee provided could not be converted to a valid number.",
+      "suggestion": "Provide a valid base fee as a number string (e.g., '100', '1000').",
+      "materials": [
+        "https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering"
+      ]
+    }
+  },
+  "BTX_002": {
+    "message": "Base fee is too low!",
+    "diagnostic": {
+      "rootCause": "The base fee provided is less than or equal to 0.",
+      "suggestion": "Provide a valid base fee greater than 0. Ideally over 100 stroops as the network base fee is set to 100.",
+      "materials": [
+        "https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering"
+      ]
+    },
+    "details": "The base fee must be greater than zero."
+  },
+  "BTX_003": {
+    "message": "Could not load source account!",
+    "diagnostic": {
+      "rootCause": "The RPC could not load the source account.",
+      "suggestion": "Check that the account is funded and the RPC is connected to the intended network. Inspect the error source for the failed ledger query.",
+      "materials": [
+        "https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/accounts"
+      ]
+    }
+  },
+  "BTX_004": {
+    "message": "Could not create transaction builder!",
+    "details": "The transaction builder could not be created."
+  },
+  "BTX_005": {
+    "message": "Could not set Soroban data!",
+    "details": "The Soroban data could not be set."
+  },
+  "BTX_006": {
+    "message": "Could not build transaction!",
+    "details": "The transaction could not be built. This indicates that some inner parameters of the transaction could be invalid."
+  },
+  "BTX_007": {
+    "message": "Could not initialize account with provided sequence!",
+    "diagnostic": {
+      "rootCause": "The supplied current sequence or its successor is outside the supported range.",
+      "suggestion": "Pass the current account sequence as an i64 or use TransactionBuilder::sequence_text with decimal digits.",
+      "materials": []
+    }
+  },
+  "BTX_008": {
+    "message": "Conflicting time constraints!",
+    "details": "The transaction has both time_bounds and timeout_seconds.",
+    "diagnostic": {
+      "rootCause": "Two sets of time constraints were supplied.",
+      "suggestion": "Specify either explicit time bounds or a relative timeout.",
+      "materials": []
+    }
+  },
+  "BTX_009": {
+    "message": "Failed to set preconditions!",
+    "details": "The preconditions defined for this transaction could not be set.",
+    "diagnostic": {
+      "rootCause": "The supplied preconditions could not be represented in transaction XDR.",
+      "suggestion": "Check the order of the bounds, the timeout and the number of extra signers.",
+      "materials": []
+    }
+  },
+  "BTX_010": {
+    "message": "No operations provided!",
+    "details": "The input does not contain any operations to add to the transaction.",
+    "diagnostic": {
+      "rootCause": "The list of operations is empty.",
+      "suggestion": "Add at least one operation before building a transaction.",
+      "materials": []
+    }
+  },
+  "BTX_011": {
+    "message": "RPC is required to load account!",
+    "details": "The input does not contain a valid RPC object to load the account.",
+    "diagnostic": {
+      "rootCause": "Loading an account sequence requires an RPC client.",
+      "suggestion": "Use build_with to fetch the current sequence or call sequence before an offline build.",
+      "materials": []
+    }
+  },
+  "BTX_012": {
+    "message": "Invalid transaction fee configuration!",
+    "details": "The transaction fee must define exactly one of 'base', 'inclusion', or 'max'."
+  },
+  "BTX_013": {
+    "message": "Invalid inclusion fee!"
+  },
+  "BTX_014": {
+    "message": "Invalid maximum transaction fee!"
+  },
+  "BTX_015": {
+    "message": "Inclusion fee is too low!"
+  },
+  "BTX_016": {
+    "message": "Maximum transaction fee is too low!"
+  },
+  "BTX_017": {
+    "message": "Transaction fee is too high!"
+  },
+  "BTX_018": {
+    "message": "Could not resolve the muxed transaction source!"
+  },
+  "BTX_019": {
+    "message": "Could not initialize the muxed source from RPC state!"
+  },
+  "BTX_020": {
+    "message": "Could not initialize the muxed source with the sequence!"
+  },
+  "CONTR_000": {
+    "message": "An unexpected contract failure occurred"
+  },
+  "CONTR_002": {
+    "message": "Missing required argument: rpcUrl",
+    "details": "The argument 'rpcUrl' is required in the provided 'networkConfig'.",
+    "diagnostic": {
+      "rootCause": "The 'rpcUrl' is necessary for the Contract to communicate with the Stellar network. When no 'rpc' instance is provided, the Contract needs the 'rpcUrl' to create its own Server instance.",
+      "suggestion": "Either provide a 'rpc' instance or a valid 'rpcUrl' in the 'networkConfig'.",
+      "materials": []
+    }
+  },
+  "CONTR_003": {
+    "message": "Invalid contract configuration",
+    "details": "The contract must be initialized with exactly one of the following: contractId, wasm, wasmHash, externalRef."
+  },
+  "CONTR_004": {
+    "message": "Failed to upload WASM to the network",
+    "details": "An error occurred while attempting to upload the provided WASM to the Stellar network. See the 'cause' for more details."
+  },
+  "CONTR_005": {
+    "diagnostic": {
+      "rootCause": "The contract has not been configured for this operation.",
+      "suggestion": "Load the missing contract property before calling this method.",
+      "materials": []
+    }
+  },
+  "CONTR_006": {
+    "diagnostic": {
+      "rootCause": "The operation attempted to change a property that is already set.",
+      "suggestion": "Create a separate Contract with the desired configuration.",
+      "materials": []
+    }
+  },
+  "CONTR_007": {
+    "message": "Missing spec in WASM",
+    "details": "The provided WASM does not contain a valid spec.",
+    "diagnostic": {
+      "rootCause": "The contract could not load a 'Spec' from the WASM binaries. These are included in the 'contractspecv0' section of the compiled file.",
+      "suggestion": "Ensure that the WASM file is correctly compiled and includes the necessary spec information.",
+      "materials": []
+    }
+  },
+  "CONTR_008": {
+    "message": "Failed to deploy contract to the network",
+    "details": "An error occurred while attempting to deploy the contract to the Stellar network. See the 'cause' for more details."
+  },
+  "CONTR_009": {
+    "diagnostic": {
+      "rootCause": "The contract ID provided does not correspond to any existing contract instance on the network. This could be due to a typo in the ID or because the contract has not been deployed yet.",
+      "suggestion": "Verify that the contract ID is correct and that the contract has been deployed to the network.",
+      "materials": []
+    }
+  },
+  "CONTR_010": {
+    "diagnostic": {
+      "rootCause": "The WASM hash provided does not match any contract code stored on the network. This could be due to an incorrect hash or because the contract code has not been uploaded yet.",
+      "suggestion": "Ensure that the WASM hash is correct and that the corresponding contract code has been uploaded to the network.",
+      "materials": []
+    }
+  },
+  "CONTR_011": {
+    "diagnostic": {
+      "rootCause": "The contract ID does not conform to the expected format or criteria.",
+      "suggestion": "Ensure that the contract ID is correctly formatted and valid.",
+      "materials": []
+    }
+  },
+  "CONTR_012": {
+    "message": "Contract error matcher already configured",
+    "details": "The contract error matcher plugin is already attached to at least one owned contract pipeline.",
+    "diagnostic": {
+      "rootCause": "A second error matcher would make plugin order ambiguous.",
+      "suggestion": "Configure the matcher once or create a new Contract instance.",
+      "materials": []
+    }
+  },
+  "CONTR_013": {
+    "message": "Contract configuration sources conflict",
+    "details": "Contract configuration must select exactly one of contractId, wasm, wasmHash, or externalRef."
+  },
+  "CONTR_014": {
+    "message": "Stellar Asset Contract executable has no Wasm hash",
+    "details": "Stellar Asset Contracts use the built-in protocol executable and cannot provide uploaded Wasm code."
+  },
+  "CONTR_015": {
+    "message": "Network executable is not available",
+    "details": "Loading contract code from the network requires a contract id, uploaded Wasm hash, or external executable reference."
+  },
+  "CONTR_016": {
+    "message": "Invalid Wasm for contract metadata extraction",
+    "details": "SEP-46 metadata can only be extracted from a valid WebAssembly module."
+  },
+  "CONTR_017": {
+    "message": "Failed to decode contract metadata section",
+    "details": "A contractmetav0 section did not contain a valid stream of SCMetaEntry XDR values."
+  },
+  "CONTR_018": {
+    "message": "Invalid SEP identifier",
+    "details": "A SEP identifier must be a positive safe integer."
+  },
+  "CONTR_019": {
+    "message": "Invalid Wasm for contract specification extraction",
+    "details": "A contract specification can only be extracted from a valid WebAssembly module."
+  },
+  "CONTR_020": {
+    "message": "Failed to decode contract specification section",
+    "details": "A contractspecv0 section did not contain a valid stream of SCSpecEntry XDR values."
+  },
+  "CONTR_021": {
+    "message": "Failed to decode contract result",
+    "details": "The transaction succeeded. Inspect the retained submission before changing the spec or regenerating bindings. Do not resubmit to retry decoding."
+  },
+  "EFS_000": {
+    "message": "Unexpected enforcing-simulation failure!",
+    "details": "See the underlying cause for additional details."
+  },
+  "EFS_001": {
+    "message": "Missing required argument: transaction",
+    "details": "The transaction is required for enforcing simulation."
+  },
+  "EFS_002": {
+    "message": "Missing required argument: recordingSimulation",
+    "details": "The recording simulation is required for enforcing simulation."
+  },
+  "EFS_003": {
+    "message": "Missing required argument: rpc",
+    "details": "The RPC client is required for enforcing simulation."
+  },
+  "ESR_000": {
+    "message": "An unexpected error occurred!",
+    "details": "See the 'cause' for more details"
+  },
+  "ESR_001": {
+    "message": "Invalid transaction type!",
+    "details": "The provided transaction type is not supported. Only Transaction or FeeBumpTransaction objects can be processed."
+  },
+  "ESR_002": {
+    "message": "Failed to process signing requirements for fee bump transaction!",
+    "details": "The fee bump transaction could not be processed successfully. Verify the underlying error under the 'cause' property."
+  },
+  "ESR_003": {
+    "message": "Failed to process signing requirements for transaction!",
+    "details": "The transaction could not be processed successfully. Verify the underlying error under the 'cause' property."
+  },
+  "EVF_001": {
+    "message": "Event has no topics",
+    "details": "The event does not contain any topics, but the filter requires topics to match."
+  },
+  "EVF_002": {
+    "message": "Failed to check filter segment against event segment"
+  },
+  "EVF_003": {
+    "message": "Invalid RPC topic filter",
+    "details": "Use zero to four constrained segments, optionally followed by a single trailing **. Decode additional constraints locally."
+  },
+  "EVI_001": {
+    "message": "Event index out of range"
+  },
+  "EVI_002": {
+    "message": "Invalid Event ID format"
+  },
+  "EVP_001": {
+    "message": "Invalid LedgerCloseMeta XDR",
+    "details": "The provided LedgerCloseMeta XDR is invalid and cannot be parsed."
+  },
+  "EVP_002": {
+    "message": "Unsupported LedgerCloseMeta version"
+  },
+  "EVP_003": {
+    "message": "Unsupported TransactionMeta version"
+  },
+  "EVT_001": {
+    "details": "The event payload contains a contract id that is not a valid Stellar contract strkey."
+  },
+  "EVT_002": {
+    "details": "The event payload id does not match Colibri's expected event id shape."
+  },
+  "EVT_003": {
+    "details": "The event payload type is not one of the supported RPC event categories."
+  },
+  "EVT_004": {
+    "details": "The requested field does not exist on the event schema for this template."
+  },
+  "EVT_005": {
+    "details": "The event topics or value do not match the schema expected by the template class."
+  },
+  "EVT_006": {
+    "details": "The event schema references a field type that Colibri cannot convert into ScVal filter segments."
+  },
+  "EVT_007": {
+    "details": "The event payload value does not match the format expected by the event accessor."
+  },
+  "EVT_008": {
+    "details": "The event topic value is not a valid SEP-11 Stellar asset canonical string."
+  },
+  "HLP_FSR_01": {
+    "message": "Failed to get the contract Id from the simulation response!",
+    "diagnostic": {
+      "rootCause": "When trying to identify the contract Id from the simulation response, an unexpected error occurred.",
+      "suggestion": "Ensure the simulation response is valid and contains the expected events. The reason behind the failure could be a different underlying cause than an already wrapped asset.",
+      "materials": []
+    }
+  },
+  "HLP_TX_01": {
+    "message": "Failed to get transaction timeout from Transaction or FeeBumpTransaction!"
+  },
+  "HLP_UNT_01": {
+    "details": "The decimals parameter must be an integer >= 0. This value determines the scale factor 10^decimals."
+  },
+  "HLP_UNT_02": {
+    "message": "value is empty",
+    "details": "An empty string (or whitespace-only string) cannot be converted into base units."
+  },
+  "HLP_UNT_03": {
+    "details": "The input must be a valid decimal string (optionally signed, optionally scientific notation) containing digits and an optional decimal point."
+  },
+  "HLP_UNT_04": {
+    "details": "The input has more fractional digits than the asset supports. Use ExcessFraction::Truncate to discard excess digits explicitly."
+  },
+  "HLP_UNT_05": {
+    "details": "The input must be a finite number."
+  },
+  "HLP_UNT_06": {
+    "details": "Scientific notation must match the pattern like '1e6' or '1.23E-4'."
+  },
+  "HLP_UNT_07": {
+    "details": "The exponent portion of a scientific-notation number must be an integer within the allowed range."
+  },
+  "HLP_UNT_08": {
+    "details": "max_fraction_digits must be a nonnegative number of digits."
+  },
+  "HLP_XDR_01": {
+    "message": "Failed to get address type from SorobanAuthorizationEntry",
+    "details": "Could not extract address type from the authorization entry credentials"
+  },
+  "HLP_XDR_02": {
+    "message": "Failed to get signer from SorobanAuthorizationEntry",
+    "details": "Could not extract signer address from the authorization entry"
+  },
+  "HLP_XDR_03": {
+    "message": "Invalid signer address extracted from SorobanAuthorizationEntry",
+    "details": "Expected a valid Ed25519 public key or contract ID, but got an invalid address"
+  },
+  "HLP_XDR_04": {
+    "message": "Unexpected format of TransactionResult XDR",
+    "details": "The TransactionResult XDR does not match the expected format for error parsing"
+  },
+  "HLP_XDR_05": {
+    "details": "Expected assetTypeNative, assetTypeCreditAlphanum4, or assetTypeCreditAlphanum12"
+  },
+  "HLP_XDR_06": {
+    "details": "Expected assetTypeNative, assetTypeCreditAlphanum4, assetTypeCreditAlphanum12, or assetTypePoolShare"
+  },
+  "HLP_XDR_07": {
+    "details": "Expected keyTypeEd25519 or keyTypeMuxedEd25519"
+  },
+  "HLP_XDR_08": {
+    "details": "The provided XDR data could not be parsed"
+  },
+  "HLP_XDR_10": {
+    "details": "This ScVal type does not have a corresponding parsed value."
+  },
+  "HLP_XDR_11": {
+    "details": "The ScVal type is not recognized"
+  },
+  "HLP_XDR_12": {
+    "details": "Expected assetTypeNative, assetTypeCreditAlphanum4, assetTypeCreditAlphanum12, or assetTypePoolShare"
+  },
+  "HLP_XDR_13": {
+    "message": "Failed to get address credentials for SorobanAuthorizationEntry signer",
+    "details": "Could not read the authorization entry credentials required to extract its signer"
+  },
+  "HLP_XDR_14": {
+    "message": "Missing address credentials for SorobanAuthorizationEntry signer",
+    "details": "The authorization entry does not contain address credentials from which a signer can be extracted"
+  },
+  "HLP_XDR_15": {
+    "message": "Failed to get address credentials for SorobanAuthorizationEntry address type",
+    "details": "Could not read the authorization entry credentials required to extract its address type"
+  },
+  "HLP_XDR_16": {
+    "message": "Missing address credentials for SorobanAuthorizationEntry address type",
+    "details": "The authorization entry does not contain address credentials from which an address type can be extracted"
+  },
+  "HLP_XDR_17": {
+    "details": "Authorization-entry parameters currently represent contract-function invocations only"
+  },
+  "HLP_XDR_18": {
+    "message": "Missing address credentials for SorobanAuthorizationEntry parameters",
+    "details": "Source-account credentials cannot be represented by the address-based authorization-entry parameter shape"
+  },
+  "HLP_XDR_19": {
+    "details": "Authorization-entry parameters currently represent legacy address credentials only"
+  },
+  "LDE_000": {
+    "message": "Invalid LedgerEntries constructor arguments",
+    "details": "LedgerEntries must be initialized with exactly one of 'networkConfig' or 'rpc'."
+  },
+  "LDE_001": {
+    "message": "Missing required argument: rpcUrl",
+    "details": "The provided network configuration does not contain an RPC URL, so LedgerEntries cannot create its own RPC client.",
+    "diagnostic": {
+      "rootCause": "LedgerEntries needs a live RPC client to perform getLedgerEntries requests.",
+      "suggestion": "Either provide a network configuration with 'rpcUrl' or pass an RPC Server instance directly.",
+      "materials": []
+    }
+  },
+  "LDE_002": {
+    "details": "The provided account id is not a valid Ed25519 Stellar public key."
+  },
+  "LDE_003": {
+    "details": "The provided contract id is not a valid Stellar contract id."
+  },
+  "LDE_004": {
+    "details": "The provided claimable balance id is not a valid Stellar claimable-balance strkey."
+  },
+  "LDE_005": {
+    "details": "The provided liquidity pool id is not a valid Stellar liquidity-pool strkey."
+  },
+  "LDE_006": {
+    "details": "The provided hash must be a 64-character hexadecimal string or a 32-byte payload."
+  },
+  "LDE_007": {
+    "details": "The provided config setting id is not one of the supported Stellar config-setting identifiers."
+  },
+  "LDE_008": {
+    "message": "Invalid ledger key hash",
+    "details": "The provided TTL key hash must be a valid SHA-256 strkey or a 32-byte payload."
+  },
+  "LDE_009": {
+    "details": "No live ledger entry matched the requested key on the connected RPC server."
+  },
+  "LDE_010": {
+    "details": "The RPC server returned a ledger entry whose decoded type does not match the requested key."
+  },
+  "LDE_011": {
+    "details": "The targeted contract instance does not point to a wasm executable, so no contract-code ledger entry can be derived from it."
+  },
+  "LDE_012": {
+    "message": "Unsupported RPC ledger key: ttl",
+    "details": "Stellar RPC does not support direct TTL queries through getLedgerEntries.",
+    "diagnostic": {
+      "rootCause": "The RPC rejects a standalone TTL ledger key.",
+      "suggestion": "Query the underlying entry and inspect its expiration ledger.",
+      "materials": []
+    }
+  },
+  "LDE_013": {
+    "details": "The connected Stellar SDK returned an XDR union variant that this LedgerEntries decoder does not currently support."
+  },
+  "LDE_014": {
+    "details": "The provided offer id must be a non-negative 64-bit integer."
+  },
+  "LDE_015": {
+    "message": "Invalid external executable reference",
+    "details": "The external executable reference owner or tag could not be converted to Stellar XDR."
+  },
+  "LDE_016": {
+    "message": "External executable reference owner is not a contract",
+    "details": "Executable-reference mappings live in contract storage, so their owner must be a Stellar contract address."
+  },
+  "LDE_017": {
+    "message": "External executable reference entry not found",
+    "details": "No live persistent executable-tag entry matched the owner and tag on the connected RPC server."
+  },
+  "LDE_018": {
+    "message": "External executable reference value is invalid",
+    "details": "An executable-tag entry must contain exactly the 32-byte hash of uploaded contract Wasm."
+  },
+  "LDP_001": {
+    "message": "Invalid LedgerEntry"
+  },
+  "LDP_002": {
+    "message": "Invalid header XDR",
+    "details": "The headerXdr field could not be decoded. This may indicate corrupted data or an unsupported XDR format."
+  },
+  "LDP_003": {
+    "message": "Invalid metadata XDR",
+    "details": "The metadataXdr field could not be decoded. This may indicate corrupted data or an unsupported XDR format."
+  },
+  "LDP_004": {
+    "message": "Unsupported LedgerCloseMeta version"
+  },
+  "LDP_005": {
+    "message": "Invalid transaction index"
+  },
+  "LDP_006": {
+    "message": "Invalid operation index"
+  },
+  "LDP_007": {
+    "message": "Unsupported operation type"
+  },
+  "LDP_008": {
+    "details": "The requested transaction property depends on an envelope, but the transaction metadata did not include one."
+  },
+  "LDP_009": {
+    "details": "The transaction parser encountered an envelope type it does not know how to decode."
+  },
+  "LDP_010": {
+    "message": "Failed to decode the native operation record",
+    "details": "The operation XDR could not be decoded by Stellar SDK."
+  },
+  "LDP_011": {
+    "message": "Cannot read the fee source without an envelope",
+    "details": "Provide a correctly associated transaction envelope."
+  },
+  "LDP_012": {
+    "message": "Native transaction envelope is unavailable",
+    "details": "Provide a correctly associated transaction envelope."
+  },
+  "LDP_013": {
+    "message": "Could not decode the native transaction envelope",
+    "details": "The supplied transaction envelope is malformed."
+  },
+  "LDP_014": {
+    "message": "Provided network passphrase must be a nonempty string.",
+    "details": "Pass a NetworkConfig or the exact network passphrase."
+  },
+  "LDP_015": {
+    "message": "Failed to hash a transaction envelope.",
+    "details": "The envelope could not be decoded or hashed by the native Stellar SDK."
+  },
+  "LDP_016": {
+    "message": "Transaction set contains a duplicate envelope hash.",
+    "details": "Cannot unambiguously associate this transaction set with execution results."
+  },
+  "LDP_017": {
+    "message": "No transaction envelope matches an execution result.",
+    "details": "Check the network passphrase and the completeness of the ledger data."
+  },
+  "LDP_018": {
+    "message": "Transaction set contains envelopes without execution results.",
+    "details": "The ledger transaction set and results do not form a one-to-one match."
+  },
+  "NET_001": {
+    "details": "The requested NetworkConfig property was accessed before it was initialized."
+  },
+  "NET_002": {
+    "details": "The requested NetworkConfig property can only be set once for a given configuration instance."
+  },
+  "PCTO_000": {
+    "message": "An unexpected error occurred while parsing classic outcomes!"
+  },
+  "PCTO_001": {
+    "message": "Unexpected transaction result while parsing outcomes!"
+  },
+  "PCTO_002": {
+    "message": "Unexpected fee-bump inner transaction result!"
+  },
+  "PCTO_003": {
+    "message": "Unexpected operation result while parsing outcomes!"
+  },
+  "PCTO_004": {
+    "message": "Unsupported classic operation outcome!"
+  },
+  "PCTO_005": {
+    "message": "Operation outcome is not successful!"
+  },
+  "PIPE_CLTX_000": {
+    "message": "An unexpected error occurred while assembling the 'ClassicTransaction' pipeline!",
+    "details": "See the 'cause' for more details"
+  },
+  "PIPE_CLTX_002": {
+    "message": "Missing RPC URL in network configuration",
+    "details": "The argument 'rpcUrl' is required in the provided 'networkConfig'.",
+    "diagnostic": {
+      "rootCause": "The 'rpcUrl' is necessary for the Contract to communicate with the Stellar network. When no 'rpc' instance is provided, the Pipeline needs the 'rpcUrl' to create its own Server instance.",
+      "suggestion": "Either provide a 'rpc' instance or a valid 'rpcUrl' in the 'networkConfig'.",
+      "materials": []
+    }
+  },
+  "PIPE_INVC_000": {
+    "message": "An unexpected error occurred while assembling the 'InvokeContract' pipeline!",
+    "details": "See the 'cause' for more details"
+  },
+  "PIPE_INVC_002": {
+    "message": "Missing RPC URL in network configuration",
+    "details": "The argument 'rpcUrl' is required in the provided 'networkConfig'.",
+    "diagnostic": {
+      "rootCause": "The 'rpcUrl' is necessary for the Contract to communicate with the Stellar network. When no 'rpc' instance is provided, the Pipeline needs the 'rpcUrl' to create its own Server instance.",
+      "suggestion": "Either provide a 'rpc' instance or a valid 'rpcUrl' in the 'networkConfig'.",
+      "materials": []
+    }
+  },
+  "PIPE_INVC_003": {
+    "message": "Expected an invoke-host-function operation",
+    "details": "Delegated authorization enforcement can only assemble invoke-host-function operations."
+  },
+  "PIPE_RFC_000": {
+    "message": "An unexpected error occurred while assembling the 'ReadFromContract' pipeline!",
+    "details": "See the 'cause' for more details"
+  },
+  "PIPE_RFC_002": {
+    "message": "Missing RPC URL in network configuration",
+    "details": "The argument 'rpcUrl' is required in the provided 'networkConfig'.",
+    "diagnostic": {
+      "rootCause": "The 'rpcUrl' is necessary for the Contract to communicate with the Stellar network. When no 'rpc' instance is provided, the Pipeline needs the 'rpcUrl' to create its own Server instance.",
+      "suggestion": "Either provide a 'rpc' instance or a valid 'rpcUrl' in the 'networkConfig'.",
+      "materials": []
+    }
+  },
+  "PIPE_SIMTRV_001": {
+    "message": "No return value from simulation!",
+    "details": "The simulation did not contain a return value. This is normally because the transaction did not contain a contract invocation operation."
+  },
+  "PLG_CHA_000": {
+    "message": "Unexpected channel accounts error.",
+    "details": "See the cause for more details."
+  },
+  "PLG_CHA_003": {
+    "details": "The channel pool tried to release a channel that is not currently locked."
+  },
+  "PLG_CHA_004": {
+    "message": "Channel concurrency must be positive.",
+    "details": "Set concurrency to the maximum simultaneous signer lookups per batch."
+  },
+  "PLG_FBP_000": {
+    "message": "An unexpected error occurred while assembling the 'FeeBumpPlugin' pipeline!",
+    "details": "See the 'cause' for more details"
+  },
+  "PLG_FBP_002": {
+    "message": "A fee bump requires an ordinary transaction.",
+    "details": "Pass a classic or Soroban transaction envelope as the inner transaction."
+  },
+  "PLG_SEP29_001": {
+    "message": "Expected a Stellar transaction or fee-bump transaction.",
+    "details": "Pass a valid Stellar transaction envelope or use check_memo_xdr with base64 encoded XDR."
+  },
+  "PLG_SEP29_002": {
+    "message": "Could not configure the SEP-29 ledger reader.",
+    "details": "Provide either a Colibri NetworkConfig with an RPC URL or a native RPC client."
+  },
+  "PLG_SEP29_003": {
+    "message": "Could not read destination memo requirements.",
+    "details": "Submission was prevented. Check the configured RPC connection and retry the check explicitly."
+  },
+  "PLG_SEP29_004": {
+    "message": "The destination requires a transaction memo.",
+    "details": "Supply the memo requested by the recipient. SEP-29 does not validate its type or contents."
+  },
+  "PLG_SIM_CEM_001": {
+    "diagnostic": {
+      "rootCause": "A contract-defined error matched the configured mapping.",
+      "suggestion": "Inspect meta.data.match and the simulation error in the source chain.",
+      "materials": []
+    }
+  },
+  "PLG_SIM_CEM_002": {
+    "details": "The contract specification contains multiple error enum cases with the same numeric code.",
+    "diagnostic": {
+      "rootCause": "Contract error matching requires a one-to-one mapping between numeric codes and human-facing messages.",
+      "suggestion": "Fix the contract error enum or provide a manual matcher configuration with the intended mapping.",
+      "materials": []
+    }
+  },
+  "PRCE_001": {
+    "message": "Price must be a plain unsigned decimal string, without exponent notation."
+  },
+  "PRCE_002": {
+    "message": "Price must be greater than zero."
+  },
+  "PRCE_003": {
+    "message": "Price cannot be represented exactly by Stellar's positive int32 numerator and denominator."
+  },
+  "PRCE_004": {
+    "message": "Price numerator and denominator must be positive int32 integers."
+  },
+  "PRCE_005": {
+    "message": "Both base and quote amounts must be greater than zero."
+  },
+  "PRCE_006": {
+    "message": "The exact quantity ratio exceeds Stellar's positive int32 price range."
+  },
+  "SAC_000": {
+    "message": "An unexpected contract failure occurred"
+  },
+  "SAC_002": {
+    "message": "Failed to deploy Stellar Asset Contract",
+    "details": "An error occurred while attempting to deploy the Stellar Asset Contract for the provided asset. See the 'cause' for more details."
+  },
+  "SAC_003": {
+    "message": "Unmatched contract ID"
+  },
+  "SAC_004": {
+    "message": "Missing return value"
+  },
+  "SAC_005": {
+    "message": "Contract is not a Stellar Asset Contract",
+    "details": "Asset identity can only be resolved from the built-in Stellar Asset executable."
+  },
+  "SAC_006": {
+    "message": "Invalid SAC asset metadata",
+    "details": "Expected METADATA.name to be native or a valid CODE:ISSUER identity."
+  },
+  "SAE_000": {
+    "message": "An unexpected error occurred!",
+    "details": "See the 'cause' for more details"
+  },
+  "SAE_002": {
+    "message": "Invalid validUntilLedgerSeq! Too Low!"
+  },
+  "SAE_003": {
+    "message": "Invalid validForLedgers! Too Low!"
+  },
+  "SAE_004": {
+    "message": "Invalid validForSeconds! Too Low!"
+  },
+  "SAE_005": {
+    "message": "Failed to fetch latest ledger from the network!",
+    "details": "The RPC call to load the latest ledger failed. See the 'cause' for more details. This is required to calculate the validity of the signature for the auth entries authorization."
+  },
+  "SAE_006": {
+    "message": "Missing required signer for authorization entry!"
+  },
+  "SAE_007": {
+    "message": "Failed to sign an authorization entry!",
+    "details": "An error occurred while signing an authorization entry. See the 'cause' for more details.",
+    "diagnostic": {
+      "rootCause": "While attempting to sign an authorization entry, an unexpected error occurred.",
+      "suggestion": "Check the 'meta' section for the source error under 'cause' and verify the auth entry object under 'authEntryXDR'.",
+      "materials": []
+    }
+  },
+  "SEN_000": {
+    "message": "An unexpected error occurred!",
+    "details": "See the 'cause' for more details"
+  },
+  "SEN_001": {
+    "message": "No signature requirements provided!",
+    "details": "The transaction must have at least one signature requirement to be signed."
+  },
+  "SEN_002": {
+    "message": "No signers provided!",
+    "details": "At least one signer must be provided to sign the transaction."
+  },
+  "SEN_003": {
+    "message": "Signer not found!"
+  },
+  "SEN_004": {
+    "message": "Failed to sign the transaction!"
+  },
+  "SEN_005": {
+    "message": "Failed to get an envelope signer key!"
+  },
+  "SEN_006": {
+    "message": "Duplicate envelope signer key!"
+  },
+  "SEN_007": {
+    "message": "Extra signer not found!"
+  },
+  "SEN_008": {
+    "message": "Pre-authorized transactions cannot be extra signers!"
+  },
+  "SEN_009": {
+    "message": "Account signer selection is ambiguous!"
+  },
+  "SEN_010": {
+    "message": "Failed to check an envelope signer target!"
+  },
+  "SEN_011": {
+    "message": "Failed to check the pre-authorized transaction!"
+  },
+  "SEN_012": {
+    "message": "Pre-authorized transaction does not match!"
+  },
+  "SEN_013": {
+    "message": "Failed to read transaction extra signers!",
+    "details": "The exact signer keys in the transaction preconditions could not be decoded."
+  },
+  "SEN_014": {
+    "message": "Failed to parse the signed transaction!"
+  },
+  "SEP1_001": {
+    "diagnostic": {
+      "rootCause": "Network request failed",
+      "suggestion": "Verify the domain hosts a stellar.toml file at /.well-known/stellar.toml and is accessible.",
+      "materials": [
+        "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md"
+      ]
+    }
+  },
+  "SEP1_002": {
+    "details": "The provided domain is not a valid domain name. It should not include protocol schemes (http://, https://) or paths.",
+    "diagnostic": {
+      "rootCause": "Domain format is invalid",
+      "suggestion": "Provide only the domain name without protocol or path, e.g., 'stellar.org' instead of 'https://stellar.org/'",
+      "materials": [
+        "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md"
+      ]
+    }
+  },
+  "SEP1_003": {
+    "details": "The content is not valid TOML format. Ensure the file follows the TOML specification.",
+    "diagnostic": {
+      "rootCause": "Invalid TOML syntax",
+      "suggestion": "Validate the TOML syntax using a TOML validator or check for common issues like unclosed strings or invalid characters.",
+      "materials": [
+        "https://toml.io/en/",
+        "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md#example"
+      ]
+    }
+  },
+  "SEP1_004": {
+    "diagnostic": {
+      "rootCause": "File size exceeds SEP-1 limit",
+      "suggestion": "Reduce the stellar.toml file size to under 100KB. Consider removing unnecessary comments or linking to external TOML files for currencies.",
+      "materials": [
+        "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md"
+      ]
+    }
+  },
+  "SEP1_005": {
+    "diagnostic": {
+      "rootCause": "Signing key format is invalid",
+      "suggestion": "Ensure the signing key is a valid Stellar public key starting with 'G' and properly encoded in Strkey format.",
+      "materials": [
+        "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md"
+      ]
+    }
+  },
+  "SEP1_006": {
+    "diagnostic": {
+      "rootCause": "The URL is invalid or uses a disallowed protocol.",
+      "suggestion": "Use an absolute HTTPS URL for a public endpoint.",
+      "materials": [
+        "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0001.md"
+      ]
+    }
+  },
+  "SEP1_007": {
+    "diagnostic": {
+      "rootCause": "Network request timeout",
+      "suggestion": "Check network connectivity, try again later, or increase the timeout value.",
+      "materials": []
+    }
+  },
+  "SEP1_008": {
+    "diagnostic": {
+      "rootCause": "Account address format is invalid",
+      "suggestion": "Ensure the account is a valid Stellar public key starting with 'G' and properly encoded in Strkey format.",
+      "materials": [
+        "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md"
+      ]
+    }
+  },
+  "SEP41_TOKEN_001": {
+    "message": "Missing SEP-41 return value"
+  },
+  "SIG_DEL_001": {
+    "message": "Nested delegate addresses must be unique!",
+    "diagnostic": {
+      "rootCause": "CAP-71 requires each sibling delegate array to contain unique addresses.",
+      "suggestion": "Remove the duplicate nested delegate.",
+      "materials": []
+    }
+  },
+  "SIG_DEL_002": {
+    "message": "Failed to build delegated authorization entry!",
+    "details": "The configured delegated signer topology could not be materialized into the authorization entry."
+  },
+  "SIG_DEL_003": {
+    "message": "Failed to authorize delegated credential node!"
+  },
+  "SIG_HSX_001": {
+    "message": "Hash-X preimage is too long!",
+    "diagnostic": {
+      "rootCause": "The supplied preimage exceeds the protocol limit.",
+      "suggestion": "Use a preimage containing at most 64 bytes.",
+      "materials": []
+    }
+  },
+  "SIG_HSX_002": {
+    "message": "Hash-X preimage is not accessible!",
+    "details": "This signer was configured to retain the preimage only for envelope authorization."
+  },
+  "SIG_HSX_003": {
+    "message": "Hash-X signer has been destroyed!",
+    "details": "The signer no longer retains its preimage and cannot authorize transactions."
+  },
+  "SIG_HSX_004": {
+    "message": "Failed to generate a Hash-X preimage!",
+    "details": "The runtime could not produce a secure random preimage."
+  },
+  "SIG_HSX_005": {
+    "message": "Failed to derive the Hash-X digest!",
+    "details": "The SDK could not calculate SHA-256 for the supplied preimage."
+  },
+  "SIG_HSX_006": {
+    "message": "Failed to encode the Hash-X signer key!",
+    "details": "The derived digest could not be encoded as an X... StrKey."
+  },
+  "SIG_HSX_007": {
+    "message": "Failed to add the Hash-X preimage signature!"
+  },
+  "SIG_HSX_008": {
+    "message": "Failed to serialize the Hash-X-authorized transaction!"
+  },
+  "SIG_HSX_009": {
+    "message": "Failed to normalize the Hash-X preimage!",
+    "details": "Pass a byte slice containing the Hash-X preimage."
+  },
+  "SIG_LOC_001": {
+    "message": "Cannot remove signer's own public key from targets!",
+    "details": "The signer's own public key is a required target and cannot be removed from the signer's targets list.",
+    "diagnostic": {
+      "rootCause": "An attempt was made to remove the signer's own public key from targets.",
+      "suggestion": "Do not attempt to remove the signer's own public key from its targets list.",
+      "materials": []
+    }
+  },
+  "SIG_LOC_002": {
+    "message": "Secret key is not accessible",
+    "details": "The secret key is hidden and cannot be accessed.",
+    "diagnostic": {
+      "rootCause": "An attempt was made to access the secret key when it is hidden.",
+      "suggestion": "Do not attempt to access the secret key when it is hidden. If you need the secret key, create the LocalSigner without the option to hide the secret.",
+      "materials": []
+    }
+  },
+  "SIG_LOC_003": {
+    "message": "Signer has been destroyed",
+    "details": "The signer has been destroyed and can no longer be used.",
+    "diagnostic": {
+      "rootCause": "An operation was attempted on a destroyed signer.",
+      "suggestion": "Do not use the signer after it has been destroyed. Create a new signer if needed.",
+      "materials": []
+    }
+  },
+  "SIG_LOC_004": {
+    "message": "Cannot sign a message after the signer has been destroyed",
+    "details": "Create an active LocalSigner before requesting SEP-53 signing."
+  },
+  "SIG_LOC_005": {
+    "message": "Failed to sign a SEP-53 message",
+    "details": "Provide a UTF-8 string or Uint8Array message to an active signer."
+  },
+  "SIG_LOC_006": {
+    "message": "Failed to verify a SEP-53 message",
+    "details": "Provide UTF-8 text or Uint8Array message bytes and a detached signature."
+  },
+  "SIG_LOC_007": {
+    "message": "The keypair does not contain a signing key",
+    "details": "Pass an Ed25519 signing key to LocalSigner::from_keypair."
+  },
+  "SIG_LOC_008": {
+    "message": "Failed to create a LocalSigner from the keypair",
+    "details": "Provide a valid Ed25519 signing key."
+  },
+  "SIG_PAT_001": {
+    "message": "Pre-authorized transaction hash length is invalid!"
+  },
+  "SIG_PAT_002": {
+    "message": "Failed to hash the prepared transaction!",
+    "details": "The pre-authorized transaction signer could not be created from the supplied transaction."
+  },
+  "SIG_PAT_003": {
+    "message": "Failed to decode the pre-authorized transaction signer key!"
+  },
+  "SIG_PAT_004": {
+    "message": "Failed to encode the pre-authorized transaction signer key!",
+    "details": "The transaction hash could not be encoded as a T... StrKey."
+  },
+  "SIG_PAT_005": {
+    "message": "Failed to verify the pre-authorized transaction hash!"
+  },
+  "SIG_PAT_006": {
+    "message": "Failed to normalize the pre-authorized transaction hash!",
+    "details": "Pass the 32-byte hash of the pre-authorized transaction."
+  },
+  "SIG_SPL_001": {
+    "message": "Signed payload length is invalid!",
+    "diagnostic": {
+      "rootCause": "The supplied payload is empty or exceeds 64 bytes.",
+      "suggestion": "Use a non-empty payload containing at most 64 bytes.",
+      "materials": []
+    }
+  },
+  "SIG_SPL_002": {
+    "message": "Failed to get the signed-payload public key!",
+    "details": "The underlying Ed25519 signer could not provide its public key."
+  },
+  "SIG_SPL_003": {
+    "message": "Failed to decode the signed-payload public key!"
+  },
+  "SIG_SPL_004": {
+    "message": "Failed to hash the future transaction!",
+    "details": "The future transaction could not be converted into a signed payload."
+  },
+  "SIG_SPL_005": {
+    "message": "Failed to sign the configured payload!"
+  },
+  "SIG_SPL_006": {
+    "message": "Failed to build the signed-payload decorated signature!"
+  },
+  "SIG_SPL_007": {
+    "message": "Failed to add the signed-payload signature!"
+  },
+  "SIG_SPL_008": {
+    "message": "Failed to serialize the signed-payload transaction!"
+  },
+  "SIG_SPL_009": {
+    "message": "Failed to normalize the signed payload!",
+    "details": "Pass a byte slice containing the signed payload."
+  },
+  "SIG_SPL_010": {
+    "message": "Failed to build signed-payload signer-key XDR!"
+  },
+  "SIG_SPL_011": {
+    "message": "Failed to encode the signed-payload signer key!"
+  },
+  "SIG_SPL_012": {
+    "message": "Failed to normalize the signed-payload signature!"
+  },
+  "SIM_000": {
+    "message": "An unexpected error occurred!",
+    "details": "See the 'cause' for additional details"
+  },
+  "SIM_002": {
+    "message": "The transaction could not be simulated!",
+    "details": "Something went wrong when trying to simulate the transaction. Review the underlying error under 'cause'."
+  },
+  "SIM_003": {
+    "message": "The transaction simulation result could not be verified!",
+    "details": "The transaction was simulated, but the result could not be verified. Review the simulationResponse for more details."
+  },
+  "SIM_004": {
+    "details": "The transaction simulation failed because the invocation surfaced a contract-defined error. Review meta.data.contractError for the surfaced code and meta.data.contractErrorStack for the ordered diagnostic stack."
+  },
+  "SPNS_001": {
+    "message": "Reserve sponsor must be a valid G or M address."
+  },
+  "SPNS_002": {
+    "message": "The sponsored account must be a valid G address."
+  },
+  "STX_000": {
+    "message": "An unexpected error occurred!",
+    "details": "See the 'cause' for more details"
+  },
+  "STX_002": {
+    "message": "Failed to send transaction!",
+    "details": "An error was caught when trying to send the transaction for processing through the RPC. Check the 'cause' section for more details."
+  },
+  "STX_003": {
+    "message": "Timeout too low!"
+  },
+  "STX_004": {
+    "message": "Wait interval too low!"
+  },
+  "STX_005": {
+    "message": "Duplicate transaction!",
+    "diagnostic": {
+      "rootCause": "The RPC returned DUPLICATE upon submission.",
+      "suggestion": "Check the original transaction hash for a confirmed result before attempting another submission.",
+      "materials": []
+    }
+  },
+  "STX_006": {
+    "message": "Temporary issue, please try again later!",
+    "diagnostic": {
+      "rootCause": "The RPC returned TRY_AGAIN_LATER upon submission.",
+      "suggestion": "Check the original hash and validity window before deciding whether to submit again.",
+      "materials": []
+    }
+  },
+  "STX_007": {
+    "message": "Transaction processing error!",
+    "diagnostic": {
+      "rootCause": "The RPC returned an 'ERROR' status when the transaction was sent for processing.",
+      "suggestion": "Investigate the transaction details and the errors under the 'meta' section. Ensure that the transaction is valid and meets all necessary criteria.",
+      "materials": []
+    }
+  },
+  "STX_008": {
+    "message": "Unexpected transaction status!",
+    "diagnostic": {
+      "rootCause": "The RPC returned a status that is not recognized by the current implementation.",
+      "suggestion": "Check for updates to the SDK or RPC documentation to see if there are new statuses that aren't supported and need to be handled.",
+      "materials": []
+    }
+  },
+  "STX_009": {
+    "message": "Failed to get transaction status!",
+    "diagnostic": {
+      "rootCause": "The RPC request to fetch the transaction status encountered an error.",
+      "suggestion": "Check if the transaction ID is correct and if the transaction has been submitted successfully. Also, verify the network connection and RPC service status.",
+      "materials": []
+    }
+  },
+  "STX_010": {
+    "message": "Transaction failed!",
+    "diagnostic": {
+      "rootCause": "The transaction was processed but resulted in a failure.",
+      "suggestion": "Investigate the transaction details and the errors under the 'meta' section. Ensure that the transaction is valid and meets all necessary criteria.",
+      "materials": []
+    }
+  },
+  "STX_011": {
+    "message": "Transaction not found!",
+    "diagnostic": {
+      "rootCause": "The transaction does not exist or has not been processed yet.",
+      "suggestion": "Verify that the transaction ID is correct and that the transaction has been submitted. If recently submitted, review the timeout settings and allow some time for processing.",
+      "materials": []
+    }
+  },
+  "TOID_001": {
+    "details": "The provided ledger sequence exceeds the maximum allowed value for TOID generation."
+  },
+  "TOID_002": {
+    "details": "The provided transaction application order exceeds the maximum allowed value for TOID generation."
+  },
+  "TOID_003": {
+    "details": "The provided operation index exceeds the maximum allowed value for TOID generation."
+  },
+  "TOID_004": {
+    "details": "The provided TOID string is not valid according to the SEP-0035 specification."
+  },
+  "TOOL_FRDBOT_000": {
+    "message": "An unexpected error occurred when using Friendbot!",
+    "details": "See the 'cause' for more details"
+  },
+  "TOOL_FRDBOT_001": {
+    "message": "The address provided is invalid!",
+    "diagnostic": {
+      "rootCause": "The address is not a valid Stellar public key. Accounts in Stellar are Ed25519 public keys represented in the G-address format according to SEP23.",
+      "suggestion": "Make sure a valid Stellar public key is provided, encoded in the correct Strkey format.",
+      "materials": [
+        "https://github.com/stellar/stellar-protocol/blob/master/ecosystem/sep-0023.md"
+      ]
+    }
+  },
+  "TOOL_FRDBOT_002": {
+    "details": "Friendbot funding succeeded, but the account never became readable from the configured RPC endpoint within the allotted timeout.",
+    "diagnostic": {
+      "rootCause": "RPC propagation lagged behind the Friendbot funding response or the configured RPC endpoint was unhealthy.",
+      "suggestion": "Verify the RPC URL, increase the propagation timeout, or retry once the network catches up.",
+      "materials": []
+    }
+  },
+  "WFB_000": {
+    "message": "An unexpected error occurred when wrapping the fee bump!",
+    "details": "See the 'cause' for more details"
+  },
+  "WFB_002": {
+    "message": "The transaction is already a fee bump!",
+    "details": "The provided transaction type is already a FeeBumpTransaction. Only Transaction objects can be processed."
+  },
+  "WFB_003": {
+    "message": "The provided transaction is not a valid Transaction object!",
+    "details": "The provided transaction type is not supported. Only Transaction objects can be processed."
+  },
+  "WFB_004": {
+    "message": "Failed to build the fee bump transaction!",
+    "details": "Check the inner transaction, fee payer, inclusion bid and error source."
+  },
+  "WFB_005": {
+    "message": "The fee for the fee bump transaction is too low!"
+  },
+  "HLP_BND_01": {
+    "details": "An unexpected error occurred"
+  },
+  "HLP_GTR_03": {
+    "details": "An unexpected error occurred"
+  },
+  "HLP_GTR_04": {
+    "details": "An unexpected error occurred"
+  },
+  "HLP_GTR_05": {
+    "details": "An unexpected error occurred"
+  },
+  "HLP_STR_00": {
+    "details": "An unexpected error occurred"
+  }
+}

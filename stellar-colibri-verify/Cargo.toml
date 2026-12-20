@@ -1,0 +1,44 @@
+[package]
+name = "stellar-colibri-verify"
+description = "Verify reproducible Stellar contract builds and compare Wasm artifacts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+include = ["/Cargo.toml", "/README.md", "/LICENSE", "/src/**", "/COLIBRI_PROVENANCE.json"]
+keywords = ["stellar", "soroban", "wasm", "reproducible-builds", "sep58"]
+categories = ["development-tools", "command-line-utilities"]
+
+[package.metadata.docs.rs]
+all-features = true
+targets = []
+
+[lints]
+workspace = true
+
+[dependencies]
+stellar-colibri.workspace = true
+stellar-colibri-testkit.workspace = true
+rand.workspace = true
+async-trait.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["process", "fs"] }
+base64.workspace = true
+reqwest.workspace = true
+futures.workspace = true
+zeroize.workspace = true
+time.workspace = true
+serde_with = { version = "3", default-features = false, features = ["macros"] }
+flate2 = "1"
+crc32fast = "1"
+hex.workspace = true
+tempfile.workspace = true
+url.workspace = true
+convee.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

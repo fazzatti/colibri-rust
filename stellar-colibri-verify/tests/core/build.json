@@ -1,0 +1,318 @@
+{
+  "upgradeable-v1": {
+    "sha256": "5fdf963895895d6f9420b737172087489681eb45725a6bea32b5802a0f17907e",
+    "metadata": {
+      "sections": [
+        {
+          "index": 0,
+          "entries": [
+            {
+              "key": "rsver",
+              "value": "1.95.0"
+            },
+            {
+              "key": "rssdkver",
+              "value": "25.3.2#076083c6fe32ab89660da9eb90f34445eea46079"
+            }
+          ],
+          "containsCliVersion": false
+        },
+        {
+          "index": 1,
+          "entries": [
+            {
+              "key": "cliver",
+              "value": "26.1.0#1228cff8022b804659750b94b315932b0e0f3f6a"
+            },
+            {
+              "key": "bldimg",
+              "value": "docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0"
+            },
+            {
+              "key": "bldopt",
+              "value": "--locked"
+            },
+            {
+              "key": "bldopt",
+              "value": "--package=build-verification-upgradeable-contract"
+            },
+            {
+              "key": "bldopt",
+              "value": "--optimize"
+            },
+            {
+              "key": "source_sha256",
+              "value": "4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+            }
+          ],
+          "containsCliVersion": true
+        }
+      ],
+      "selectedSection": 1,
+      "entries": [
+        {
+          "key": "cliver",
+          "value": "26.1.0#1228cff8022b804659750b94b315932b0e0f3f6a"
+        },
+        {
+          "key": "bldimg",
+          "value": "docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0"
+        },
+        {
+          "key": "bldopt",
+          "value": "--locked"
+        },
+        {
+          "key": "bldopt",
+          "value": "--package=build-verification-upgradeable-contract"
+        },
+        {
+          "key": "bldopt",
+          "value": "--optimize"
+        },
+        {
+          "key": "source_sha256",
+          "value": "4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+        }
+      ]
+    },
+    "recipe": {
+      "image": "docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0",
+      "arguments": [
+        "contract",
+        "build"
+      ],
+      "options": [
+        "--locked",
+        "--package=build-verification-upgradeable-contract",
+        "--optimize"
+      ],
+      "metadata": [
+        {
+          "key": "bldimg",
+          "value": "docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0"
+        },
+        {
+          "key": "bldopt",
+          "value": "--locked"
+        },
+        {
+          "key": "bldopt",
+          "value": "--package=build-verification-upgradeable-contract"
+        },
+        {
+          "key": "bldopt",
+          "value": "--optimize"
+        },
+        {
+          "key": "source_sha256",
+          "value": "4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+        }
+      ],
+      "sourceSha256": "4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+    },
+    "argv": [
+      "contract",
+      "build",
+      "--locked",
+      "--package=build-verification-upgradeable-contract",
+      "--optimize",
+      "--meta",
+      "bldimg=docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0",
+      "--meta",
+      "bldopt=--locked",
+      "--meta",
+      "bldopt=--package=build-verification-upgradeable-contract",
+      "--meta",
+      "bldopt=--optimize",
+      "--meta",
+      "source_sha256=4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+    ]
+  },
+  "upgradeable-v2": {
+    "sha256": "bb32277027fa9a4370b907cd33fbd6aea48ed8864e6e87ca3643c8f5e4c1c136",
+    "metadata": {
+      "sections": [
+        {
+          "index": 0,
+          "entries": [
+            {
+              "key": "rsver",
+              "value": "1.95.0"
+            },
+            {
+              "key": "rssdkver",
+              "value": "25.3.2#076083c6fe32ab89660da9eb90f34445eea46079"
+            }
+          ],
+          "containsCliVersion": false
+        },
+        {
+          "index": 1,
+          "entries": [
+            {
+              "key": "cliver",
+              "value": "26.1.0#1228cff8022b804659750b94b315932b0e0f3f6a"
+            },
+            {
+              "key": "bldimg",
+              "value": "docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0"
+            },
+            {
+              "key": "bldopt",
+              "value": "--locked"
+            },
+            {
+              "key": "bldopt",
+              "value": "--package=build-verification-upgradeable-contract"
+            },
+            {
+              "key": "bldopt",
+              "value": "--optimize"
+            },
+            {
+              "key": "bldopt",
+              "value": "--features=v2"
+            },
+            {
+              "key": "source_sha256",
+              "value": "4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+            }
+          ],
+          "containsCliVersion": true
+        }
+      ],
+      "selectedSection": 1,
+      "entries": [
+        {
+          "key": "cliver",
+          "value": "26.1.0#1228cff8022b804659750b94b315932b0e0f3f6a"
+        },
+        {
+          "key": "bldimg",
+          "value": "docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0"
+        },
+        {
+          "key": "bldopt",
+          "value": "--locked"
+        },
+        {
+          "key": "bldopt",
+          "value": "--package=build-verification-upgradeable-contract"
+        },
+        {
+          "key": "bldopt",
+          "value": "--optimize"
+        },
+        {
+          "key": "bldopt",
+          "value": "--features=v2"
+        },
+        {
+          "key": "source_sha256",
+          "value": "4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+        }
+      ]
+    },
+    "recipe": {
+      "image": "docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0",
+      "arguments": [
+        "contract",
+        "build"
+      ],
+      "options": [
+        "--locked",
+        "--package=build-verification-upgradeable-contract",
+        "--optimize",
+        "--features=v2"
+      ],
+      "metadata": [
+        {
+          "key": "bldimg",
+          "value": "docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0"
+        },
+        {
+          "key": "bldopt",
+          "value": "--locked"
+        },
+        {
+          "key": "bldopt",
+          "value": "--package=build-verification-upgradeable-contract"
+        },
+        {
+          "key": "bldopt",
+          "value": "--optimize"
+        },
+        {
+          "key": "bldopt",
+          "value": "--features=v2"
+        },
+        {
+          "key": "source_sha256",
+          "value": "4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+        }
+      ],
+      "sourceSha256": "4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+    },
+    "argv": [
+      "contract",
+      "build",
+      "--locked",
+      "--package=build-verification-upgradeable-contract",
+      "--optimize",
+      "--features=v2",
+      "--meta",
+      "bldimg=docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f275c3da6caeb2752d02b06bc8bc1b3db534432498810c0",
+      "--meta",
+      "bldopt=--locked",
+      "--meta",
+      "bldopt=--package=build-verification-upgradeable-contract",
+      "--meta",
+      "bldopt=--optimize",
+      "--meta",
+      "bldopt=--features=v2",
+      "--meta",
+      "source_sha256=4ae551826ad26c15cca4d44f86f25082809c7bbc598209c921fcf18d29ea3672"
+    ]
+  },
+  "public-source-hello-world": {
+    "sha256": "ba789fe6627de52ebfbd5353f5eb6b7efef23d7e8633ab59051c1a22b2f00a88",
+    "metadata": {
+      "sections": [
+        {
+          "index": 0,
+          "entries": [
+            {
+              "key": "rsver",
+              "value": "1.95.0"
+            },
+            {
+              "key": "rssdkver",
+              "value": "27.0.6#60926a20d1f9f0a669d5fe551636f42a1302f0c0"
+            }
+          ],
+          "containsCliVersion": false
+        },
+        {
+          "index": 1,
+          "entries": [
+            {
+              "key": "cliver",
+              "value": "26.1.0#1228cff8022b804659750b94b315932b0e0f3f6a"
+            }
+          ],
+          "containsCliVersion": true
+        }
+      ],
+      "selectedSection": 1,
+      "entries": [
+        {
+          "key": "cliver",
+          "value": "26.1.0#1228cff8022b804659750b94b315932b0e0f3f6a"
+        }
+      ]
+    },
+    "recipe": null,
+    "argv": null
+  }
+}

@@ -1,0 +1,38 @@
+[package]
+name = "colibri-examples-webauth"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+autobins = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+stellar-colibri.workspace = true
+colibri-examples.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["net", "sync"] }
+base64.workspace = true
+hex.workspace = true
+rand = "0.8"
+hmac = "0.12"
+sha2 = "0.10"
+p256 = { version = "0.14", default-features = false, features = ["ecdsa","getrandom"] }
+hyper = { version = "1", features = ["server","http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+url = "2"
+zeroize = "1"
+
+[lib]
+path = "server.rs"
+
+[[bin]]
+name = "sep10"
+path = "sep10.rs"
+
+[[bin]]
+name = "sep45"
+path = "sep45.rs"
