@@ -1,7 +1,8 @@
 //! Run the real integration tests on one disposable standalone network.
 //! Pass --verify-builds for the local SEP-58 network suite instead.
 //! Pass --cached to skip pulling. Pass --hold to use the network interactively.
-use std::{env, error::Error, process::ExitCode};
+//! The workspace runner passes --test-binary PATH to reuse its instrumented Quickstart target.
+use std::{env, error::Error, path::Path, process::ExitCode};
 use stellar_colibri_testkit::{QuickstartOptions, StellarQuickstart};
 use tokio::process::Command;
 
@@ -11,6 +12,7 @@ async fn execute(
     owner: &StellarQuickstart,
     hold: bool,
     package: &str,
+    binary: Option<&Path>,
     filters: &[String],
 ) -> Result<ExitCode> {
     let network = owner.get_network_configuration().await?;
@@ -25,8 +27,17 @@ async fn execute(
         tokio::signal::ctrl_c().await?;
         return Ok(ExitCode::SUCCESS);
     }
-    let mut child = Command::new("cargo")
-        .args([
+    let mut tests = if let Some(path) = binary {
+        let mut cmd = Command::new(path);
+        cmd.current_dir(
+            Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("..")
+                .join(package),
+        );
+        cmd
+    } else {
+        let mut cmd = Command::new("cargo");
+        cmd.args([
             "test",
             "--locked",
             "-p",
@@ -34,9 +45,11 @@ async fn execute(
             "--test",
             "quickstart",
             "--",
-            "--ignored",
-            "--nocapture",
-        ])
+        ]);
+        cmd
+    };
+    let mut child = tests
+        .args(["--ignored", "--nocapture"])
         .args(filters)
         .env("COLIBRI_QUICKSTART_NETWORK", details)
         .kill_on_drop(true)
@@ -56,11 +69,17 @@ async fn main() -> Result<ExitCode> {
     let mut hold = false;
     let mut package = "stellar-colibri";
     let mut filters = vec![];
-    for arg in env::args().skip(1) {
+    let mut binary = None;
+    let mut args = env::args().skip(1);
+    while let Some(arg) = args.next() {
         match arg.as_str() {
             "--cached" => cached = true,
             "--hold" => hold = true,
             "--verify-builds" => package = "stellar-colibri-verify",
+            "--test-binary" => {
+                let path = args.next().ok_or("Expected a path after --test-binary")?;
+                binary = Some(Path::new(&path).canonicalize()?);
+            }
             _ => filters.push(arg),
         }
     }
@@ -90,7 +109,7 @@ async fn main() -> Result<ExitCode> {
     } else {
         owner.start().await?;
     }
-    let result = execute(&owner, hold, package, &filters).await;
+    let result = execute(&owner, hold, package, binary.as_deref(), &filters).await;
     eprintln!("Destroying {}", owner.options().container_name);
     owner.destroy().await?;
     result

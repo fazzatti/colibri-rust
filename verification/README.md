@@ -30,6 +30,8 @@ All three commands finish with a fresh coverage table. Each row shows the reposi
 
 The build stage uses Cargo’s `--no-run` output to identify the current test and CLI binaries. It executes no tests. The runner instruments only workspace crates, runs the selected suite once and merges only this invocation’s LLVM profiles.
 
+Quickstart and Docker run the exact test binaries from that workspace build. The runner selects each target by package, kind and name, then passes the prebuilt network tests to the `test-network` example with `--test-binary PATH`. This keeps the same CLI binaries available to LLVM through both phases of `make test`. Building individual packages midway can overwrite those binaries and make covered CLI files appear untested. Fixture preparation writes to a separate profile directory and contributes no hits.
+
 | Command | Coverage inputs | Saved LLVM summary |
 | --- | --- | --- |
 | `make test-unit` | Workspace phase only | `target/test-coverage/test-unit.json` |

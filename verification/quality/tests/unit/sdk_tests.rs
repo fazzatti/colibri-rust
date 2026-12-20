@@ -2,14 +2,57 @@ use super::*;
 
 #[test]
 fn coverage_collects_only_current_test_and_cli_objects() {
-    let artifacts = coverage::artifacts(br#"{"reason":"compiler-artifact","target":{"kind":["test"]},"executable":"tests/contracts"}
-{"reason":"compiler-artifact","target":{"kind":["example"]},"executable":"examples/demo"}
+    let artifacts = coverage::artifacts(br#"{"reason":"compiler-artifact","manifest_path":"stellar-colibri/Cargo.toml","target":{"kind":["test"],"name":"contracts"},"executable":"tests/contracts"}
+{"reason":"compiler-artifact","manifest_path":"stellar-colibri-testkit/Cargo.toml","target":{"kind":["example"],"name":"test-network"},"executable":"examples/test-network"}
 {"reason":"compiler-artifact","target":{"kind":["bin"]},"executable":"bin/verifier"}
 {"reason":"compiler-artifact","target":{"kind":["lib"]},"executable":null}
 {"reason":"build-finished","success":true}"#).unwrap();
-    assert_eq!(artifacts.len(), 2);
-    assert!(artifacts.contains(std::path::Path::new("tests/contracts")));
-    assert!(artifacts.contains(std::path::Path::new("bin/verifier")));
+    assert_eq!(artifacts.objects.len(), 2);
+    assert!(
+        artifacts
+            .objects
+            .contains(std::path::Path::new("tests/contracts"))
+    );
+    assert!(
+        artifacts
+            .objects
+            .contains(std::path::Path::new("bin/verifier"))
+    );
+    assert_eq!(
+        artifacts.program(KIT, "example", "test-network").unwrap(),
+        std::path::Path::new("examples/test-network")
+    );
+}
+
+#[test]
+fn coverage_selects_the_workspace_quickstart_target_for_each_crate() {
+    let build = coverage::artifacts(br#"{"reason":"compiler-artifact","manifest_path":"stellar-colibri/Cargo.toml","target":{"kind":["test"],"name":"quickstart"},"executable":"tests/sdk"}
+{"reason":"compiler-artifact","manifest_path":"stellar-colibri-testkit/Cargo.toml","target":{"kind":["test"],"name":"quickstart"},"executable":"tests/lifecycle"}
+{"reason":"compiler-artifact","manifest_path":"stellar-colibri-verify/Cargo.toml","target":{"kind":["test"],"name":"quickstart"},"executable":"tests/builds"}"#).unwrap();
+    assert_eq!(
+        build.program(SDK, "test", "quickstart").unwrap(),
+        std::path::Path::new("tests/sdk")
+    );
+    assert_eq!(
+        build.program(KIT, "test", "quickstart").unwrap(),
+        std::path::Path::new("tests/lifecycle")
+    );
+    assert_eq!(
+        build.program(VERIFY, "test", "quickstart").unwrap(),
+        std::path::Path::new("tests/builds")
+    );
+}
+
+#[test]
+fn missing_integration_target_cannot_fall_back_to_another_package() {
+    let build = coverage::artifacts(br#"{"reason":"compiler-artifact","manifest_path":"stellar-colibri/Cargo.toml","target":{"kind":["test"],"name":"quickstart"},"executable":"tests/sdk"}"#).unwrap();
+    assert!(build.program(VERIFY, "test", "quickstart").is_err());
+}
+
+#[test]
+fn conflicting_binaries_for_the_same_target_are_rejected() {
+    assert!(coverage::artifacts(br#"{"reason":"compiler-artifact","manifest_path":"stellar-colibri/Cargo.toml","target":{"kind":["test"],"name":"quickstart"},"executable":"tests/sdk"}
+{"reason":"compiler-artifact","manifest_path":"stellar-colibri/Cargo.toml","target":{"kind":["test"],"name":"quickstart"},"executable":"tests/other"}"#).is_err());
 }
 
 #[test]

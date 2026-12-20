@@ -2,7 +2,7 @@
 use super::{KIT, Result, SDK, VERIFY, cargo, check};
 use serde_json::Value;
 use std::{
-    collections::BTreeSet,
+    collections::{BTreeMap, BTreeSet},
     env, fs,
     io::{IsTerminal, Write},
     path::{Path, PathBuf},
@@ -84,7 +84,7 @@ pub(super) struct Coverage {
     wrapper: PathBuf,
     target: PathBuf,
     profiles: TempDir,
-    objects: BTreeSet<PathBuf>,
+    pub(super) artifacts: Artifacts,
 }
 
 fn llvm_tools(toolchain: &Toolchain) -> Result<PathBuf> {
@@ -114,21 +114,57 @@ fn llvm_tools(toolchain: &Toolchain) -> Result<PathBuf> {
     Ok(tools)
 }
 
-pub(super) fn artifacts(messages: &[u8]) -> Result<BTreeSet<PathBuf>> {
-    let mut paths = BTreeSet::new();
+#[derive(Default)]
+pub(super) struct Artifacts {
+    pub(super) objects: BTreeSet<PathBuf>,
+    programs: BTreeMap<(String, String, String), PathBuf>,
+}
+
+impl Artifacts {
+    pub(super) fn program(&self, package: &str, kind: &str, name: &str) -> Result<&Path> {
+        self.programs
+            .get(&(package.into(), kind.into(), name.into()))
+            .map(PathBuf::as_path)
+            .ok_or_else(|| format!("Missing workspace {kind} {package}/{name}").into())
+    }
+}
+
+pub(super) fn artifacts(messages: &[u8]) -> Result<Artifacts> {
+    let mut result = Artifacts::default();
     for line in messages.split(|&b| b == b'\n').filter(|l| !l.is_empty()) {
         let event: Value = serde_json::from_slice(line)?;
-        if event["reason"] == "compiler-artifact"
-            && event["target"]["kind"][0] != "example"
-            && let Some(path) = event["executable"].as_str()
-        {
-            paths.insert(path.into());
+        if event["reason"] != "compiler-artifact" {
+            continue;
+        }
+        let Some(path) = event["executable"].as_str() else {
+            continue;
+        };
+        let kind = event["target"]["kind"][0]
+            .as_str()
+            .ok_or("Missing target kind")?;
+        if kind != "example" {
+            result.objects.insert(path.into());
+        }
+        if matches!(kind, "test" | "example") {
+            // All four workspace packages live in same-named directories.
+            // Several crates have a test called quickstart.
+            let package = event["manifest_path"]
+                .as_str()
+                .and_then(|p| Path::new(p).parent()?.file_name()?.to_str())
+                .ok_or("Missing workspace package directory")?;
+            let name = event["target"]["name"]
+                .as_str()
+                .ok_or("Missing target name")?;
+            let key = (package.into(), kind.into(), name.into());
+            if result.programs.insert(key, path.into()).is_some() {
+                return Err(format!("Ambiguous workspace {kind} {package}/{name}").into());
+            }
         }
     }
-    if paths.is_empty() {
+    if result.objects.is_empty() {
         return Err("Cargo emitted no SDK test binaries for coverage".into());
     }
-    Ok(paths)
+    Ok(result)
 }
 
 pub(super) fn print_report(bytes: &[u8]) -> Result<()> {
@@ -154,7 +190,7 @@ impl Coverage {
             wrapper: env::current_exe()?,
             target: root.join("sdk-coverage-build"),
             profiles: tempfile::Builder::new().prefix(mode).tempdir_in(reports)?,
-            objects: BTreeSet::new(),
+            artifacts: Artifacts::default(),
         };
         // Ask Cargo for the current binaries, never glob cached builds. All
         // three profiles measure the same SDK source set, even if a package
@@ -162,6 +198,7 @@ impl Coverage {
         println!("\n== Building SDK tests with coverage ==");
         let mut build = cargo();
         session.instrument(&mut build);
+        session.isolate_setup(&mut build);
         let output = build
             .args([
                 "test",
@@ -171,18 +208,21 @@ impl Coverage {
                 "--no-run",
                 "--message-format=json-render-diagnostics",
             ])
-            .env(
-                "LLVM_PROFILE_FILE",
-                session.profiles.path().join("build/%p-%m.profraw"),
-            )
             .stderr(Stdio::inherit())
             .output()?;
         if !output.status.success() {
             return Err(format!("Failed to build SDK tests ({})", output.status).into());
         }
-        session.objects = artifacts(&output.stdout)?;
+        session.artifacts = artifacts(&output.stdout)?;
         fs::create_dir(session.profiles.path().join("tests"))?;
         Ok(Some(session))
+    }
+
+    pub(super) fn isolate_setup(&self, cmd: &mut Command) {
+        cmd.env(
+            "LLVM_PROFILE_FILE",
+            self.profiles.path().join("build/%p-%m.profraw"),
+        );
     }
 
     pub(super) fn instrument(&self, cmd: &mut Command) {
@@ -212,7 +252,7 @@ impl Coverage {
         export
             .args(["export", "--summary-only", "--instr-profile"])
             .arg(profile);
-        for object in &self.objects {
+        for object in &self.artifacts.objects {
             export.arg("--object").arg(object);
         }
         export.arg("--sources");

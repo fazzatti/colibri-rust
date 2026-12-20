@@ -23,14 +23,18 @@ const BUILDER: &str = "docker.io/stellar/stellar-cli@sha256:ccdebe3bd4af47e01f27
 // Use an isolated tag so a developer's latest or versioned image is never replaced.
 const TAG: &str = "colibri-tests-ba6e77efbf5f";
 
-fn cargo() -> Command {
-    let mut cmd = Command::new("cargo");
+fn command(program: impl AsRef<std::ffi::OsStr>) -> Command {
+    let mut cmd = Command::new(program);
     cmd.env_remove("COLIBRI_PUBLIC_TESTNET")
         .env_remove("COLIBRI_QUICKSTART_NETWORK")
         .env_remove("COLIBRI_LIVE_ARCHIVE")
         .env("COLIBRI_QUICKSTART_IMAGE", TAG)
         .env("COLIBRI_VERIFIER_CACHED", "1");
     cmd
+}
+
+fn cargo() -> Command {
+    command("cargo")
 }
 
 fn check(cmd: &mut Command) -> Result<()> {
@@ -57,7 +61,7 @@ fn image(reference: &str) -> Result<()> {
     check(Command::new("docker").args(["pull", reference]))
 }
 
-fn prepare(ledger: bool, builds: bool) -> Result<()> {
+fn prepare(ledger: bool, builds: bool, coverage: Option<&Coverage>) -> Result<()> {
     println!("Checking Docker");
     check(Command::new("docker").args(["version", "--format", "Docker {{.Server.Version}}"]))
         .map_err(|e| format!("Start Docker and retry. {e}"))?;
@@ -67,14 +71,24 @@ fn prepare(ledger: bool, builds: bool) -> Result<()> {
     }
     if builds {
         image(BUILDER)?;
-        check(cargo().args([
-            "run",
-            "--locked",
-            "-p",
-            VERIFY,
-            "--example",
-            "prepare-builds",
-        ]))?;
+        if let Some(coverage) = coverage {
+            let mut setup = command(coverage.artifacts.program(
+                VERIFY,
+                "example",
+                "prepare-builds",
+            )?);
+            coverage.isolate_setup(&mut setup);
+            check(&mut setup)?;
+        } else {
+            check(cargo().args([
+                "run",
+                "--locked",
+                "-p",
+                VERIFY,
+                "--example",
+                "prepare-builds",
+            ]))?;
+        }
     }
     Ok(())
 }
@@ -173,9 +187,23 @@ impl Runner {
     }
 
     fn suite(&mut self, package: &str, target: &str, filter: &str) -> Result<()> {
-        let mut cmd = cargo();
         let network = target == "quickstart" && matches!(package, SDK | VERIFY);
-        if network {
+        // Rebuilding a single package can replace the CLI binaries that
+        // LLVM must read at the end of a combined workspace run.
+        let mut cmd = if let Some(coverage) = &self.coverage {
+            let artifacts = &coverage.artifacts;
+            let test = artifacts.program(package, "test", target)?;
+            if network {
+                let mut cmd = command(artifacts.program(KIT, "example", "test-network")?);
+                cmd.arg("--test-binary").arg(test);
+                cmd
+            } else {
+                let mut cmd = command(test);
+                cmd.current_dir(package);
+                cmd
+            }
+        } else if network {
+            let mut cmd = cargo();
             cmd.args([
                 "run",
                 "--locked",
@@ -184,19 +212,26 @@ impl Runner {
                 "--example",
                 "test-network",
                 "--",
-                "--cached",
             ]);
-            if package == VERIFY {
-                cmd.arg("--verify-builds");
-            }
+            cmd
         } else {
+            let mut cmd = cargo();
             cmd.args(["test", "--locked", "--all-features", "-p", package]);
             if target == "lib" {
                 cmd.arg("--lib");
             } else {
                 cmd.args(["--test", target]);
             }
-            cmd.args(["--", "--nocapture"]);
+            cmd.arg("--");
+            cmd
+        };
+        if network {
+            cmd.arg("--cached");
+            if package == VERIFY {
+                cmd.arg("--verify-builds");
+            }
+        } else {
+            cmd.arg("--nocapture");
             if matches!(
                 (package, target),
                 (KIT, "quickstart")
@@ -217,7 +252,7 @@ impl Runner {
     }
 
     fn integration(&mut self) -> Result<()> {
-        prepare(true, true)?;
+        prepare(true, true, self.coverage.as_ref())?;
         self.suite(SDK, "quickstart", "")?;
         self.suite(KIT, "quickstart", "")?;
         self.suite(VERIFY, "docker", "")?;
@@ -232,10 +267,10 @@ impl Runner {
             }
             "test-unit" => self.unit(),
             "test-integration" => self.integration(),
-            "prepare-quickstart" => prepare(true, false),
-            "prepare-integration" => prepare(true, true),
+            "prepare-quickstart" => prepare(true, false, None),
+            "prepare-integration" => prepare(true, true, None),
             "test-quickstart" => {
-                prepare(true, false)?;
+                prepare(true, false, None)?;
                 self.suite(SDK, "quickstart", "")
             }
             "test-public" => {
@@ -264,7 +299,7 @@ impl Runner {
                 let net = selection.target == "quickstart";
                 let build = selection.package == VERIFY && (net || selection.target == "docker");
                 if net || build {
-                    prepare(net, build)?;
+                    prepare(net, build, None)?;
                 }
                 self.suite(&selection.package, &selection.target, &selection.filter)
             }

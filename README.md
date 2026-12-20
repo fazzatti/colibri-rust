@@ -79,7 +79,7 @@ Keep monetary amounts exact. Parse classic decimal text into `Amount`. Supply to
 
 Run these from the checkout root with GNU Make and Rust. The workspace selects Rust 1.96.0. For branch coverage, the runner reuses nightly Rust 2026-08-21 and LLVM tools, installing them under `.local/quality` on the first run if missing. Start Docker before running the integration suite.
 
-**`make test-unit`, `make test-integration` and `make test` each print a fresh coverage table when the tests finish.** It lists branch, function and line percentages for every instrumented SDK file, then a weighted `All files` row. Each command measures only its own run. The combined command merges both phases before calculating percentages. No extra command or Python interpreter is needed.
+**`make test-unit`, `make test-integration` and `make test` each print a fresh coverage table when the tests finish.** It lists branch, function and line percentages for every instrumented SDK file, then a weighted `All files` row. Each command measures only its own run. The combined command reuses one workspace build for both phases and merges their profiles before calculating percentages. No extra command or Python interpreter is needed.
 
 | Command | What runs |
 | --- | --- |
