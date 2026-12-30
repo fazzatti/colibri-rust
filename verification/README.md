@@ -85,6 +85,7 @@ The Wasm check is independent of the native Rust suites. Install Deno 2.9.6 and 
 
 ```sh
 rustup target add wasm32-unknown-unknown
+rustup component add rust-src
 cargo install --locked wasm-bindgen-cli --version 0.2.131
 make check-env-host
 make test-env-wasm
@@ -96,7 +97,7 @@ make test-env-wasm
 
 Preflight uses `soroban-simulation` 30.0.1. Its recording feature changes metering during enforcement. The [isolated manifest](../stellar-colibri-testkit/enforcing-host/Cargo.toml) builds the protocol 30 Core host 30.0.0 in its own Cargo workspace without recording. The native and TypeScript environments run the same [embedded guest](../stellar-colibri-testkit/src/env/soroban/invoke/protocol30.wasm) using fresh linear memory per invocation. The source and ABI are in [the invocation module](../stellar-colibri-testkit/src/env/soroban/invoke/guest.rs). There is no JavaScript service in the Rust execution path.
 
-The release guest is built on Apple silicon with the pinned Rust toolchain and `wasm-bindgen-cli`. Run `make env-host` there after an intentional guest source or dependency change. `make check-env-host` rebuilds in the isolated workspace and compares every byte without overwriting the tracked module. CI checks the compiler host (`aarch64-apple-darwin`) and requires an exact match. Compiling for the same Wasm target on Linux x86-64 can produce different module bytes. Both systems run the client and metering tests on the shipped guest. Linux then regenerates the guest in its disposable checkout and repeats the tests. To try a local build elsewhere without changing the tracked file, use `make build-env-host` and inspect `target/host-bindings/colibri_protocol30_host_bg.wasm`.
+The release guest is built on Apple silicon with the pinned Rust toolchain, `rust-src` and `wasm-bindgen-cli`. Install `rust-src` before compiling the guest. It determines the source locations that Rust records in standard library diagnostics. If a previous build omitted it, use a fresh Cargo target directory for the rebuild. Run `make env-host` there after an intentional guest source or dependency change. `make check-env-host` rebuilds in the isolated workspace and compares every byte without overwriting the tracked module. CI checks the compiler host (`aarch64-apple-darwin`) and requires an exact match. Compiling for the same Wasm target on Linux x86-64 can produce different module bytes. Both systems run the client and metering tests on the shipped guest. Linux then regenerates the guest in its disposable checkout and repeats the tests. To try a local build elsewhere without changing the tracked file, use `make build-env-host` and inspect `target/host-bindings/colibri_protocol30_host_bg.wasm`.
 
 Run `python3 -B verification/wasm_notices.py --write` after dependency updates and review [the generated notices](../stellar-colibri-testkit/src/env/soroban/invoke/THIRD_PARTY.txt). The Wasm workflow checks both outputs. The host and the TypeScript bindings remap absolute compiler, Cargo and project paths. The Node test checks the generated Wasm for local paths and replays the same Testnet and Mainnet quotes as Rust. Normal Rust consumers use the embedded bytes and need no Wasm build tools.
 

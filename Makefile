@@ -158,6 +158,7 @@ ENV_GENERATED := target/host-bindings/colibri_protocol30_host_bg.wasm
 # host and change the instruction counts of writes. Build it in isolation.
 .PHONY: build-env-host env-host check-env-host
 build-env-host:
+	@test -d "$$(rustc --print sysroot)/lib/rustlib/src/rust/library" || { echo 'Install rust-src for reproducible diagnostics with rustup component add rust-src'; exit 1; }
 	@test "$$($(WASM_BINDGEN) --version)" = 'wasm-bindgen 0.2.131' || { echo 'Install wasm-bindgen-cli 0.2.131'; exit 1; }
 	CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="$(ENV_WASM_FLAGS)" \
 		$(CARGO) build --locked --manifest-path $(ENV_HOST) --lib --release --target-dir target --target wasm32-unknown-unknown

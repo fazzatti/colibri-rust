@@ -79,6 +79,7 @@ and Node.js 22.11 or newer. Deno is used to build the local package and run repo
 
 ```sh
 rustup target add wasm32-unknown-unknown
+rustup component add rust-src
 cargo install --locked wasm-bindgen-cli --version 0.2.131
 make env-package
 ```

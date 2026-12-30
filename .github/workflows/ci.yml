@@ -52,6 +52,7 @@ jobs:
       - name: Install the Wasm target and matching binding generator
         run: |
           rustup target add wasm32-unknown-unknown
+          rustup component add rust-src
           cargo install --locked wasm-bindgen-cli --version 0.2.131
           npm install --prefix "$RUNNER_TEMP/deno" --no-save deno@2.9.6
       - name: Reproduce the shipped protocol host byte for byte
