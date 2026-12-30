@@ -278,7 +278,11 @@ pub async fn build_transaction(
                 .0
         }
     };
-    input.finish(sequence, unix_seconds(), fee)
+    input.finish(
+        sequence,
+        rpc.map_or_else(unix_seconds, RpcClient::unix_seconds),
+        fee,
+    )
 }
 impl Client {
     /// Build using this client’s RPC for any required account lookup.

@@ -4,6 +4,11 @@ use stellar_colibri_testkit::{ExecutionRecorder, QuickstartOptions, StellarQuick
 use stellar_colibri_verify::compare_wasm_bytes;
 
 fn main() -> Result<()> {
+    let env = stellar_colibri_testkit::env::StellarEnv::new();
+    let id = colibri::LocalSigner::from_seed([4; 32]).public_key();
+    let account = env.fund(&id).expect("fund local account");
+    assert_eq!(env.fork().balance(&id), Some(account.balance));
+
     let recorder = ExecutionRecorder::default();
     let observer = recorder.observer("consumer.rs");
     let amount = observer.capture_sync("payment", || "1.25".parse::<Amount>())?;

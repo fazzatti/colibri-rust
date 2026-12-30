@@ -1,10 +1,12 @@
 # Start, share and remove Stellar Quickstart
 
+Use Quickstart to check against Stellar Core and container services. For deterministic clock control, forks or tests without Docker, use [an in-memory ledger](environment.md).
+
 Add the testkit to the application from [the installation guide](start.md). These examples use `stellar-colibri` and Tokio as well. Keep the testkit under `[dev-dependencies]` so it is available to tests and Cargo examples.
 
 ```toml
 [dev-dependencies]
-stellar-colibri-testkit = "1.0.0"
+stellar-colibri-testkit = "1.1.0"
 ```
 
 The standard adapter needs the Docker CLI and a reachable daemon. Use a unique container name for each concurrent fixture. Put integration tests in `tests/` and save the standalone program below as `examples/ledger.rs` to run with `cargo run --example ledger`.

@@ -2,7 +2,7 @@
 
 Build off-chain Stellar and Soroban applications in Rust. Send a payment, simulate a contract call, or follow ledger events through a single client. When you need more control, customize the same [Convee](https://github.com/fazzatti/convee-rust) pipelines that the client runs.
 
-[SDK guide](docs/README.md) · [API reference](docs/reference/README.md) · [Rustdoc](https://docs.rs/stellar-colibri/1.0.0/stellar_colibri/) · [Examples](examples/README.md) · [Error catalog](docs/reference/runtime/error-codes.md)
+[SDK guide](docs/README.md) · [API reference](docs/reference/README.md) · [Rustdoc](https://docs.rs/stellar-colibri/1.1.0/stellar_colibri/) · [Examples](examples/README.md) · [Error catalog](docs/reference/runtime/error-codes.md)
 
 ## Get started
 
@@ -10,7 +10,7 @@ Use Rust 1.93 or newer. Add the runtime to your application’s `Cargo.toml`.
 
 ```toml
 [dependencies]
-stellar-colibri = "1.0.0"
+stellar-colibri = "1.1.0"
 ```
 
 The runtime needs no feature selection. This program signs a message with a temporary key and verifies it without a network connection or a funded account.
@@ -40,6 +40,18 @@ Run the full signing lesson.
 cargo run --locked --manifest-path examples/Cargo.toml --bin sign-and-verify
 ```
 
+To exercise client code offline, [run an in-memory ledger](docs/guides/environment.md). Choose Quickstart, Testnet or Mainnet settings for a fresh local ledger. The lessons cover surge pricing, state restoration, actual Soroban resource counters and a loopback network configuration for an existing backend. Enable `env` on your development dependency with `stellar-colibri-testkit = { version = "1.1.0", features = ["env"] }`.
+
+```sh
+cargo run --locked --manifest-path examples/Cargo.toml --bin env-payment
+cargo run --locked --manifest-path examples/Cargo.toml --bin env-counter
+cargo run --locked --manifest-path examples/Cargo.toml --bin env-server
+```
+
+Use disposable test keys only. Never pass production secrets to the in-memory environment. The protocol 30 Soroban host depends on `crypto-bigint 0.5.5`, which has a [timing advisory](https://rustsec.org/advisories/RUSTSEC-2026-0387.html).
+
+[Run the same ledger in TypeScript](examples/environment/README.md#run-a-typescript-client) with the Wasm build.
+
 With Docker running, try three transactions on a private ledger. The first command pulls a versioned Stellar Quickstart image and waits for its services. The second discovers the running instance and reports the confirmed hashes. The last removes the container.
 
 ```sh
@@ -58,7 +70,7 @@ For other write examples, copy the network export printed by `start-quickstart` 
 | Package | When to use it |
 | --- | --- |
 | [`stellar-colibri`](stellar-colibri/README.md) | Build applications. Includes transactions, Soroban, XDR, signing, assets, markets, plugins, events, history, streams, SEP-1 discovery, SEP-10 and SEP-45 clients and identicons. |
-| [`stellar-colibri-testkit`](stellar-colibri-testkit/README.md) | Add a dev dependency for `StellarQuickstart`, test observers and the `colibri-recorder` report tool. |
+| [`stellar-colibri-testkit`](stellar-colibri-testkit/README.md) | Use `StellarQuickstart`, observers and the `colibri-recorder` CLI. Enable `env` for an in-memory ledger with a real Soroban host. |
 | [`stellar-colibri-bindgen`](stellar-colibri-bindgen/README.md) | Generate typed clients from a contract, Wasm, code hash or spec. Use the library or `colibri-bindgen`. |
 | [`stellar-colibri-verify`](stellar-colibri-verify/README.md) | Reproduce contract builds with a SEP-58 or caller-supplied recipe. Use the library or `colibri-verify`. |
 
@@ -84,6 +96,11 @@ Run these from the checkout root with GNU Make and Rust. The workspace selects R
 | Command | What runs |
 | --- | --- |
 | `make test-unit` | Workspace tests and doctests for all four crates, without Docker |
+| `make test-environment` | Run the SDK's standalone client tests against the in-memory HTTP services without Docker |
+| `make test-env-wasm` | Build the [TypeScript bindings and loopback server](verification/README.md#test-the-in-memory-environment) and test them in Node and Deno |
+| `make check-env-host` | Compare the embedded protocol 30 guest with the [Apple silicon release build](verification/README.md) |
+| `make test-env-networks` | Compare protocol 30 settings, simulations and local replays with read-only Testnet and Mainnet RPC |
+| `make test-env-replay` | Compare confirmed asset calls on both networks, including all charges and refunds for a shared fee payer |
 | `make test-integration` | SDK end-to-end tests, Docker lifecycle, contract builds and verification against disposable ledgers |
 | `make test` | Both suites in order, with live progress, total results and combined coverage |
 | `make test-summary SUITE=test-unit` | Redisplay a saved coverage table without rerunning tests. Also accepts `test-integration` or `test`. |

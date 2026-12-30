@@ -1,0 +1,27 @@
+[package]
+name = "colibri-protocol30-host"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+soroban-env-host = "=30.0.0"
+postcard = { version = "=1.1.3", default-features = false, features = ["alloc"] }
+serde = { version = "1", features = ["derive"] }
+wasm-bindgen = "=0.2.131"
+
+[profile.release]
+lto = true
+overflow-checks = true
+codegen-units = 1
+strip = "debuginfo"
+
+[lints.rust]
+unsafe_code = "forbid"

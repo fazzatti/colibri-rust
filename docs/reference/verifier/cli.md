@@ -9,7 +9,7 @@ Scriptable contract verification. Human-readable status goes to the terminal. JS
 Run `cargo run --locked --bin colibri-verify -- --help` from the workspace root.
 
 ```text
-colibri-verify 1.0.0
+colibri-verify 1.1.0
 
 Verify a contract using SEP-58 metadata
   colibri-verify --contract-id C... --network testnet

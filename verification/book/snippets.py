@@ -11,7 +11,7 @@ from extract import BOOK, CRATES, ROOT
 def externs():
     packages = {*CRATES, "tokio", "serde_json"}
     artifacts = {}
-    cargo = subprocess.run(["cargo", "build", "--workspace", "--locked", "--lib",
+    cargo = subprocess.run(["cargo", "build", "--workspace", "--locked", "--lib", "--all-features",
                             "--message-format=json-render-diagnostics"], cwd=ROOT, check=True,
                            stdout=subprocess.PIPE, text=True)
     for line in cargo.stdout.splitlines():

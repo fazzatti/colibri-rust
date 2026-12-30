@@ -15,8 +15,8 @@ class ExampleTests(unittest.TestCase):
 
     def test_all_exercises_every_executable_and_restarts_the_ledger(self):
         plan = examples.planned(self.rows, "all")
-        self.assertEqual(len(plan), 62)
-        self.assertEqual(sum(plan.values()), 64)
+        self.assertEqual(len(plan), 66)
+        self.assertEqual(sum(plan.values()), 68)
         self.assertEqual(plan["start-quickstart"], 2)
         self.assertEqual(plan["stop-quickstart"], 2)
         self.assertEqual(plan["test-quickstart"], 1)
@@ -67,7 +67,9 @@ class ExampleTests(unittest.TestCase):
             report = Path(folder, "results/trace.json")
             examples.save_results(report, "offline", plan, self.rows, "abc")
             data = json.loads(report.read_text())
-        self.assertEqual(data["binaries"], 8)
+        self.assertEqual(data["binaries"], 12)
+        for lesson in ("env-payment", "env-counter", "env-server", "env-surge"):
+            self.assertEqual(data["passed"][lesson], 1)
         self.assertEqual(data["passed"]["generate-package"], 1)
         self.assertEqual(data["passed"]["sign-and-verify"], 1)
         self.assertEqual(data["inputs"], "abc")

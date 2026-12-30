@@ -52,6 +52,7 @@
 
 ## Test an application
 
+- [Test applications on an in-memory ledger](guides/environment.md)
 - [Start, share and remove Stellar Quickstart](guides/quickstart.md)
 - [Record tests and inspect execution evidence](guides/recorder.md)
 

@@ -13,6 +13,17 @@ cargo run --locked --bin native-payment
 
 The issuer, wallet and recipient keys used by the lessons are generated for the run. The default transaction network is **Stellar Testnet**. Friendbot creates accounts with test funds and Colibri waits for confirmation. You never need to paste an account secret. For an offline first run use `cargo run --locked --bin sign-and-verify`.
 
+## Use an in-memory ledger
+
+[The environment lessons](environment/README.md) replay a signed payment, model congestion, measure a deployed counter and connect a backend to a loopback RPC server. The TypeScript lessons run the ledger as Wasm with a local HTTP server or directly in memory. These lessons use isolated test accounts. From `examples/`, run
+
+```sh
+cargo run --locked --bin env-payment
+cargo run --locked --bin env-counter
+cargo run --locked --bin env-surge
+cargo run --locked --bin env-server
+```
+
 ## Keep transactions local
 
 Start Docker. In `examples`, run

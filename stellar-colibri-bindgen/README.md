@@ -7,7 +7,7 @@ Generate a typed off-chain Rust client from a Soroban contract. Input can be a l
 Use Rust 1.93 or newer. Install the generator and point it at a contract Wasm that contains a Soroban specification. This example names the client `Counter` and writes a Rust module tree to `src/counter`.
 
 ```sh
-cargo install stellar-colibri-bindgen --version 1.0.0 --locked --bin colibri-bindgen
+cargo install stellar-colibri-bindgen --version 1.1.0 --locked --bin colibri-bindgen
 colibri-bindgen --wasm counter.wasm --client-name Counter --out src/counter --non-interactive
 ```
 
@@ -21,8 +21,8 @@ To generate a client from Rust code, add these dependencies to the generator’s
 
 ```toml
 [dependencies]
-stellar-colibri = "1.0.0"
-stellar-colibri-bindgen = "1.0.0"
+stellar-colibri = "1.1.0"
+stellar-colibri-bindgen = "1.1.0"
 ```
 
 The async helper below loads the specification and prints the planned files before writing them. To preview without writing, return `Ok(())` before `write_bindings`.

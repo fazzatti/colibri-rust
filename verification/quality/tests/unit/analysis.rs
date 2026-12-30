@@ -107,3 +107,17 @@ fn pinning_local_bindings_does_not_add_decisions() {
 fn pinning_does_not_hide_new_control_flow() {
     scores("fn f(){ futures::pin_mut!(if flag { stream }); }");
 }
+
+#[test]
+fn an_embedded_binary_has_no_branches() {
+    assert_eq!(
+        scores(r#"fn bytes() { let _ = include_bytes!("protocol.wasm"); }"#),
+        [1]
+    );
+}
+
+#[test]
+#[should_panic(expected = "include_bytes! requires a literal path")]
+fn embedded_expressions_require_review() {
+    scores(r#"fn bytes() { let _ = include_bytes!(if cond { "x" } else { "y" }); }"#);
+}

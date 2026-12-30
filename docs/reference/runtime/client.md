@@ -43,7 +43,7 @@ Cloneable network context shared by ledger readers, signers and pipelines.
 | [`pub fn channel_accounts(&self) -> ChannelAccounts`](../../../stellar-colibri/src/plugins/channel/tools.rs#L166) | Create a channel manager using this client’s default classic pipeline. |
 | [`pub async fn send(&self, tx: &TransactionEnvelope) -> Result<Submission>`](../../../stellar-colibri/src/processes/send.rs#L235) | Submit this signed envelope once and wait using the default confirmation policy. |
 | [`pub async fn reconcile(&self, tx: &TransactionEnvelope, options: SendOptions) -> Result<Submission>`](../../../stellar-colibri/src/processes/send.rs#L239) | Poll by the envelope’s network-bound hash without submitting it again. |
-| [`pub async fn build(&self, builder: &TransactionBuilder) -> Result<TransactionEnvelope>`](../../../stellar-colibri/src/transaction/build.rs#L285) | Build using this client’s RPC for any required account lookup. |
+| [`pub async fn build(&self, builder: &TransactionBuilder) -> Result<TransactionEnvelope>`](../../../stellar-colibri/src/transaction/build.rs#L289) | Build using this client’s RPC for any required account lookup. |
 
 **Conversions and other implementations**
 

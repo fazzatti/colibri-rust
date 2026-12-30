@@ -21,7 +21,7 @@ def document():
     if (local / "toolchains").is_dir() and list((local / "toolchains").glob(NIGHTLY + "-*")):
         env["RUSTUP_HOME"] = str(local)
     for lib in LIBRARIES:
-        subprocess.run(["cargo", "rustdoc", "--locked", "-p", lib.replace("_", "-"), "--lib",
+        subprocess.run(["cargo", "rustdoc", "--locked", "-p", lib.replace("_", "-"), "--lib", "--all-features",
                         "--", "-Zunstable-options", "--output-format", "json"],
                        cwd=ROOT, env=env, check=True)
 

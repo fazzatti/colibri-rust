@@ -7,7 +7,7 @@ Build a small **off-chain** program. This example works without a network, a wal
 Use Rust 1.93 or newer. Create a project with `cargo new --bin hello-colibri`. Add the following dependency under the existing `[dependencies]` heading in `hello-colibri/Cargo.toml`.
 
 ```toml
-stellar-colibri = "1.0.0"
+stellar-colibri = "1.1.0"
 ```
 
 Rust imports use `stellar_colibri`. No feature flags are required. You can run this first program with the runtime alone. For the later async and JSON examples, add these lines under the same heading.

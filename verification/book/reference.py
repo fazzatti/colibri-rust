@@ -293,7 +293,7 @@ def contents(api):
            "## Crate roots", table(["Crate", "Role"], [
                (link(page, api, crate), purpose) for crate, purpose in zip(CRATES, [
                    "Runtime for Stellar and Soroban applications",
-                   "Stellar Quickstart, observers and test reports",
+                   "In-memory Stellar, Quickstart, observers and test reports",
                    "Typed Rust client generation and the bindings CLI",
                    "Build reproduction, policy, Docker and evidence"]) ]),
            "## Reading a signature",

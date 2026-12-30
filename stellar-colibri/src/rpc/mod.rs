@@ -32,6 +32,12 @@ pub const SERVER: ErrorCode = ErrorCode::new(
 /// Replaceable boundary for method calls, independent of HTTP and request IDs.
 #[async_trait]
 pub trait RpcTransport: Send + Sync {
+    /// Unix seconds used when building envelopes and calculating confirmation deadlines.
+    /// Defaults to the system clock. Override this for a controlled test ledger.
+    fn unix_seconds(&self) -> u64 {
+        crate::transaction::unix_seconds()
+    }
+
     /// Return the method's result after handling the JSON-RPC envelope.
     async fn request(&self, method: &str, params: Value) -> Result<Value>;
 }
@@ -43,6 +49,11 @@ pub struct RpcClient(
     pub(crate) Arc<tokio::sync::OnceCell<String>>,
 );
 impl RpcClient {
+    /// Read this transport's transaction clock in whole Unix seconds.
+    pub fn unix_seconds(&self) -> u64 {
+        self.0.unix_seconds()
+    }
+
     /// Validate the network RPC endpoint and construct the default HTTP transport.
     pub fn new(network: &NetworkConfig) -> Result<Self> {
         let url = network.require_rpc_url()?;

@@ -34,7 +34,7 @@ Use `capture` for a future and `capture_sync` for a closure. Both return the wra
 Install the recorder and run it in your own Rust project. It forwards the command after `--` to the native test runner.
 
 ```sh
-cargo install stellar-colibri-testkit --version 1.0.0 --locked --bin colibri-recorder
+cargo install stellar-colibri-testkit --version 1.1.0 --locked --bin colibri-recorder
 colibri-recorder run --summary --out target/recordings --html -- cargo test
 ```
 

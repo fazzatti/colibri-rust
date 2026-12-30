@@ -169,6 +169,12 @@ impl<'ast> Visit<'ast> for Inventory {
     fn visit_macro(&mut self, node: &'ast Macro) {
         let name = node.path.segments.last().unwrap().ident.to_string();
         match name.as_str() {
+            "include_bytes" => {
+                // Embedded protocol artifacts have no decisions. Reject any
+                // expression here so macro input cannot hide executable code.
+                node.parse_body::<syn::LitStr>()
+                    .expect("include_bytes! requires a literal path");
+            }
             "pin_mut" => {
                 // futures::pin_mut! only rebinds locals. Verify that each
                 // argument is an identifier and contains no decisions.

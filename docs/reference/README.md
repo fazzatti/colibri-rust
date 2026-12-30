@@ -9,7 +9,7 @@ Choose the crate you import, then open its module. Each type groups its public f
 | Crate | Role |
 | --- | --- |
 | [`stellar_colibri`](runtime/README.md) | Runtime for Stellar and Soroban applications |
-| [`stellar_colibri_testkit`](testkit/README.md) | Stellar Quickstart, observers and test reports |
+| [`stellar_colibri_testkit`](testkit/README.md) | In-memory Stellar, Quickstart, observers and test reports |
 | [`stellar_colibri_bindgen`](bindings/README.md) | Typed Rust client generation and the bindings CLI |
 | [`stellar_colibri_verify`](verifier/README.md) | Build reproduction, policy, Docker and evidence |
 
@@ -81,6 +81,7 @@ Open the [`stellar_colibri_testkit`](testkit/README.md) crate root for direct im
 
 | Module | Purpose | Guide |
 | --- | --- | --- |
+| [`env`](testkit/env.md) | [StellarEnv] · [EnvConfig] · [Snapshot] · [Receipt] · [WebEnv] # Stellar Colibri environment | [Test applications on an in-memory ledger](../guides/environment.md) |
 | [`image_tags`](testkit/image-tags.md) | Common moving image tags. Arbitrary pinned tags also work. | [Start, share and remove Stellar Quickstart](../guides/quickstart.md) |
 | [`recorder`](testkit/recorder.md) | Structured observations of Rust tests and Colibri pipelines. | [Record tests and inspect execution evidence](../guides/recorder.md) |
 | [`recorder::cli`](testkit/recorder-cli.md) | Run a native test command with opt-in evidence and preserved console output. | [Record tests and inspect execution evidence](../guides/recorder.md) |

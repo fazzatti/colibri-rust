@@ -10,7 +10,7 @@ Use Rust 1.93 or newer. Add the runtime to `Cargo.toml`. Include Tokio for the a
 
 ```toml
 [dependencies]
-stellar-colibri = "1.0.0"
+stellar-colibri = "1.1.0"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -38,6 +38,10 @@ fn main() -> Result<()> {
 ```
 
 Use decimal text for classic asset amounts. SEP-41 methods take integer units as `i128`. Use `from_decimals` and `to_decimals` with the token’s own scale.
+
+## Test payments locally
+
+With the `env` feature of `stellar-colibri-testkit`, [the in-memory environment](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/environment.md) supplies a Colibri client through `env.client()`. Its RPC transport provides ledger time to builders and submission timeouts. Other transports default to the system clock. If the application constructs its own client, use the network configuration returned by the environment's loopback server.
 
 ## Make a payment on Testnet
 

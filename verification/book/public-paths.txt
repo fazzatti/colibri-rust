@@ -74,7 +74,7 @@ stellar_colibri::NetworkType [trait_method] serialize
 stellar_colibri::NetworkType [variant] Custom Futurenet Mainnet Testnet
 stellar_colibri::ReadFromContractInput [function] new source
 stellar_colibri::ReadFromContractInput [struct_field] operations
-stellar_colibri::RpcClient [function] call get_transaction health latest_ledger network new request simulate with_transport
+stellar_colibri::RpcClient [function] call get_transaction health latest_ledger network new request simulate unix_seconds with_transport
 stellar_colibri::RpcStreamer [function] archive_rpc event handle is_running ledger new next_ledger operation options rpc set_archive_rpc set_archive_url start start_archive start_live start_with stop transaction with_archive_ingestor with_ingestor with_live_ingestor
 stellar_colibri::Sdex [function] buy cancel_offer create_buy_offer create_passive_sell_offer create_sell_offer get_offer new passive_sell sell update_buy update_buy_offer update_sell update_sell_offer with_plugin
 stellar_colibri::Sdex [struct_field] transaction_pipe
@@ -560,8 +560,8 @@ stellar_colibri::rpc::HttpRpc [function] new
 stellar_colibri::rpc::HttpRpc [struct_field] headers max_bytes timeout
 stellar_colibri::rpc::LatestLedger [struct_field] close_time id protocol_version sequence
 stellar_colibri::rpc::NetworkInfo [struct_field] friendbot_url passphrase protocol_version
-stellar_colibri::rpc::RpcClient [function] call get_transaction health latest_ledger network new request simulate with_transport
-stellar_colibri::rpc::RpcTransport [function] request
+stellar_colibri::rpc::RpcClient [function] call get_transaction health latest_ledger network new request simulate unix_seconds with_transport
+stellar_colibri::rpc::RpcTransport [function] request unix_seconds
 stellar_colibri::sep1 [constant] MAX_FILE_SIZE
 stellar_colibri::sep1 [enum] AnchorAssetType CurrencyStatus
 stellar_colibri::sep1 [function] parse_error stellar_toml_url
@@ -872,7 +872,7 @@ stellar_colibri_testkit [constant] DEFAULT_ENABLED_SERVICES QUICKSTART_ERRORS
 stellar_colibri_testkit [enum] LogLevel NetworkEnv QuickstartError QuickstartService ResourceLimits Storage
 stellar_colibri_testkit [external] TTO_QKS_001 TTO_QKS_002 TTO_QKS_003 TTO_QKS_004 TTO_QKS_005
 stellar_colibri_testkit [function] stream_container_logs
-stellar_colibri_testkit [module] image_tags recorder
+stellar_colibri_testkit [module] env image_tags recorder
 stellar_colibri_testkit [struct] ConsoleLogger ContainerConfig ContainerInspectInfo ContainerState DockerCommand DockerConnection DockerLogDecoder ExecutionRecorder ManagedContainer NetworkDetails QuickstartOptions StellarQuickstart TestObserver
 stellar_colibri_testkit [trait] Docker Logger QuickstartNetwork
 stellar_colibri_testkit [type_alias] QuickstartResult TestRecorder
@@ -910,6 +910,31 @@ stellar_colibri_testkit::StellarQuickstart [function] container_id destroy full_
 stellar_colibri_testkit::Storage [variant] Ephemeral Persistent
 stellar_colibri_testkit::TestObserver [function] attach capture capture_opaque capture_sync capture_with construct create flush hook listener log report skip suite test
 stellar_colibri_testkit::TestObserver [struct_field] file
+stellar_colibri_testkit::env [enum] Admission CloseMode EnvError NetworkPreset RpcFault
+stellar_colibri_testkit::env [external] xdr
+stellar_colibri_testkit::env [struct] EnvConfig FeeSchedule LedgerTimer Receipt Server Snapshot StellarEnv SurgeLimits WebEnv
+stellar_colibri_testkit::env [type_alias] EnvResult
+stellar_colibri_testkit::env::Admission [function] hash
+stellar_colibri_testkit::env::Admission [variant] Duplicate Error Pending TryAgainLater
+stellar_colibri_testkit::env::CloseMode [trait_method] serialize
+stellar_colibri_testkit::env::CloseMode [variant] Auto Manual
+stellar_colibri_testkit::env::EnvConfig [struct_field] base_fee base_reserve capacity close_seconds funding history mode passphrase preset seed sequence surge timestamp
+stellar_colibri_testkit::env::EnvConfig [trait_method] serialize
+stellar_colibri_testkit::env::EnvError [trait_method] fmt
+stellar_colibri_testkit::env::EnvError [variant] Deferred Invalid Io Json Rejected Xdr
+stellar_colibri_testkit::env::FeeSchedule [struct_field] bandwidth_kib base events_kib history_kib instructions read_entry read_kib write_entry write_kib
+stellar_colibri_testkit::env::FeeSchedule [trait_method] serialize
+stellar_colibri_testkit::env::NetworkPreset [trait_method] serialize
+stellar_colibri_testkit::env::NetworkPreset [variant] Mainnet Quickstart Testnet
+stellar_colibri_testkit::env::Receipt [function] host_metrics is_success
+stellar_colibri_testkit::env::Receipt [struct_field] created_at envelope fee_changes hash inclusion_rate index ledger meta placement refund_changes result
+stellar_colibri_testkit::env::RpcFault [variant] LostResponse Unavailable
+stellar_colibri_testkit::env::Server [function] network_config rpc_url shutdown
+stellar_colibri_testkit::env::Snapshot [function] from_json load restore save to_json
+stellar_colibri_testkit::env::StellarEnv [function] advance_ledgers advance_time archived_entry balance client close_ledger config configure create_account entry execute fail_next fees for_network fork fund header interval json_rpc load_settings new pending put_archived_entry put_entry put_entry_with_ttl receipt rpc serve serve_on set_base_fee set_fees set_mode setting settings_request simulate snapshot submit with_config
+stellar_colibri_testkit::env::SurgeLimits [struct_field] classic_operations dex_operations soroban_transactions
+stellar_colibri_testkit::env::SurgeLimits [trait_method] serialize
+stellar_colibri_testkit::env::WebEnv [function] advance_ledgers advance_time archived_entry balance close_ledger config configure create_account entry execute fail_next fees fork fund header host_metrics http load_settings manual new pending put_archived_entry put_entry put_entry_with_ttl request restore set_base_fee set_fees settings_request snapshot
 stellar_colibri_testkit::image_tags [constant] FUTURENET LATEST NIGHTLY NIGHTLY_NEXT TESTING
 stellar_colibri_testkit::recorder [constant] SCHEMA_VERSION
 stellar_colibri_testkit::recorder [enum] CaptureLevel ChainStatus Detail ExecutionKind RecordKind RunnerKind Status

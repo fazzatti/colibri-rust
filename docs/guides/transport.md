@@ -32,6 +32,8 @@ async fn main() -> Result<()> {
 
 A missing optional field stays `None`. A response missing the required `sequence` fails decoding. Exercise both cases when testing a provider adapter.
 
+An RPC transport can override `unix_seconds()` to supply the clock used by the transaction builder and submission timeout. The default remains system Unix time. The [in-memory environment](environment.md) implements this method and supplies both transports. HTTP clients built separately keep their own clock.
+
 ## Replace both transports
 
 ```rust

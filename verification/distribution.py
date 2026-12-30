@@ -24,7 +24,14 @@ URL = "https://github.com/" + REPOSITORY
 PROVENANCE = "COLIBRI_PROVENANCE.json"
 WORKSPACE = ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml")
 BASICS = ("Cargo.toml", "README.md", "LICENSE")
-AUXILIARY = {"stellar-colibri-testkit": {"src/recorder/report.js", "src/recorder/report.html"}}
+AUXILIARY = {
+    "stellar-colibri-testkit": {
+        "src/recorder/report.js", "src/recorder/report.html", "src/env/README.md",
+        "src/env/protocol30.xdr", "src/env/profiles/quickstart.xdr", "src/env/profiles/testnet.xdr",
+        "src/env/profiles/mainnet.xdr", "src/env/soroban/invoke/protocol30.wasm",
+        "src/env/soroban/invoke/THIRD_PARTY.txt",
+    },
+}
 INTERNAL = {
     "stellar-colibri": set(),
     "stellar-colibri-bindgen": {"stellar-colibri"},
@@ -332,7 +339,8 @@ def consumer(source, archives, *, public=False, offline=False, target=TARGET):
                  'publish = false', 'edition = "2024"', 'rust-version = "1.93"', '[dependencies]']
         for name in CRATES:
             key = "colibri" if name == "stellar-colibri" else name
-            lines.append(f'{key} = {{ package = "{name}", version = "={source.version}" }}')
+            features = ', features = ["env"]' if name == "stellar-colibri-testkit" else ""
+            lines.append(f'{key} = {{ package = "{name}", version = "={source.version}"{features} }}')
         if not public:
             lines.append("[patch.crates-io]")
             for crate in CRATES:

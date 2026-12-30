@@ -24,6 +24,12 @@ The preview writes `target/distribution/package/*.crate`. It uses a temporary, n
 
 Run `python3 -B verification/distribution.py --committed` from a clean checkout for the release check. [The packaging code](distribution.py) compares each original input with the current Git tree and records the full algorithm and commit in `COLIBRI_PROVENANCE.json`. It accepts full SHA-1 or SHA-256 Git IDs. A preview records no revision. Both modes include file digests for the original sources, manifests, toolchain and workspace lock. A local preview cannot be used for the release.
 
+For 1.1.0 the in-memory ledger ships in `stellar-colibri-testkit` behind its `env` feature.
+The release updates the same four packages with their existing trusted publishers.
+The distribution consumer enables `env`, funds an account, and checks the balance on a fork.
+The architecture check also resolves the default testkit graph and rejects a Soroban host dependency there.
+Review the [Testkit 1.1.0 dependency exception](README.md) and the raw audit reports before merging. Keep the advisory warning in release notes. Use only disposable test keys.
+
 ## Prepare the merge
 
 - Keep one stable `major.minor.patch` version across all four packages in [Cargo.toml](../Cargo.toml). Update the exact internal dependencies, example and consumer manifests, generated package references and affected lockfiles together.

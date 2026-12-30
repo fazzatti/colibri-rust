@@ -11,7 +11,7 @@ import sys
 from inventory import ROOT
 
 # The five original guest projects are input data for exact Wasm reproduction.
-# No exception applies to an SDK, example application, consumer or verification tool.
+# Historical exceptions never apply to maintained packages.
 GUESTS = {
     "examples/contract-bindings/contract/Cargo.lock",
     "examples/contract/contract/Cargo.lock",
@@ -22,7 +22,7 @@ GUESTS = {
 ACTIVE = {
     "Cargo.lock", "examples/Cargo.lock", "examples/contract-bindings/consumer/Cargo.lock",
     "verification/quality/Cargo.lock", "verification/proofs/Cargo.lock",
-    "verification/consumers/Cargo.lock",
+    "verification/consumers/Cargo.lock", "stellar-colibri-testkit/enforcing-host/Cargo.lock",
 }
 EXAMPLES = ROOT / "verification/fixtures/example-fixtures.json"
 REFERENCE = "d2f0ae7d636f31e5f7431d9427924252e73d37cf"
@@ -40,6 +40,76 @@ GUEST_FINDINGS = {
     ("RUSTSEC-2026-0659", "serde_json", "1.0.151"),
     *((f"RUSTSEC-2026-{number:04}", "heapless", "0.8.0") for number in range(574, 583)),
 }
+
+
+# Expire this decision on any change to the reviewed 1.1.0 graphs. Each
+# reverse path to this version goes through the protocol 30 Soroban host.
+TESTKIT_LOCKS = {
+    "Cargo.lock": "24c9bf17ae61d3c84ff5e819fc3e76a378c68523471cd87b666a0253aa9277d9",
+    "examples/Cargo.lock": "886dc5ad547da2c810a02b4a0776fc3acb2e0d71fcec07c79c5296ea36eb024e",
+    "stellar-colibri-testkit/enforcing-host/Cargo.lock":
+        "2f241b5b91b413f5469226690e78f84d39a09dffcd61dbcbb1b0c02217f43181",
+}
+TESTKIT_FINDING = ("RUSTSEC-2026-0387", "crypto-bigint", "0.5.5")
+TESTKIT_CHECKSUM = "0dc92fb57ca44df6db8059111ab3af99a63d5d0f8375d9972e319a379c6bab76"
+TESTKIT = "stellar-colibri-testkit"
+ENV_EXAMPLE = "colibri-examples-environment"
+
+
+def packages(lock, *selection, offline):
+    # Include dev and build dependencies, and every target, even on a Linux runner.
+    command = ["cargo", "tree", "--locked", "--target", "all", "--prefix", "none",
+               "--format", "{p}", "--manifest-path", str(Path(lock).with_suffix(".toml")),
+               *selection]
+    if offline:
+        command.append("--offline")
+    output = subprocess.check_output(command, cwd=ROOT, text=True)
+    return {tuple(line.split()[:2]) for line in output.splitlines()}
+
+
+def check_testkit_scope(lock, *, offline):
+    def tree(*selection):
+        return packages(lock, *selection, offline=offline)
+
+    affected = ("crypto-bigint", "v0.5.5")
+    testkit = (TESTKIT, "v1.1.0")
+    # A feature change can expose a dependency without changing Cargo.lock.
+    if lock == "Cargo.lock":
+        active = tree("-p", TESTKIT, "--features", "env")
+        protected = [tree("--workspace"),
+                     tree("--workspace", "--exclude", TESTKIT, "--all-features")]
+        required = {testkit, ("soroban-env-host", "v30.0.1")}
+    elif lock == "examples/Cargo.lock":
+        active = tree("-p", ENV_EXAMPLE)
+        protected = [tree("--workspace", "--exclude", ENV_EXAMPLE, "--all-features")]
+        required = {testkit, (ENV_EXAMPLE, "v1.0.0"), ("soroban-env-host", "v30.0.1")}
+    else:
+        active = tree("--workspace", "--all-features")
+        protected = []
+        required = {("colibri-protocol30-host", "v0.0.0"), ("soroban-env-host", "v30.0.0")}
+    if not (required | {affected}) <= active:
+        raise ValueError(f"Expected Testkit protocol 30 dependencies missing in {lock}")
+    for graph in protected:
+        if not {testkit, ("stellar-colibri", "v1.1.0")} <= graph or affected in graph:
+            raise ValueError(f"Cannot isolate {TESTKIT_FINDING[0]} to Testkit env in {lock}")
+
+
+def apply_testkit_exception(path, content, report, findings, *, offline):
+    """Allow a single verified vulnerability row. Never suppress warnings or other findings."""
+    if TESTKIT_FINDING not in findings or path not in TESTKIT_LOCKS:
+        return False
+    if hashlib.sha256(content).hexdigest() != TESTKIT_LOCKS[path]:
+        return False
+    matches = [row["package"] for row in report["vulnerabilities"]["list"]
+               if (row["advisory"]["id"], row["package"]["name"],
+                   row["package"]["version"]) == TESTKIT_FINDING]
+    if (len(matches) != 1 or matches[0].get("checksum") != TESTKIT_CHECKSUM
+            or matches[0].get("source") != "registry+https://github.com/rust-lang/crates.io-index"
+            or matches[0].get("replace") is not None):
+        return False
+    check_testkit_scope(path, offline=offline)
+    findings.remove(TESTKIT_FINDING)
+    return True
 
 
 def files(root=ROOT):
@@ -124,6 +194,9 @@ def main():
         findings, historical = review(report, frozen)
         if code and not findings and not historical:
             raise ValueError(f"Unexplained audit failure for {path}")
+        if apply_testkit_exception(path, content, report, findings, offline=args.offline):
+            print("  WARNING: Testkit 1.1.0 env only", *TESTKIT_FINDING,
+                  "Use disposable test keys. Never supply production secrets.")
         for finding in findings:
             print("  Blocked", *finding)
             failures.append((path, finding))

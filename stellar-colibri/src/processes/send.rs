@@ -35,9 +35,9 @@ impl SendOptions {
         }
         Ok(())
     }
-    fn effective_timeout(&self, tx: &TransactionEnvelope) -> Duration {
+    fn effective_timeout(&self, tx: &TransactionEnvelope, now: u64) -> Duration {
         if self.use_transaction_timeout
-            && let Some(seconds) = tx::timeout_seconds(tx, tx::unix_seconds())
+            && let Some(seconds) = tx::timeout_seconds(tx, now)
         {
             return Duration::from_secs(seconds.try_into().unwrap_or(0));
         }
@@ -146,7 +146,7 @@ async fn poll(
     options: SendOptions,
 ) -> Result<Submission> {
     let started = Instant::now();
-    let timeout = options.effective_timeout(tx);
+    let timeout = options.effective_timeout(tx, rpc.unix_seconds());
     loop {
         match rpc.get_transaction(hash).await? {
             TransactionStatus::Success(result) => return Ok(*result),

@@ -3,6 +3,7 @@ import re
 
 # Explain constants and internal implementation expressions in public terms.
 EXPRESSIONS = {
+    "genesis_time()": "Current Unix time on native hosts or 1_800_000_000 in raw Wasm",
     "CONTAINER.into()": '"colibri-stellar-quickstart"',
     "IMAGE.into()": '"stellar/quickstart"',
     "image_tags::LATEST.into()": '"latest"',
