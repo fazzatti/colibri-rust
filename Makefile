@@ -166,7 +166,7 @@ build-env-host:
 env-host: build-env-host ## Rebuild the pinned Soroban execution host after changes
 	cp $(ENV_GENERATED) $(ENV_GUEST)
 
-check-env-host: build-env-host ## Verify the shipped host matches the isolated build
+check-env-host: build-env-host ## Compare release bytes on aarch64-apple-darwin
 	cmp $(ENV_GENERATED) $(ENV_GUEST)
 
 .PHONY: env-wasm env-package test-env-wasm

@@ -96,7 +96,7 @@ Run these from the checkout root with GNU Make and Rust. The workspace selects R
 | `make test-unit` | Workspace tests and doctests for all four crates, without Docker |
 | `make test-environment` | Run the SDK's standalone client tests against the in-memory HTTP services without Docker |
 | `make test-env-wasm` | Build the [TypeScript bindings and loopback server](verification/README.md#test-the-in-memory-environment) and test them in Node and Deno |
-| `make check-env-host` | Check the embedded protocol 30 execution host against the isolated build |
+| `make check-env-host` | Compare the embedded protocol 30 guest with the [Apple silicon release build](verification/README.md) |
 | `make test-env-networks` | Compare protocol 30 settings, simulations and local replays with read-only Testnet and Mainnet RPC |
 | `make test-env-replay` | Require confirmed asset-contract resource comparisons on both networks |
 | `make test-integration` | SDK end-to-end tests, Docker lifecycle, contract builds and verification against disposable ledgers |
