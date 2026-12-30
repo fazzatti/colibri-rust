@@ -74,7 +74,7 @@ the port option to request a free one. See the
 
 ## Build and import
 
-From the Colibri Rust checkout, use the repository Rust toolchain, Deno 2.9.7
+From the Colibri Rust checkout, use the repository Rust toolchain, Deno 2.9.6
 and Node.js 22.11 or newer. Deno is used to build the local package and run repository checks. Consumers can run the installed server in Node without Deno.
 
 ```sh

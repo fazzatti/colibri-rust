@@ -81,7 +81,7 @@ Run `make test-env-networks` to compare protocol 30 on Testnet and Mainnet. This
 - Signed envelopes come only from closed ledger metadata. The replay reconstructs inputs locally for simple native payments and account creation. The asset-contract probe restricts itself to built-in operations with reconstructible state and compares result XDR, fees, events, XDR changes and deterministic counters. Time spent inside Core varies per machine and is excluded. No signed envelope is sent to a public endpoint.
 - `make test-env-replay` fails if either network lacks an eligible confirmed asset call in the sample. The ordinary command prints a skip in that case. The ordinary command searches up to 17 recent ledgers per network. The strict command can continue searching for an isolated asset call back to the start of the current pricing interval, which spans 64 ledgers. It reads at most two closed ledgers per request and stops once both replays succeed. If a provider is stale or the rent sample just changed, retry after further closes. For a genuine settings change, review the affected XDR entries and header, update source ledger IDs, and re-run the comparison. Do not silently replace the baseline or edit expected prices to fit.
 
-The Wasm check is independent of the native Rust suites. Install Deno 2.9.7 and Node.js 22.11 or later, then run
+The Wasm check is independent of the native Rust suites. Install Deno 2.9.6 and Node.js 22.11 or later, then run
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -213,7 +213,7 @@ Use `cargo-audit 0.23.0` and `python3 -B verification/advisories.py` for the dep
 
 The gate blocks vulnerabilities, unsound packages and yanked versions in maintained builds. It displays maintenance notices separately. For example, the baseline lockfiles include `chrono 0.4.46`, which has an [unmaintained notice](https://rustsec.org/advisories/RUSTSEC-2026-0543.html). On 2026-12-20, `cargo tree --locked --workspace --all-features --target all -i chrono` found no active dependency path in the SDK, example applications, generated consumer or verification consumers. Repeat that check in each workspace after changing dependencies.
 
-**Historical fixture limitation.** The six maintained lockfiles have no advisory exceptions. Five upstream guest contract locks reproduce exact example Wasm and retain known advisories and yanked versions. These include findings against `crypto-bigint`, `curve25519-dalek`, `heapless` and `serde_json` and yanked versions of `serde` and `pin-project-lite`. [The audit rules](advisories.py) permit only the recorded finding and version on a byte-identical upstream snapshot. New findings or changed guest locks require review. Keep these guests as reproduction fixtures. For a new contract, resolve maintained dependencies and review the resulting build separately.
+**Historical fixture limitation.** The seven maintained lockfiles include the isolated protocol host and have no advisory exceptions. Five upstream guest contract locks reproduce exact example Wasm and retain known advisories and yanked versions. These include findings against `crypto-bigint`, `curve25519-dalek`, `heapless` and `serde_json` and yanked versions of `serde` and `pin-project-lite`. [The audit rules](advisories.py) permit only the recorded finding and version on a byte-identical upstream snapshot. New findings or changed guest locks require review. Keep these guests as reproduction fixtures. For a new contract, resolve maintained dependencies and review the resulting build separately.
 
 ## SDK documentation
 

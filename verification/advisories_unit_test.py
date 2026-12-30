@@ -21,6 +21,12 @@ def report():
 
 
 class AuditTests(unittest.TestCase):
+    def test_execution_host_is_a_maintained_input(self):
+        host = "stellar-colibri-testkit/enforcing-host/Cargo.lock"
+        self.assertIn(host, advisories.ACTIVE)
+        self.assertIn(host, advisories.files())
+        self.assertFalse(advisories.guest(host, b"", {}))
+
     def test_sdk_cannot_receive_a_historical_exemption(self):
         self.assertFalse(advisories.guest("Cargo.lock", b"reference bytes", {}))
         blocked, known = advisories.review(report())

@@ -22,7 +22,7 @@ GUESTS = {
 ACTIVE = {
     "Cargo.lock", "examples/Cargo.lock", "examples/contract-bindings/consumer/Cargo.lock",
     "verification/quality/Cargo.lock", "verification/proofs/Cargo.lock",
-    "verification/consumers/Cargo.lock",
+    "verification/consumers/Cargo.lock", "stellar-colibri-testkit/enforcing-host/Cargo.lock",
 }
 EXAMPLES = ROOT / "verification/fixtures/example-fixtures.json"
 REFERENCE = "d2f0ae7d636f31e5f7431d9427924252e73d37cf"
