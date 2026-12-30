@@ -50,9 +50,26 @@
 - [Authenticate with SEP-10 or SEP-45](guides/webauth.md)
 - [Create and style an identicon](guides/identicons.md)
 
-## Test an application
+## Test on an in-memory Stellar network
 
 - [Test applications on an in-memory ledger](guides/environment.md)
+- [Create accounts and inspect ledger entries](guides/environment-accounts.md)
+- [Advance time, close ledgers and run a timer](guides/environment-time.md)
+- [Fork a ledger and isolate test cases](guides/environment-forks.md)
+- [Save and replay a checkpoint](guides/environment-snapshots.md)
+- [Admit, queue and confirm a transaction](guides/environment-submission.md)
+- [Test classic operations and rollback](guides/environment-classic.md)
+- [Choose a preset or import network settings](guides/environment-networks.md)
+- [Set prices and reproduce a surge](guides/environment-fees.md)
+- [Simulate and measure a contract call](guides/environment-contracts.md)
+- [Expire, extend and restore contract storage](guides/environment-archive.md)
+- [Connect a backend through RPC or Wasm](guides/environment-rpc.md)
+- [Recover a submission after a lost response](guides/environment-recovery.md)
+- [Page through receipts, ledgers and events](guides/environment-history.md)
+- [Compare a replay with Stellar Core](guides/environment-parity.md)
+
+## Run Quickstart and record tests
+
 - [Start, share and remove Stellar Quickstart](guides/quickstart.md)
 - [Record tests and inspect execution evidence](guides/recorder.md)
 

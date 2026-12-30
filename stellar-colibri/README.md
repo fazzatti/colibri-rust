@@ -39,9 +39,52 @@ fn main() -> Result<()> {
 
 Use decimal text for classic asset amounts. SEP-41 methods take integer units as `i128`. Use `from_decimals` and `to_decimals` with the token’s own scale.
 
+## Inspect a payment before signing
+
+A service preparing a signing request can build and examine the envelope offline. Use the source's **current** sequence from the ledger. The builder increments it, applies the timeout using the supplied clock and leaves signatures empty. This example uses disposable identities and makes no RPC call.
+
+```rust
+use stellar_colibri::{
+    Client, LocalSigner, NetworkConfig, Result,
+    transaction::{self, TransactionBuilder}, xdr::TransactionEnvelope,
+};
+
+fn main() -> Result<()> {
+    let client = Client::new(NetworkConfig::testnet())?;
+    let payer = LocalSigner::generate_random().public_key();
+    let payee = LocalSigner::generate_random().public_key();
+    let payment = client.native_xlm().transfer_operation(payee, "1.25", None)?;
+    let now = 1_800_000_000;
+    let draft = TransactionBuilder::new(payer).sequence(40)
+        .timeout(90).operation(payment).build_at(now)?;
+    assert_eq!(transaction::timeout_seconds(&draft, now), Some(90));
+    assert_eq!(transaction::total_fee(&draft), 100);
+    let TransactionEnvelope::Tx(envelope) = draft else { unreachable!() };
+    assert_eq!(envelope.tx.seq_num.0, 41);
+    assert!(envelope.signatures.is_empty());
+    Ok(())
+}
+```
+
+The fee is in stroops and is separate from the amount sent. Use the correct passphrase when [signing](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/signing.md). If a delayed request expires, refresh the account sequence and bounds and get fresh signatures. When submission has an uncertain outcome, [look up the original hash](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/environment-recovery.md) before rebuilding.
+
 ## Test payments locally
 
 With the `env` feature of `stellar-colibri-testkit`, [the in-memory environment](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/environment.md) supplies a Colibri client through `env.client()`. Its RPC transport provides ledger time to builders and submission timeouts. Other transports default to the system clock. If the application constructs its own client, use the network configuration returned by the environment's loopback server.
+
+Keep the optional environment under `[dev-dependencies]`. It includes the Soroban host for tests. Only use disposable keys with this feature. See the [host advisory and setup instructions](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/environment.md#add-a-test-dependency).
+
+```toml
+[dev-dependencies]
+stellar-colibri-testkit = { version = "1.1.0", features = ["env"] }
+```
+
+| Question to test | Walkthrough |
+| --- | --- |
+| Did the sender pay the right fee and did everyone receive the expected amount? | [Submit a batch and reconcile balances](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/payments.md#run-the-batch-and-reconcile-every-balance) |
+| Who can claim the funds at an exact deadline? | [Fork a funded balance and test the boundary](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/claims.md#test-who-can-collect-at-the-cutoff) |
+| Does a preview write to storage? | [Run a contract, then read it back](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/environment-contracts.md) |
+| Can the consumer resume after a crash? | [Test checkpoints and recovery](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/streams.md) |
 
 ## Make a payment on Testnet
 

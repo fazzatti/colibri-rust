@@ -55,6 +55,50 @@ async fn contract_login(service: &WebAuthClient, account: ContractId,
 
 Use `ContractAuth::custom` to integrate an account-specific proof. Review the authorization entry and use the supplied network passphrase and validity ledger. The resulting signature value must match the account contract’s expected ABI. The [SEP-45 example](../../examples/webauth/sep45.rs) includes a disposable test authenticator.
 
+## Decide which flow to offer before contacting a wallet
+
+Resolve the account type and the server's advertised capabilities separately. The following fixture describes a service with SEP-10 only. It parses a local document and exercises protocol selection without sending a challenge, signing a request or acquiring a token.
+
+```rust
+use stellar_colibri::{
+    Client, LocalSigner, NetworkConfig, Result, StellarToml, WebAuthClient,
+    strkey, webauth::Protocol, xdr::{ContractId, Hash}
+};
+
+fn main() -> Result<()> {
+    let key = LocalSigner::from_seed([1; 32]).public_key();
+    let document = format!(r#"
+        SIGNING_KEY = "{key}"
+        WEB_AUTH_ENDPOINT = "https://example.org/auth"
+    "#);
+    let toml = StellarToml::parse_with(&document, Some("example.org"), Default::default())?;
+    let client = Client::new(NetworkConfig::testnet())?;
+    let service = WebAuthClient::from_toml(&toml, &client)?;
+    let account = LocalSigner::from_seed([2; 32]).public_key();
+    let routed = strkey::muxed_account(&account, 42);
+    let contract = ContractId(Hash([3; 32]));
+    assert_eq!(service.protocol_for(&routed.to_string())?, Protocol::Sep10);
+    assert_eq!(service.protocol_for(&contract.to_string())?, Protocol::Sep45);
+    assert!(service.supports(Protocol::Sep10));
+    assert!(!service.supports(Protocol::Sep45));
+    assert!(service.sep45().is_err());
+    Ok(())
+}
+```
+
+The contract address is valid, but the server offers no contract authentication service. Return an unsupported-account message before prompting the wallet. If the required flow fails validation, stop. Substituting the other protocol changes what the wallet is being asked to prove.
+
+## Diagnose an integration failure
+
+| Point of failure | Check before retrying |
+| --- | --- |
+| Discovery | Confirm the origin domain, expected HTTPS service and advertised signing identity. |
+| Challenge validation | Compare the expected network, domain, account, validity window and server identity with the discovered configuration. Reject a mismatch. |
+| Wallet approval | Confirm the requested account controls the proof required by that protocol. Treat user cancellation separately from a transport error. |
+| Result handling | Deliver the token only to the intended application context. Keep challenges, signed proofs and tokens out of ordinary logs and test reports. |
+
+Use the [dedicated WebAuth examples](../../examples/webauth/README.md) for a complete application flow. A local Stellar RPC and Friendbot do not supply an anchor's discovery document, WebAuth service or account-specific wallet handler.
+
 ## Reference and examples
 
 [`stellar_colibri::webauth`](../reference/runtime/webauth.md) · [`stellar_colibri::webauth::sep10`](../reference/runtime/webauth-sep10.md) · [`stellar_colibri::webauth::sep45`](../reference/runtime/webauth-sep45.md)

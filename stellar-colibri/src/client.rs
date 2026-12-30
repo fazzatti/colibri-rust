@@ -6,6 +6,24 @@ use crate::{
 };
 
 /// Cloneable network context shared by ledger readers, signers and pipelines.
+///
+/// Construct the client once for each network and clone it for workers. Construction
+/// validates the endpoint locally. To check service availability, request the latest
+/// ledger through [Self::rpc]. A client can also come from `StellarEnv::client`
+/// in the optional testkit. Keep the injected client to preserve its local transports.
+///
+/// ```rust
+/// use stellar_colibri::{Client, NetworkConfig, Result};
+///
+/// fn main() -> Result<()> {
+///     let mut network = NetworkConfig::custom("integration sandbox");
+///     assert!(Client::new(network.clone()).is_err());
+///     network.set_rpc_url("https://rpc.example.org")?;
+///     let client = Client::new(network)?;
+///     assert_eq!(client.clone().passphrase(), "integration sandbox");
+///     Ok(())
+/// }
+/// ```
 #[derive(Clone)]
 pub struct Client {
     network: NetworkConfig,

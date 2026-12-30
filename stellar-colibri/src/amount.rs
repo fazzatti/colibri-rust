@@ -232,6 +232,23 @@ pub fn format_units(amount: &BigInt, decimals: i32, options: FormatOptions) -> R
 
 /// A nonnegative signed 64-bit Stellar asset amount, stored in stroops.
 /// This strict syntax excludes signs, whitespace and scientific notation.
+///
+/// Parse display text at a payment boundary. Use [Self::from_stroops] for an
+/// already scaled integer, such as an XDR balance. A classic amount always has
+/// seven fractional places of precision. For a contract with another scale,
+/// use [from_decimals] and check that the result fits the contract's argument.
+///
+/// ```rust
+/// use stellar_colibri::{Amount, Result, error::codes::AMNT_002};
+///
+/// fn main() -> Result<()> {
+///     let price: Amount = "2.5000001".parse()?;
+///     assert_eq!(price.stroops(), 25_000_001);
+///     assert_eq!(Amount::from_stroops(25_000_001_i64)?, price);
+///     assert!("2.50000001".parse::<Amount>().unwrap_err().is(AMNT_002));
+///     Ok(())
+/// }
+/// ```
 #[derive(Debug, Default, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Amount(i64);
 impl Amount {

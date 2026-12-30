@@ -10,7 +10,7 @@ import subprocess
 import defaults
 
 from extract import BOOK, CRATES, ROOT, leaf, parent
-from topics import GUIDES, IMPORTS, MODULES
+from topics import GUIDES, IMPORTS, MODULES, RELATED_GUIDES
 
 CODES = "stellar_colibri::error::codes"
 KIND = {"type_alias": "Type alias", "struct": "Struct", "enum": "Enum", "trait": "Trait",
@@ -235,10 +235,16 @@ def generate(api, marker=lambda key: ''):
         page = module_page(module)
         out = ["# " + module, f"[API reference](../README.md) · [{GUIDES[guide]}](../../guides/{guide}.md)"]
         if module not in CRATES:
-            out.append(text(api[module]["docs"]))
+            docs = api[module]["docs"]
+            # Modules that embed a README have their own examples in Rustdoc.
+            # Keep the summary in this index and link to the checked walkthroughs.
+            out.append(text(docs.split("\n\n")[0] if module in RELATED_GUIDES else docs))
         else:
             out.append(f"Import this crate as `{module}`. Select a module for its complete signatures. "
                        "The re-exports below are shorter paths to those same definitions.")
+        if module in RELATED_GUIDES:
+            related = [f"[{GUIDES[s]}](../../guides/{s}.md)" for s in RELATED_GUIDES[module]]
+            out.extend(["## Walkthroughs", "\n".join("- " + item for item in related)])
         if module in CLI:
             binary = CLI[module]
             out += ["## Command line", f"Run `cargo run --locked --bin {binary} -- --help` from the workspace root.",

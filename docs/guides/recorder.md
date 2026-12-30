@@ -52,6 +52,8 @@ Use `ExecutionRecorder::from_runner` inside the test process for detailed eviden
 
 ## Limit diagnostic payloads
 
+For a test that needs totals without retaining detailed payloads, select summary capture before attaching the observer. Check the effective mode so a change in defaults cannot silently increase capture.
+
 ```rust
 use stellar_colibri::Result;
 use stellar_colibri_testkit::{ExecutionRecorder, recorder::{CaptureLevel, RecorderOptions}};
@@ -63,9 +65,57 @@ fn summary_only() -> Result<ExecutionRecorder> {
     };
     ExecutionRecorder::new(options)
 }
+
+fn main() -> Result<()> {
+    let recorder = summary_only()?;
+    assert_eq!(recorder.options().capture, CaptureLevel::Summary);
+    assert!(!recorder.fragment_id().is_empty());
+    Ok(())
+}
 ```
 
 Default evidence limits are 10,000 records, nesting depth 8, 100 entries and a string length of 4,096. Capture limits constrain report size. Use a sanitizer for application-specific fields and keep raw logs private. See [recorder CLI usage](../reference/testkit/recorder-cli.md#command-line) for configuration and aggregation.
+
+## Record a real payment without Docker
+
+To see the difference between an application call and a pipeline execution, attach the observer to the exact asset handle used for the payment. Use [the optional environment dependency](environment.md#add-a-test-dependency). The recorder itself also works with a client pointed at Quickstart.
+
+```rust
+use stellar_colibri::{LocalSigner, TransactionConfig};
+use stellar_colibri_testkit::{ExecutionRecorder, env::StellarEnv,
+    recorder::{ObservationOptions, RecordKind}};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let recorder = ExecutionRecorder::default();
+    let observer = recorder.observer("tests/payments.rs");
+    let env = StellarEnv::new();
+    let payer = LocalSigner::from_seed([1; 32]);
+    let payee = LocalSigner::from_seed([2; 32]).public_key();
+    env.fund(&payer.public_key())?;
+    env.fund(&payee)?;
+
+    let mut xlm = env.client().native_xlm();
+    observer.attach(&mut xlm, &ObservationOptions::named("XLM pipeline"));
+    let tx = TransactionConfig::signed_by(&payer).timeout(60);
+    let paid = observer.capture_opaque(
+        "pay invoice", xlm.transfer(payee, "1", tx)
+    ).await?;
+    assert_eq!(paid.fee_charged, 100);
+    let report = recorder.report();
+    assert!(report.records.iter().any(|r| r.kind == RecordKind::Call));
+    assert!(report.records.iter().any(|r| r.kind == RecordKind::Execution));
+    Ok(())
+}
+```
+
+`capture_opaque` records the call without requiring serialization of its return type. The attached listener records the pipeline activity. For a machine-readable return value use `capture` with a serializable result. If you see a call but no execution, check that the application did not create a fresh, unobserved asset handle.
+
+## Interpret a report after a failure
+
+Start with the native test verdict and locate the associated case. Follow its call to the pipeline stages to see whether failure happened before signing, during submission or after confirmation. Preserve the transaction hash for reconciliation when the transport outcome is uncertain.
+
+A standalone in-memory report shows the observations your code captured. It cannot infer the final verdict of a test runner that has not finished. Use the runner integration for native verdicts and the completed aggregate for CI. Keep raw evidence private and redact secrets, signed material and provider details before sharing even a short excerpt.
 
 ## Reference and examples
 

@@ -70,6 +70,10 @@ a code { background:none; color:inherit; padding:0 }
 .example-wrap { position:relative; margin:22px 0 26px; background:#132f2a; color:#f4f6ed; border-radius:9px; padding-top:36px }
 .example-wrap button { position:absolute; right:9px; top:8px; color:#e1f4e9; font:12px var(--mono); padding:5px 10px; border-color:#5c7971 }
 .example-wrap button:hover { background:#365951 }
+.guide .example-wrap { display:flex; flex-wrap:wrap; align-items:center; padding-top:0 }
+.example-label { margin:8px 9px 0 22px; color:#a8dac7; font:12px/1.5 var(--mono) }
+.guide .example-wrap button { position:static; order:1; margin:8px 9px 0 auto }
+.guide .example-wrap pre { order:2; width:100%; min-width:0 }
 pre { padding:6px 22px 22px; margin:0; overflow:auto; tab-size:4; scrollbar-color:#698b80 transparent }
 pre code { color:inherit; font-size:14px; background:none; padding:0; line-height:1.6 }
 .kw,.kw-2,.macro { color:#ffb994 }
@@ -115,5 +119,6 @@ input { background:transparent; border:0; flex:1; min-width:0; padding:7px }
   table { table-layout:fixed }
   .api td:first-child { width:46% }
   .api table:has(th:nth-child(3)) td:first-child { width:auto }
+  .example-label { margin-left:14px }
   pre { padding:7px 14px 18px }
 }

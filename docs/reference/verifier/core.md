@@ -132,7 +132,7 @@ Byte, entry and runtime budgets. Applied both before and during streaming.
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn validate(&self) -> Result<()>`](../../../stellar-colibri-verify/src/core/limits.rs#L61) | Zero redirections and zero retained log items are meaningful. Empty resource limits must never turn into Docker's "unlimited" sentinel. |
+| [`pub fn validate(&self) -> Result<()>`](../../../stellar-colibri-verify/src/core/limits.rs#L72) | Check the source, artifact and execution resource limits. Zero values would allow an unbounded request to reach a container runtime. This lower-level check leaves the redirect and log budgets to the caller. `crate::ContractBuildVerifier` requires those fields to be positive too. Use `crate::normalize_build_verification_limits` to check the full policy. |
 
 | Trait implementation | Behavior |
 | --- | --- |

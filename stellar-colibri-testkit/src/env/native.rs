@@ -60,6 +60,8 @@ impl http::Transport for StellarEnv {
 impl StellarEnv {
     /// A normal Colibri client whose RPC and HTTP requests stay inside this environment.
     /// Its transaction builder observes ledger time. No listener or Docker process is needed.
+    /// Pass the returned client directly to the application. Its placeholder URL cannot
+    /// be used by an external HTTP client. Use [Self::serve] for a real loopback URL.
     pub fn client(&self) -> Client {
         Client::with_clients(
             network(self, IN_PROCESS),
@@ -68,7 +70,24 @@ impl StellarEnv {
         )
     }
     /// Listen on a system-assigned loopback port. Keep the returned guard alive.
-    /// Requires a Tokio runtime with I/O enabled.
+    /// Requires a Tokio runtime with I/O enabled. The returned [Server] shares this ledger.
+    /// A normal client built from [Server::network_config] uses its own system clock.
+    ///
+    /// ```rust
+    /// use stellar_colibri::Client;
+    /// use stellar_colibri_testkit::env::StellarEnv;
+    ///
+    /// #[tokio::main]
+    /// async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ///     let env = StellarEnv::new();
+    ///     let server = env.serve().await?;
+    ///     let client = Client::new(server.network_config())?;
+    ///     env.advance_ledgers(2)?;
+    ///     assert_eq!(client.rpc().latest_ledger().await?.sequence, 3);
+    ///     server.shutdown().await;
+    ///     Ok(())
+    /// }
+    /// ```
     pub async fn serve(&self) -> EnvResult<Server> {
         self.serve_on(0).await
     }
@@ -90,7 +109,9 @@ impl StellarEnv {
         })
     }
     /// Enter manual mode and close ledgers on a wall-clock interval. A zero duration is rejected.
-    /// Each tick advances simulated time by the configured number of seconds. Drop the guard to stop.
+    /// Each tick advances simulated time by [EnvConfig::close_seconds]. The first close follows
+    /// the first real-time period. Dropping the guard stops the task and keeps manual mode.
+    /// Restore [CloseMode::Auto] explicitly to close on the next admission.
     pub fn interval(&self, period: Duration) -> EnvResult<LedgerTimer> {
         require(!period.is_zero(), "zero interval")?;
         self.set_mode(CloseMode::Manual);

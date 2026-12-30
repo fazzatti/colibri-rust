@@ -77,7 +77,7 @@ Return only the byte count, suitable for binary fields excluded from detailed re
 
 Allow shared test helpers to run with or without a recorder.
 
-`pub async fn capture_if<T: Serialize, E: Display>(observer: Option<&TestObserver>, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>` · [Source](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L439)
+`pub async fn capture_if<T: Serialize, E: Display>(observer: Option<&TestObserver>, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>` · [Source](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L460)
 
 ## Enum CaptureLevel
 
@@ -279,11 +279,11 @@ Category used to group executions for profiling.
 
 ## Struct ExecutionRecorder
 
-Clone for another task or test. Records are synchronized, attribution is task-local.
+Clone for another task or test. Records are synchronized, attribution is task-local. Create an observer with `Self::observer` for the test source file. Each capture returns the wrapped result. `Self::report` takes a snapshot of records collected so far. Select the capture level before recording and inspect evidence for sensitive payloads before sharing it.
 
-`pub struct ExecutionRecorder(/* private fields */);` · [Source](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L66)
+`pub struct ExecutionRecorder(/* private fields */);` · [Source](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L87)
 
-[Default implementation](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L70) selects `ExecutionRecorder::new(RecorderOptions::default())`.
+[Default implementation](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L91) selects `ExecutionRecorder::new(RecorderOptions::default())`.
 
 | Method | Behavior |
 | --- | --- |
@@ -298,17 +298,17 @@ Clone for another task or test. Records are synchronized, attribution is task-lo
 | [`pub fn submitted(&self, tx: &TransactionEnvelope, passphrase: &str, exec: &mut ExecutionEvidence)`](../../../stellar-colibri-testkit/src/recorder/profiling.rs#L179) | Keep transaction identities and costs, never store envelope signatures. |
 | [`pub fn confirmed(&self, value: &Submission, exec: &mut ExecutionEvidence)`](../../../stellar-colibri-testkit/src/recorder/profiling.rs#L215) | Enrich an existing execution with its confirmed transaction, fees, events and ledger observations. |
 | [`pub fn failed(&self, error: &ColibriError, exec: &mut ExecutionEvidence)`](../../../stellar-colibri-testkit/src/recorder/profiling.rs#L225) | Only terminal RPC failures demonstrate on-chain failure. |
-| [`pub fn new(options: RecorderOptions) -> Result<Self>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L77) | Create an in-memory recorder after validating the capture policy. |
-| [`pub fn with_journal(options: RecorderOptions, run_id: impl Into<String>, directory: impl Into<PathBuf>) -> Result<Self>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L81) | Collect a fragment under an explicit run ID and directory. |
-| [`pub fn from_env(options: RecorderOptions) -> Result<Self>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L90) | Read runner configuration only when explicitly requested. With no runner variables this returns a memory-only recorder. |
-| [`pub fn configured(options: RecorderOptions, run_id: Option<String>, directory: Option<PathBuf>) -> Result<Self>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L99) | Select memory or file recording, requiring both directory and run ID for persistence. |
-| [`pub fn options(&self) -> &RecorderOptions`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L132) | Borrow the active capture configuration. |
-| [`pub fn fragment_id(&self) -> &str`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L136) | Unique identifier of this recorder’s journal within its parent run. |
-| [`pub fn report(&self) -> RecorderReport`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L140) | Clone the current report for inspection without ending the run. |
-| [`pub fn observer(&self, file: impl Into<String>) -> TestObserver`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L144) | Bind a new observer to a test source file. |
-| [`pub fn record_tests(&self, file: impl Into<String>) -> TestObserver`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L153) | Begin recording tests attributed to a specific file. |
-| [`pub fn diagnostic(&self, text: impl Into<String>)`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L157) | Record a nonfatal issue separately from test verdicts. |
-| [`pub fn flush(&self) -> Result<()>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L188) | Flush a batch in sequence. Failed writes remain pending for a retry. Errors are also added to the report without altering the user's result. |
+| [`pub fn new(options: RecorderOptions) -> Result<Self>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L98) | Create an in-memory recorder after validating the capture policy. |
+| [`pub fn with_journal(options: RecorderOptions, run_id: impl Into<String>, directory: impl Into<PathBuf>) -> Result<Self>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L102) | Collect a fragment under an explicit run ID and directory. |
+| [`pub fn from_env(options: RecorderOptions) -> Result<Self>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L111) | Read runner configuration only when explicitly requested. With no runner variables this returns a memory-only recorder. |
+| [`pub fn configured(options: RecorderOptions, run_id: Option<String>, directory: Option<PathBuf>) -> Result<Self>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L120) | Select memory or file recording, requiring both directory and run ID for persistence. |
+| [`pub fn options(&self) -> &RecorderOptions`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L153) | Borrow the active capture configuration. |
+| [`pub fn fragment_id(&self) -> &str`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L157) | Unique identifier of this recorder’s journal within its parent run. |
+| [`pub fn report(&self) -> RecorderReport`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L161) | Clone the current report for inspection without ending the run. |
+| [`pub fn observer(&self, file: impl Into<String>) -> TestObserver`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L165) | Bind a new observer to a test source file. |
+| [`pub fn record_tests(&self, file: impl Into<String>) -> TestObserver`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L174) | Begin recording tests attributed to a specific file. |
+| [`pub fn diagnostic(&self, text: impl Into<String>)`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L178) | Record a nonfatal issue separately from test verdicts. |
+| [`pub fn flush(&self) -> Result<()>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L209) | Flush a batch in sequence. Failed writes remain pending for a retry. Errors are also added to the report without altering the user's result. |
 
 ## Struct JournalEvent
 
@@ -749,35 +749,35 @@ Leaf-test verdicts and pipeline execution totals, counted independently.
 
 Test-file scope that attributes suites, callbacks, explicit calls and observed pipelines.
 
-`pub struct TestObserver` · [Source](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L213)
+`pub struct TestObserver` · [Source](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L234)
 
 | Public field | Behavior |
 | --- | --- |
-| [`file: String`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L215) | Test file used when reconciling this observer’s cases with runner output. |
+| [`file: String`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L236) | Test file used when reconciling this observer’s cases with runner output. |
 
 | Method | Behavior |
 | --- | --- |
 | [`pub fn attach<'a, T: Observable>(&self, target: &'a mut T, options: &ObservationOptions) -> &'a mut T`](../../../stellar-colibri-testkit/src/recorder/listener.rs#L57) | Attach once per recorder, including to public wrappers around a contract. |
 | [`pub fn listener(&self, options: &ObservationOptions) -> Arc<dyn PipelineObserver>`](../../../stellar-colibri-testkit/src/recorder/listener.rs#L67) | Construct a listener that attributes observed runs to this observer’s current scope. |
 | [`pub fn create<T: Observable, E: Display>(&self, options: &ObservationOptions, factory: impl FnOnce() -> Result<T, E>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/listener.rs#L75) | Construct, then observe the very same client instance. |
-| [`pub fn report(&self) -> RecorderReport`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L299) | Snapshot the recorder shared by this observer and its child scopes. |
-| [`pub fn flush(&self) -> Result<()>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L303) | Flush pending journal evidence for the shared recorder. |
-| [`pub fn suite(&self, name: &str) -> Self`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L328) | Create a nested observer that attributes later records to a named suite. |
-| [`pub fn skip(&self, name: &str)`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L340) | Record an explicitly skipped case without executing its body. |
-| [`pub fn log(&self, message: &str, data: &Value)`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L357) | Attach a message and sanitized application data to the active scope. |
-| [`pub async fn test<T, E: Display>(&self, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L364) | Scope one explicit test. Callback status is separate from the native runner status. |
-| [`pub async fn hook<T, E: Display>(&self, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L372) | Observe an asynchronous setup or teardown callback without changing its result. |
-| [`pub async fn capture_opaque<T, E: Display>(&self, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L393) | Record a call without serializing its return value. Useful for typed receipts with raw envelopes, signing material, or non-Serialize objects. Attached pipelines still provide their configured execution details. |
-| [`pub async fn capture<T: Serialize, E: Display>(&self, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L403) | Observe an asynchronous call and capture its serializable result according to policy. |
-| [`pub async fn capture_with<T: Serialize, E: Display>(&self, options: &ObservationOptions, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L412) | Capture a result with explicit naming and attribution metadata. |
-| [`pub fn capture_sync<T: Serialize, E: Display>(&self, name: &str, call: impl FnOnce() -> Result<T, E>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L427) | Observe a synchronous fallible call under the current task scope. |
-| [`pub fn construct<T, E: Display>(&self, options: &ObservationOptions, build: impl FnOnce() -> Result<T, E>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L452) | Observe a setup callback without serializing the constructed object. In particular, initializing accounts and credentials should never dump them. |
+| [`pub fn report(&self) -> RecorderReport`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L320) | Snapshot the recorder shared by this observer and its child scopes. |
+| [`pub fn flush(&self) -> Result<()>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L324) | Flush pending journal evidence for the shared recorder. |
+| [`pub fn suite(&self, name: &str) -> Self`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L349) | Create a nested observer that attributes later records to a named suite. |
+| [`pub fn skip(&self, name: &str)`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L361) | Record an explicitly skipped case without executing its body. |
+| [`pub fn log(&self, message: &str, data: &Value)`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L378) | Attach a message and sanitized application data to the active scope. |
+| [`pub async fn test<T, E: Display>(&self, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L385) | Scope one explicit test. Callback status is separate from the native runner status. |
+| [`pub async fn hook<T, E: Display>(&self, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L393) | Observe an asynchronous setup or teardown callback without changing its result. |
+| [`pub async fn capture_opaque<T, E: Display>(&self, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L414) | Record a call without serializing its return value. Useful for typed receipts with raw envelopes, signing material, or non-Serialize objects. Attached pipelines still provide their configured execution details. |
+| [`pub async fn capture<T: Serialize, E: Display>(&self, name: &str, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L424) | Observe an asynchronous call and capture its serializable result according to policy. |
+| [`pub async fn capture_with<T: Serialize, E: Display>(&self, options: &ObservationOptions, future: impl Future<Output = Result<T, E>>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L433) | Capture a result with explicit naming and attribution metadata. |
+| [`pub fn capture_sync<T: Serialize, E: Display>(&self, name: &str, call: impl FnOnce() -> Result<T, E>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L448) | Observe a synchronous fallible call under the current task scope. |
+| [`pub fn construct<T, E: Display>(&self, options: &ObservationOptions, build: impl FnOnce() -> Result<T, E>) -> Result<T, E>`](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L473) | Observe a setup callback without serializing the constructed object. In particular, initializing accounts and credentials should never dump them. |
 
 ## Type alias TestRecorder
 
 Test-facing name for the shared execution recorder.
 
-`pub type TestRecorder = ExecutionRecorder;` · [Source](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L68)
+`pub type TestRecorder = ExecutionRecorder;` · [Source](../../../stellar-colibri-testkit/src/recorder/runtime.rs#L89)
 
 ## Import TTO_REC_001
 

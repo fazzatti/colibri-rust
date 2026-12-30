@@ -15,14 +15,23 @@ The issuer, wallet and recipient keys used by the lessons are generated for the 
 
 ## Use an in-memory ledger
 
-[The environment lessons](environment/README.md) replay a signed payment, model congestion, measure a deployed counter and connect a backend to a loopback RPC server. The TypeScript lessons run the ledger as Wasm with a local HTTP server or directly in memory. These lessons use isolated test accounts. From `examples/`, run
+[The environment lessons](environment/README.md) need no Docker, public network or account credentials. Each Rust program creates a private ledger and checks its outcome with assertions. Run from `examples/`.
 
 ```sh
-cargo run --locked --bin env-payment
-cargo run --locked --bin env-counter
-cargo run --locked --bin env-surge
-cargo run --locked --bin env-server
+cargo run --locked --bin env-time
+cargo run --locked --bin env-fork
+cargo run --locked --bin env-snapshot
 ```
+
+| Scenario | Start with | Then try |
+| --- | --- | --- |
+| Control a ledger | [Jump ahead an hour](environment/time.rs) | [Close ledgers](environment/ledgers.rs) or [run a timer](environment/timer.rs) |
+| Share setup safely | [Fork a funded account](environment/fork.rs) | [Save to disk](environment/snapshot.rs) and [replay a payment](environment/payment.rs) |
+| Test the application | [Use loopback RPC](environment/server.rs) | [Resolve a lost response](environment/recovery.rs) or [check rollback](environment/rollback.rs) |
+| Price a transaction | [Load network settings](environment/settings.rs) | [Run a fee auction](environment/surge.rs) and [measure a counter](environment/counter.rs) |
+| Recover contract state | [Reach expiry](environment/archive.rs) | [Extend the TTL](environment/extend.rs) or [restore a footprint](environment/restore.rs) |
+
+See [all Rust commands and TypeScript lessons](environment/README.md) and [add the testkit to your project](../docs/guides/environment.md#add-a-test-dependency). The other examples below may contact Testnet unless you configure Quickstart.
 
 ## Keep transactions local
 

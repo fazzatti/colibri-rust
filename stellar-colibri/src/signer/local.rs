@@ -14,6 +14,26 @@ use std::{
 
 /// Ed25519 signer. Clones share one lifetime, target list and visibility setting.
 /// Destroying a signer invalidates its clones. Public verification still works.
+///
+/// Use a fresh throwaway key for local tests. Calling [Self::destroy] affects
+/// every handle sharing this signing key. A signed message can still be verified
+/// after destruction. Message signatures and transaction signatures use different
+/// inputs. Use [Self::sign_envelope] for a transaction.
+///
+/// ```rust
+/// use stellar_colibri::{LocalSigner, Result};
+///
+/// fn main() -> Result<()> {
+///     let signer = LocalSigner::generate_random();
+///     let worker = signer.clone();
+///     let signature = worker.sign_message(b"invoice 42")?;
+///     signer.destroy();
+///     assert!(worker.is_destroyed());
+///     assert!(worker.sign_message(b"invoice 43").is_err());
+///     assert!(worker.verify_message(b"invoice 42", signature));
+///     Ok(())
+/// }
+/// ```
 #[derive(Clone)]
 pub struct LocalSigner {
     public: AccountId,

@@ -44,8 +44,24 @@ CHAPTERS = [
         ("webauth", "Authenticate with SEP-10 or SEP-45", "runtime.webauth runtime.webauth.sep10 runtime.webauth.sep45"),
         ("identicons", "Create and style an identicon", "runtime.identicon"),
     ]),
-    ("Test an application", [
+    ("Test on an in-memory Stellar network", [
         ("environment", "Test applications on an in-memory ledger", "testkit.env"),
+        ("environment-accounts", "Create accounts and inspect ledger entries", ""),
+        ("environment-time", "Advance time, close ledgers and run a timer", ""),
+        ("environment-forks", "Fork a ledger and isolate test cases", ""),
+        ("environment-snapshots", "Save and replay a checkpoint", ""),
+        ("environment-submission", "Admit, queue and confirm a transaction", ""),
+        ("environment-classic", "Test classic operations and rollback", ""),
+        ("environment-networks", "Choose a preset or import network settings", ""),
+        ("environment-fees", "Set prices and reproduce a surge", ""),
+        ("environment-contracts", "Simulate and measure a contract call", ""),
+        ("environment-archive", "Expire, extend and restore contract storage", ""),
+        ("environment-rpc", "Connect a backend through RPC or Wasm", ""),
+        ("environment-recovery", "Recover a submission after a lost response", ""),
+        ("environment-history", "Page through receipts, ledgers and events", ""),
+        ("environment-parity", "Compare a replay with Stellar Core", ""),
+    ]),
+    ("Run Quickstart and record tests", [
         ("quickstart", "Start, share and remove Stellar Quickstart", "testkit testkit.image_tags"),
         ("recorder", "Record tests and inspect execution evidence", "testkit.recorder testkit.recorder.cli"),
     ]),
@@ -62,6 +78,11 @@ CHAPTERS = [
 ]
 
 GUIDES = {slug: title for _, group in CHAPTERS for slug, title, _ in group}
+# Keep guides without their own Rust module discoverable from the shared API.
+RELATED_GUIDES = {
+    "stellar_colibri_testkit::env": [slug for slug in GUIDES if slug.startswith("environment-")],
+    "stellar_colibri_bindgen": ["generated"],
+}
 MODULES = {}
 for _, group in CHAPTERS:
     for slug, _, paths in group:

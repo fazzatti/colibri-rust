@@ -214,6 +214,8 @@ impl Snapshot {
         Self(copy)
     }
     /// Create an independent environment. Multiple restores do not share writes.
+    /// The saved close mode and queue are preserved. For manual mode schedule a closer
+    /// before waiting for confirmations. Recreate listeners and client handles separately.
     pub fn restore(&self) -> StellarEnv {
         StellarEnv::from_state(self.0.clone())
     }
@@ -234,7 +236,18 @@ impl Snapshot {
         })
         .expect("snapshot fields")
     }
-    /// Read a version 1 snapshot. Checks for corruption, incompatible versions and invalid XDR.
+    /// Read a version 1 snapshot. Reject corrupt, incompatible or invalid ledger data.
+    /// The checksum detects accidental changes. Only read fixtures from a trusted source.
+    ///
+    /// ```rust
+    /// use stellar_colibri_testkit::env::{Snapshot, StellarEnv};
+    /// let env = StellarEnv::new();
+    /// let encoded = env.snapshot().to_json();
+    /// let saved = Snapshot::from_json(&encoded)?;
+    /// saved.restore().advance_ledgers(5)?;
+    /// assert_eq!(saved.restore().header().ledger_seq, 1);
+    /// # Ok::<(), stellar_colibri_testkit::env::EnvError>(())
+    /// ```
     pub fn from_json(json: &str) -> EnvResult<Self> {
         let file: File = serde_json::from_str(json)?;
         require(file.version == VERSION, "unsupported snapshot version")?;
@@ -244,7 +257,9 @@ impl Snapshot {
         )?;
         Ok(Self(file.state.open()?))
     }
-    /// Create a new snapshot file. Never overwrites an existing path.
+    /// Create a UTF-8 JSON snapshot file. The parent directory must exist.
+    /// An existing file or a failed write returns an I/O error. The writer never overwrites
+    /// a previous snapshot. Choose a fresh path for a retry. Contains signed transaction data.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn save(&self, path: impl AsRef<std::path::Path>) -> EnvResult<()> {
         use std::io::Write;

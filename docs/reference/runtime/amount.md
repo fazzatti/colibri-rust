@@ -18,28 +18,28 @@ Exact decimal inputs and classic Stellar amounts. `from_decimals("1.25", 7)` ret
 
 ## Struct Amount
 
-A nonnegative signed 64-bit Stellar asset amount, stored in stroops. This strict syntax excludes signs, whitespace and scientific notation.
+A nonnegative signed 64-bit Stellar asset amount, stored in stroops. This strict syntax excludes signs, whitespace and scientific notation. Parse display text at a payment boundary. Use `Self::from_stroops` for an already scaled integer, such as an XDR balance. A classic amount always has seven fractional places of precision. For a contract with another scale, use [from_decimals] and check that the result fits the contract's argument.
 
-`pub struct Amount(/* private fields */);` · [Source](../../../stellar-colibri/src/amount.rs#L236)
+`pub struct Amount(/* private fields */);` · [Source](../../../stellar-colibri/src/amount.rs#L253)
 
-[Default implementation](../../../stellar-colibri/src/amount.rs#L235).
+[Default implementation](../../../stellar-colibri/src/amount.rs#L252).
 
 | Associated item | Behavior |
 | --- | --- |
-| [`pub const ZERO: Self`](../../../stellar-colibri/src/amount.rs#L239) | The zero balance. |
-| [`pub const MAX: Self`](../../../stellar-colibri/src/amount.rs#L241) | Largest nonnegative amount representable in an XDR `i64`. |
+| [`pub const ZERO: Self`](../../../stellar-colibri/src/amount.rs#L256) | The zero balance. |
+| [`pub const MAX: Self`](../../../stellar-colibri/src/amount.rs#L258) | Largest nonnegative amount representable in an XDR `i64`. |
 
 | Method | Behavior |
 | --- | --- |
-| [`pub const fn stroops(self) -> i64`](../../../stellar-colibri/src/amount.rs#L243) | Return the exact number of units at seven decimal places. |
-| [`pub fn from_stroops(units: impl Into<i128>) -> Result<Self>`](../../../stellar-colibri/src/amount.rs#L247) | Check the raw integer is between zero and `i64::MAX`, inclusive. |
+| [`pub const fn stroops(self) -> i64`](../../../stellar-colibri/src/amount.rs#L260) | Return the exact number of units at seven decimal places. |
+| [`pub fn from_stroops(units: impl Into<i128>) -> Result<Self>`](../../../stellar-colibri/src/amount.rs#L264) | Check the raw integer is between zero and `i64::MAX`, inclusive. |
 
 | Trait implementation | Behavior |
 | --- | --- |
-| `Ord` · [`fn cmp(&self, other: &Amount) -> Ordering`](../../../stellar-colibri/src/amount.rs#L235) | Compare two values using their total ordering. |
-| `FromStr` · [`fn from_str(raw: &str) -> Result<Self>`](../../../stellar-colibri/src/amount.rs#L258) | Parse text using `str::parse` and handle the associated error. |
-| `Display` · [`fn fmt(&self, f: &mut Formatter<'_>) -> Result`](../../../stellar-colibri/src/amount.rs#L275) | Format the value with the standard Rust display formatter. |
-| `Serialize` · [`fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error>`](../../../stellar-colibri/src/amount.rs#L286) | Write the value through a Serde serializer. |
+| `Ord` · [`fn cmp(&self, other: &Amount) -> Ordering`](../../../stellar-colibri/src/amount.rs#L252) | Compare two values using their total ordering. |
+| `FromStr` · [`fn from_str(raw: &str) -> Result<Self>`](../../../stellar-colibri/src/amount.rs#L275) | Parse text using `str::parse` and handle the associated error. |
+| `Display` · [`fn fmt(&self, f: &mut Formatter<'_>) -> Result`](../../../stellar-colibri/src/amount.rs#L292) | Format the value with the standard Rust display formatter. |
+| `Serialize` · [`fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error>`](../../../stellar-colibri/src/amount.rs#L303) | Write the value through a Serde serializer. |
 
 **Conversions and other implementations**
 

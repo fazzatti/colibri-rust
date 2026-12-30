@@ -169,30 +169,30 @@ Single-active-run streamer with explicit progress, backpressure and cancellation
 
 ## Struct StartOptions
 
-Inclusive range and optional hooks. Checkpoints name completed ledgers, while `next_ledger()` names the first ledger to request on resume.
+Inclusive range and optional hooks. Checkpoints name completed ledgers, while `next_ledger()` names the first ledger to request on resume. Persist a completed sequence after the handler's effects are durable. Resume with the next ledger. With an interval of ten, checkpoints fall on multiples of ten, regardless of the first sequence in this run. Replayed records need a stable identity for deduplication.
 
-`pub struct StartOptions` · [Source](../../../stellar-colibri/src/streamer/config.rs#L189)
+`pub struct StartOptions` · [Source](../../../stellar-colibri/src/streamer/config.rs#L205)
 
-[Default implementation](../../../stellar-colibri/src/streamer/config.rs#L203).
+[Default implementation](../../../stellar-colibri/src/streamer/config.rs#L219).
 
 | Public field | Initial value | Behavior |
 | --- | --- | --- |
-| [`start_ledger: Option<u32>`](../../../stellar-colibri/src/streamer/config.rs#L191) | `None` | First ledger to process, inclusive. |
-| [`stop_ledger: Option<u32>`](../../../stellar-colibri/src/streamer/config.rs#L193) | `None` | Last ledger to process, inclusive. Omit to keep following live data. |
-| [`signal: CancellationToken`](../../../stellar-colibri/src/streamer/config.rs#L195) | `CancellationToken::new()` | External cancellation signal for this run. |
-| [`checkpoint_interval: u32`](../../../stellar-colibri/src/streamer/config.rs#L199) | `100` | Checkpoint at ledger multiples of this interval, defaulting to 100. |
-| [`on_error: Option<ErrorHandler>`](../../../stellar-colibri/src/streamer/config.rs#L201) | `None` | Optional skip decision for recoverable ledger failures. |
-| [`on_checkpoint: Option<CheckpointHandler>`](../../../stellar-colibri/src/streamer/config.rs#L197) | `None` | Optional durable progress writer. |
+| [`start_ledger: Option<u32>`](../../../stellar-colibri/src/streamer/config.rs#L207) | `None` | First ledger to process, inclusive. |
+| [`stop_ledger: Option<u32>`](../../../stellar-colibri/src/streamer/config.rs#L209) | `None` | Last ledger to process, inclusive. Omit to keep following live data. |
+| [`signal: CancellationToken`](../../../stellar-colibri/src/streamer/config.rs#L211) | `CancellationToken::new()` | External cancellation signal for this run. |
+| [`checkpoint_interval: u32`](../../../stellar-colibri/src/streamer/config.rs#L215) | `100` | Checkpoint at ledger multiples of this interval, defaulting to 100. |
+| [`on_error: Option<ErrorHandler>`](../../../stellar-colibri/src/streamer/config.rs#L217) | `None` | Optional skip decision for recoverable ledger failures. |
+| [`on_checkpoint: Option<CheckpointHandler>`](../../../stellar-colibri/src/streamer/config.rs#L213) | `None` | Optional durable progress writer. |
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn range(start: u32, stop: u32) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L217) | Consume a fixed range including both endpoints. |
-| [`pub fn from_ledger(start: u32) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L225) | Follow the stream from a specified ledger without a fixed upper bound. |
-| [`pub fn with_signal(self, signal: CancellationToken) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L233) | Attach a caller-owned cancellation token. |
-| [`pub fn on_error(self, handler: impl Fn(&ColibriError, u32) -> bool + Send + Sync + 'static) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L240) | Returning true permits a failed ledger to be skipped. Save the failure before returning. A checkpoint failure never calls this hook. |
-| [`pub fn on_checkpoint<F: Future<Output = Result<()>> + Send + 'static>(self, interval: u32, handler: impl Fn(u32) -> F + Send + Sync + 'static) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L250) | Save completed ledgers divisible by the interval. Stopping never forces an extra checkpoint. |
-| [`pub fn allows_skip(&self, error: &ColibriError, ledger: u32) -> bool`](../../../stellar-colibri/src/streamer/config.rs#L261) | Ask the configured handler about skipping a failed ledger. Checkpoint failures cannot be skipped. |
-| [`pub async fn checkpoint(&self, ledger: u32) -> Result<()>`](../../../stellar-colibri/src/streamer/config.rs#L267) | Persist a due checkpoint and return `RPC_023` with the cause on rejection. |
+| [`pub fn range(start: u32, stop: u32) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L233) | Consume a fixed range including both endpoints. |
+| [`pub fn from_ledger(start: u32) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L241) | Follow the stream from a specified ledger without a fixed upper bound. |
+| [`pub fn with_signal(self, signal: CancellationToken) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L249) | Attach a caller-owned cancellation token. |
+| [`pub fn on_error(self, handler: impl Fn(&ColibriError, u32) -> bool + Send + Sync + 'static) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L256) | Returning true permits a failed ledger to be skipped. Save the failure before returning. A checkpoint failure never calls this hook. |
+| [`pub fn on_checkpoint<F: Future<Output = Result<()>> + Send + 'static>(self, interval: u32, handler: impl Fn(u32) -> F + Send + Sync + 'static) -> Self`](../../../stellar-colibri/src/streamer/config.rs#L266) | Save completed ledgers divisible by the interval. Stopping never forces an extra checkpoint. |
+| [`pub fn allows_skip(&self, error: &ColibriError, ledger: u32) -> bool`](../../../stellar-colibri/src/streamer/config.rs#L277) | Ask the configured handler about skipping a failed ledger. Checkpoint failures cannot be skipped. |
+| [`pub async fn checkpoint(&self, ledger: u32) -> Result<()>`](../../../stellar-colibri/src/streamer/config.rs#L283) | Persist a due checkpoint and return `RPC_023` with the cause on rejection. |
 
 ## Struct StreamConfig
 

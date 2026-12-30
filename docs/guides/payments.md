@@ -33,7 +33,9 @@ fn main() -> Result<()> {
     let asset = client.native_xlm();
     let first = asset.transfer_operation(to.clone(), "1", None)?;
     let second = asset.transfer_operation(to, "2", None)?;
-    let _input = TransactionConfig::signed_by(&owner).timeout(90).operations([first, second]);
+    let input = TransactionConfig::signed_by(&owner).timeout(90).operations([first, second]);
+    assert_eq!(input.operations.len(), 2);
+    assert!(input.operations.iter().all(|op| op.source_account.is_none()));
     Ok(())
 }
 ```
@@ -74,6 +76,47 @@ fn main() -> Result<()> {
 ```
 
 The envelope uses sequence 41 and a maximum time of 1,800,000,090 Unix seconds. `build` uses the system clock. `build_with` can ask RPC for a missing sequence. Relative timeouts and absolute `time_bounds` are mutually exclusive. No relative timeout and no explicit bounds leave the maximum time unlimited. Use a finite window for a queue that may delay signing.
+
+## Run the batch and reconcile every balance
+
+Use the [in-memory test dependency](environment.md#add-a-test-dependency) to verify what happens after construction. The client below sends a batch with two recipients. Their credits are independent of the fee the source pays.
+
+```rust
+use stellar_colibri::{LocalSigner, TransactionConfig, TransactionFee};
+use stellar_colibri_testkit::env::StellarEnv;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let env = StellarEnv::new();
+    let client = env.client();
+    let source = LocalSigner::from_seed([1; 32]);
+    let alice = LocalSigner::from_seed([2; 32]).public_key();
+    let bob = LocalSigner::from_seed([3; 32]).public_key();
+    let payer = env.fund(&source.public_key())?;
+    let a = env.fund(&alice)?.balance;
+    let b = env.fund(&bob)?.balance;
+
+    let xlm = client.native_xlm();
+    let tx = TransactionConfig::signed_by(&source)
+        .timeout(60)
+        .fee(TransactionFee::Base(100))
+        .operations([
+            xlm.transfer_operation(alice.clone(), "1.25", None)?,
+            xlm.transfer_operation(bob.clone(), "0.75", None)?,
+        ]);
+    let paid = client.classic(tx).await?;
+    assert_eq!(paid.operations.len(), 2);
+    assert_eq!(paid.fee_charged, 200);
+    assert_eq!(env.balance(&alice), Some(a + 12_500_000));
+    assert_eq!(env.balance(&bob), Some(b + 7_500_000));
+    assert_eq!(env.balance(&source.public_key()), Some(payer.balance - 20_000_200));
+    Ok(())
+}
+```
+
+The batch consumes the source sequence once. A different transaction racing for that same sequence can fail. Allocate the next sequence after reconciliation or use a [channel account](plugins.md) to isolate concurrent work.
+
+For a negative case, [submit a batch with a missing second destination](environment-classic.md#check-atomic-rollback). Neither recipient gets paid. The source still pays for an included failure. For a transport timeout, [resolve the original hash](environment-recovery.md) before trying to send again. Store the hash alongside your application payment ID so a restart can resume reconciliation.
 
 ## Reference and examples
 

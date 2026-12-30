@@ -46,18 +46,29 @@ def counter(tmp, args):
     return ["--extern", "example_counter=" + str(client)]
 
 
+LABELS = {"rust": "Rust · Tested offline", "no_run": "Rust · Compile check",
+          "sh": "Shell", "toml": "TOML", "text": "Text"}
+
+
+def block_modes(page, markdown):
+    """Read the same code fences for the checker and the local book."""
+    fences = re.findall(r"^```(.*)$", markdown, flags=re.M)
+    modes = fences[::2]
+    if len(fences) % 2 or any(fences[1::2]) or set(modes) - LABELS.keys():
+        raise ValueError(f"Review code blocks in {page}")
+    return modes
+
+
 def check():
     modules = []
-    count = 0
+    count = compiled = 0
     for page in sorted((BOOK / "guides").glob("*.md")):
-        fences = re.findall(r"^```(.*)$", page.read_text(), flags=re.M)
-        modes = fences[::2]
-        if len(fences) % 2 or any(fences[1::2]) or set(modes) - {"rust", "no_run", "sh", "toml", "text"}:
-            raise ValueError(f"Review code blocks in {page}")
+        modes = block_modes(page, page.read_text())
         examples = modes.count("rust") + modes.count("no_run")
         if not examples:
             raise ValueError(f"Add a checked Rust example to {page}")
         count += examples
+        compiled += modes.count("no_run")
         modules.append(f'#[doc = include_str!({json.dumps(str(page))})]\npub mod {page.stem.replace("-", "_")} {{}}')
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / "guide.rs"
@@ -70,7 +81,8 @@ def check():
         passed = sum(map(int, re.findall(r"test result: ok\. (\d+) passed", output.stdout)))
         if passed != count:
             raise ValueError(f"Expected {count} guide examples, ran {passed}\n{output.stdout}")
-        print(f"Checked {count} Rust examples from {len(modules)} guides.")
+        print(f"Checked {count} Rust examples from {len(modules)} guides. "
+              f"Ran {count - compiled} offline and compiled {compiled} without running them.")
 
 
 if __name__ == "__main__":

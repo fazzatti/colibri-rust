@@ -41,6 +41,23 @@ pub enum Output {
     Package,
 }
 /// Names, output layout and optional origin information for one generation plan.
+///
+/// Choose [Output::Files] for a module inside an existing crate. To generate an
+/// independent library, use [Output::Package] and supply a Cargo package name.
+/// [Self::validate] checks that combination before any project or Wasm is loaded.
+///
+/// ```rust
+/// use stellar_colibri_bindgen::{GenerateBindingsOptions, Output};
+///
+/// let mut plan = GenerateBindingsOptions {
+///     client_name: "Counter".into(),
+///     output: Output::Package,
+///     ..Default::default()
+/// };
+/// assert!(plan.validate().is_err());
+/// plan.package_name = Some("counter-client".into());
+/// assert!(plan.validate().is_ok());
+/// ```
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub struct GenerateBindingsOptions {

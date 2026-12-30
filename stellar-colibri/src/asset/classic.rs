@@ -330,6 +330,26 @@ impl StellarAsset {
     }
     /// Build a payment without submitting it. A muxed destination and source
     /// retain their independent IDs in the resulting XDR.
+    ///
+    /// The display amount is converted to integer stroops. Pass `None` to inherit
+    /// the transaction source. An explicit operation source can require an extra
+    /// signature. Build operations first to include several payments in a batch.
+    /// Use [Self::transfer] when the payment should be submitted immediately.
+    ///
+    /// ```rust
+    /// use stellar_colibri::{Client, LocalSigner, NetworkConfig, Result, xdr::OperationBody};
+    ///
+    /// fn main() -> Result<()> {
+    ///     let client = Client::new(NetworkConfig::testnet())?;
+    ///     let receiver = LocalSigner::generate_random().public_key();
+    ///     let op = client.native_xlm().transfer_operation(receiver.clone(), "1.25", None)?;
+    ///     let OperationBody::Payment(payment) = op.body else { unreachable!() };
+    ///     assert_eq!(payment.amount, 12_500_000);
+    ///     assert_eq!(payment.destination, receiver.into());
+    ///     assert!(op.source_account.is_none());
+    ///     Ok(())
+    /// }
+    /// ```
     pub fn transfer_operation(
         &self,
         to: impl Into<MuxedAccount>,

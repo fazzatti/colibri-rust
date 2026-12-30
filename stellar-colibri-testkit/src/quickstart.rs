@@ -31,6 +31,26 @@ enum Tracked {
 ///
 /// Stop preserves a container, destroy removes it. A borrowed instance never
 /// removes, restarts or stops its owner's container. Call `destroy` in teardown.
+///
+/// Start with [QuickstartOptions] to inspect the services and image before
+/// creating a container. Normalizing the plan checks the configuration locally.
+/// Use `start` for an owned ledger. Arrange cleanup even if the application
+/// returns an error. For an in-process ledger, enable the `env` feature.
+///
+/// ```rust
+/// use stellar_colibri_testkit::{QuickstartOptions, QuickstartService};
+///
+/// fn main() -> Result<(), Box<dyn std::error::Error>> {
+///     use QuickstartService::{Core, Rpc};
+///     let plan = QuickstartOptions {
+///         enabled_services: vec![Core, Rpc, Rpc],
+///         ..Default::default()
+///     }.normalized()?;
+///     assert_eq!(plan.enabled_services, [Core, Rpc]);
+///     assert!(!plan.full_container_image_name().is_empty());
+///     Ok(())
+/// }
+/// ```
 pub struct StellarQuickstart {
     options: QuickstartOptions,
     docker: Arc<dyn Docker>,

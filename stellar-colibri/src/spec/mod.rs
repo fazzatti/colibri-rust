@@ -39,6 +39,32 @@ pub fn decode_section<T: ReadXdr>(bytes: &[u8], index: usize, code: ErrorCode) -
 }
 
 /// Immutable snapshot. Instances can be shared between independent clients.
+///
+/// Read the interface once with [Self::from_wasm] and keep it with the matching
+/// executable version. Names, parameter order and integer widths are part of the ABI.
+/// Here a minimal declaration lets a test check argument conversion without a ledger.
+///
+/// ```rust
+/// use serde_json::json;
+/// use stellar_colibri::{ScVal, Spec, xdr::*};
+///
+/// fn main() -> Result<(), Box<dyn std::error::Error>> {
+///     let by = ScSpecFunctionInputV0 {
+///         name: "by".try_into()?,
+///         type_: ScSpecTypeDef::U32,
+///         ..Default::default()
+///     };
+///     let spec = Spec::new([ScSpecEntry::FunctionV0(ScSpecFunctionV0 {
+///         name: "increment".try_into().map_err(|_| "Invalid function name")?,
+///         inputs: vec![by].try_into()?,
+///         ..Default::default()
+///     })]);
+///     let args = spec.encode_arguments("increment", &json!({"by": 4}))?;
+///     assert_eq!(args, [ScVal::U32(4)]);
+///     assert!(spec.validate_arguments("increment", &[ScVal::I32(4)]).is_err());
+///     Ok(())
+/// }
+/// ```
 #[derive(Debug, Clone, Eq, PartialEq, Default)]
 pub struct Spec(Arc<[ScSpecEntry]>);
 impl Spec {

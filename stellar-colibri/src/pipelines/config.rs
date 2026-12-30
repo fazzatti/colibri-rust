@@ -1,6 +1,28 @@
 use super::*;
 /// All transaction decisions stay explicit. The default transaction fee is
 /// charged per operation. The source sequence is looked up unless supplied.
+///
+/// [Self::signed_by] uses the supplied signer for the source. Use [Self::new]
+/// and [Self::with_signers] when the source and signing providers differ.
+/// [Self::operations] prepares a batch locally. Submitting through `Client::classic`
+/// attempts the operations in order and can charge a fee even on included failure.
+///
+/// ```rust
+/// use stellar_colibri::{Client, LocalSigner, NetworkConfig, Result, TransactionConfig};
+///
+/// fn main() -> Result<()> {
+///     let client = Client::new(NetworkConfig::testnet())?;
+///     let source = LocalSigner::generate_random();
+///     let recipient = LocalSigner::generate_random().public_key();
+///     let xlm = client.native_xlm();
+///     let first = xlm.transfer_operation(recipient.clone(), "1", None)?;
+///     let second = xlm.transfer_operation(recipient, "0.25", None)?;
+///     let batch = TransactionConfig::signed_by(&source).timeout(60).operations([first, second]);
+///     assert_eq!(batch.operations.len(), 2);
+///     assert_eq!(batch.config.sequence, None);
+///     Ok(())
+/// }
+/// ```
 #[derive(Clone)]
 pub struct TransactionConfig {
     /// Source account for both sequence and fees before plugins run.

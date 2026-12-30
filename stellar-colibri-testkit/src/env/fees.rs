@@ -43,6 +43,19 @@ impl StellarEnv {
         }
     }
     /// Atomically update the inclusion price and Soroban rates, retaining all resource limits.
+    /// Start with [Self::fees] to preserve unrelated prices. Invalid schedules leave the
+    /// previous configuration intact. Simulate again before signing under the new rates.
+    ///
+    /// ```rust
+    /// use stellar_colibri_testkit::env::StellarEnv;
+    /// let env = StellarEnv::new();
+    /// let mut rates = env.fees();
+    /// rates.base = 250;
+    /// rates.instructions *= 2;
+    /// env.set_fees(&rates)?;
+    /// assert_eq!(env.fees(), rates);
+    /// # Ok::<(), stellar_colibri_testkit::env::EnvError>(())
+    /// ```
     pub fn set_fees(&self, rates: &FeeSchedule) -> EnvResult<()> {
         let mut s = self.state();
         let mut book = s.book.clone();

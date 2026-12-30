@@ -48,6 +48,53 @@ fn main() -> Result<()> {
 
 The custom settings above demonstrate URL validation only. For a managed container use its [reported configuration](quickstart.md). Changing a URL does not change the passphrase used to sign.
 
+## Replace a provider while keeping the signing domain
+
+A provider URL determines where a request goes. A passphrase determines the network ID used in signatures. If an operator changes the provider, preserve the network identity and confirm that the new endpoint reports the intended passphrase before sending.
+
+```rust
+use stellar_colibri::{NetworkConfig, network::Endpoints};
+
+fn main() {
+    let testnet = NetworkConfig::testnet();
+    let alternate = testnet.clone().with_endpoints(Endpoints {
+        rpc_url: Some("https://rpc.example.org/stellar".into()),
+        ..Default::default()
+    });
+    assert_eq!(testnet.network_id(), alternate.network_id());
+    assert_eq!(testnet.friendbot_url(), alternate.friendbot_url());
+    assert_ne!(testnet.rpc_url(), alternate.rpc_url());
+    assert_ne!(alternate.network_id(), NetworkConfig::mainnet().network_id());
+}
+```
+
+The example URL is illustrative. No request is made. Keep HTTPS for remote providers. Do not print private provider URLs containing access tokens. Use the ordinary RPC for recent state and an archive endpoint with the necessary retention when resuming older history.
+
+## Verify the configuration a backend receives
+
+This check needs [the testkit's `env` feature](environment.md#add-a-test-dependency). The same comparison works against your configured service. It opens a temporary loopback listener, obtains the normal client configuration, then checks the advertised signing domain before creating an account.
+
+```rust
+use stellar_colibri::{Client, LocalSigner};
+use stellar_colibri_testkit::env::StellarEnv;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let env = StellarEnv::new();
+    let server = env.serve().await?;
+    let client = Client::new(server.network_config())?;
+    let advertised = client.rpc().network().await?;
+    assert_eq!(advertised.passphrase, client.network().passphrase());
+    let account = LocalSigner::generate_random().public_key();
+    client.fund(&account).await?;
+    assert_eq!(env.balance(&account), Some(env.config().funding));
+    server.shutdown().await;
+    Ok(())
+}
+```
+
+Stop before signing on a passphrase mismatch. A missing Friendbot URL is expected on Mainnet. Never use test seeds there. For a local connection failure check the server guard and loopback port. For a Testnet funding timeout, look up the account first and avoid creating another identity until you know which account was funded.
+
 ## Reference and examples
 
 [`stellar_colibri::client`](../reference/runtime/client.md) · [`stellar_colibri::network`](../reference/runtime/network.md) · [`stellar_colibri::friendbot`](../reference/runtime/friendbot.md)
