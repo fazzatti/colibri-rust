@@ -49,7 +49,7 @@ Inputs for the final Soroban assembly. Start from the original transaction, pres
 
 Validate fees and operations, optionally fetch the source sequence and build the envelope.
 
-`pub async fn build_transaction(input: &TransactionBuilder, rpc: Option<&RpcClient>) -> Result<TransactionEnvelope>` · [Source](../../../stellar-colibri/src/transaction/build.rs#L263)
+`pub async fn build_transaction(input: &TransactionBuilder, rpc: Option<&RpcClient>) -> Result<TransactionEnvelope>` · [Source](../../../stellar-colibri/src/transaction/build.rs#L287)
 
 ## Struct FailedResources
 
@@ -262,37 +262,37 @@ Total bid in stroops, taken from the outer fee payer on a fee bump.
 
 ## Struct TransactionBuilder
 
-A reusable transaction description. No implicit RPC requests are made when the caller supplies the source account's current sequence.
+A reusable transaction description. No implicit RPC requests are made when the caller supplies the source account's current sequence. Use `Self::build_at` with a fixed Unix second for deterministic time bounds. The source sequence you supply is the value currently stored in the account. Building increments it exactly once. Reusing the builder does not reserve the next sequence for a second transaction.
 
-`pub struct TransactionBuilder` · [Source](../../../stellar-colibri/src/transaction/build.rs#L85)
+`pub struct TransactionBuilder` · [Source](../../../stellar-colibri/src/transaction/build.rs#L109)
 
 | Public field | Behavior |
 | --- | --- |
-| [`source: MuxedAccount`](../../../stellar-colibri/src/transaction/build.rs#L87) | Transaction source, retaining a muxed ID if supplied. |
-| [`sequence: Option<i64>`](../../../stellar-colibri/src/transaction/build.rs#L89) | Current account sequence. The builder increments it exactly once. |
-| [`fee: TransactionFee`](../../../stellar-colibri/src/transaction/build.rs#L93) | Inclusion or total fee policy, in stroops. |
-| [`memo: Memo`](../../../stellar-colibri/src/transaction/build.rs#L95) | Memo included in the signed payload. |
-| [`operations: Vec<Operation>`](../../../stellar-colibri/src/transaction/build.rs#L91) | Operations in execution order. |
-| [`preconditions: TransactionPreconditions`](../../../stellar-colibri/src/transaction/build.rs#L97) | Sequence, time, ledger and signer constraints. |
-| [`soroban_data: Option<SorobanTransactionData>`](../../../stellar-colibri/src/transaction/build.rs#L99) | Optional extension containing the contract footprint and resource budget. |
+| [`source: MuxedAccount`](../../../stellar-colibri/src/transaction/build.rs#L111) | Transaction source, retaining a muxed ID if supplied. |
+| [`sequence: Option<i64>`](../../../stellar-colibri/src/transaction/build.rs#L113) | Current account sequence. The builder increments it exactly once. |
+| [`fee: TransactionFee`](../../../stellar-colibri/src/transaction/build.rs#L117) | Inclusion or total fee policy, in stroops. |
+| [`memo: Memo`](../../../stellar-colibri/src/transaction/build.rs#L119) | Memo included in the signed payload. |
+| [`operations: Vec<Operation>`](../../../stellar-colibri/src/transaction/build.rs#L115) | Operations in execution order. |
+| [`preconditions: TransactionPreconditions`](../../../stellar-colibri/src/transaction/build.rs#L121) | Sequence, time, ledger and signer constraints. |
+| [`soroban_data: Option<SorobanTransactionData>`](../../../stellar-colibri/src/transaction/build.rs#L123) | Optional extension containing the contract footprint and resource budget. |
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn new(source: impl Into<MuxedAccount>) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L103) | Start an empty transaction for the supplied account. |
-| [`pub fn from_address(address: &str) -> Result<Self>`](../../../stellar-colibri/src/transaction/build.rs#L115) | Parse a G or M source and start an empty transaction. |
-| [`pub fn sequence(self, current: i64) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L125) | Supply the account’s current sequence to skip the ledger read. |
-| [`pub fn sequence_text(self, current: &str) -> Result<Self>`](../../../stellar-colibri/src/transaction/build.rs#L130) | Parse the current sequence as a signed 64-bit integer. |
-| [`pub fn fee(self, fee: TransactionFee) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L137) | Select a base, inclusion or total bid. |
-| [`pub fn memo(self, memo: Memo) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L142) | Replace the envelope memo. |
-| [`pub fn operation(self, op: Operation) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L147) | Append one operation, retaining its explicit source. |
-| [`pub fn operations(self, ops: impl IntoIterator<Item = Operation>) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L152) | Append operations in iteration order. |
-| [`pub fn timeout(self, seconds: u64) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L157) | Set a relative validity window in seconds. Zero removes the upper time limit. |
-| [`pub fn preconditions(self, cond: TransactionPreconditions) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L162) | Replace the entire validity policy, including any previously set timeout. |
-| [`pub fn soroban_data(self, data: SorobanTransactionData) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L167) | Attach decoded Soroban transaction data. |
-| [`pub fn soroban_xdr(self, data: &str) -> Result<Self>`](../../../stellar-colibri/src/transaction/build.rs#L172) | Decode and attach a base64 Soroban transaction extension. |
-| [`pub fn build_at(&self, now: u64) -> Result<TransactionEnvelope>`](../../../stellar-colibri/src/transaction/build.rs#L247) | Build without RPC. Supply a fixed timestamp for deterministic signing. |
-| [`pub fn build(&self) -> Result<TransactionEnvelope>`](../../../stellar-colibri/src/transaction/build.rs#L252) | Build offline using the current clock. The current account sequence must be set. |
-| [`pub async fn build_with(&self, rpc: &RpcClient) -> Result<TransactionEnvelope>`](../../../stellar-colibri/src/transaction/build.rs#L256) | Build the unsigned envelope, loading the sequence through RPC only if needed. |
+| [`pub fn new(source: impl Into<MuxedAccount>) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L127) | Start an empty transaction for the supplied account. |
+| [`pub fn from_address(address: &str) -> Result<Self>`](../../../stellar-colibri/src/transaction/build.rs#L139) | Parse a G or M source and start an empty transaction. |
+| [`pub fn sequence(self, current: i64) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L149) | Supply the account’s current sequence to skip the ledger read. |
+| [`pub fn sequence_text(self, current: &str) -> Result<Self>`](../../../stellar-colibri/src/transaction/build.rs#L154) | Parse the current sequence as a signed 64-bit integer. |
+| [`pub fn fee(self, fee: TransactionFee) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L161) | Select a base, inclusion or total bid. |
+| [`pub fn memo(self, memo: Memo) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L166) | Replace the envelope memo. |
+| [`pub fn operation(self, op: Operation) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L171) | Append one operation, retaining its explicit source. |
+| [`pub fn operations(self, ops: impl IntoIterator<Item = Operation>) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L176) | Append operations in iteration order. |
+| [`pub fn timeout(self, seconds: u64) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L181) | Set a relative validity window in seconds. Zero removes the upper time limit. |
+| [`pub fn preconditions(self, cond: TransactionPreconditions) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L186) | Replace the entire validity policy, including any previously set timeout. |
+| [`pub fn soroban_data(self, data: SorobanTransactionData) -> Self`](../../../stellar-colibri/src/transaction/build.rs#L191) | Attach decoded Soroban transaction data. |
+| [`pub fn soroban_xdr(self, data: &str) -> Result<Self>`](../../../stellar-colibri/src/transaction/build.rs#L196) | Decode and attach a base64 Soroban transaction extension. |
+| [`pub fn build_at(&self, now: u64) -> Result<TransactionEnvelope>`](../../../stellar-colibri/src/transaction/build.rs#L271) | Build without RPC. Supply a fixed timestamp for deterministic signing. |
+| [`pub fn build(&self) -> Result<TransactionEnvelope>`](../../../stellar-colibri/src/transaction/build.rs#L276) | Build offline using the current clock. The current account sequence must be set. |
+| [`pub async fn build_with(&self, rpc: &RpcClient) -> Result<TransactionEnvelope>`](../../../stellar-colibri/src/transaction/build.rs#L280) | Build the unsigned envelope, loading the sequence through RPC only if needed. |
 
 ## Import TransactionEnvelope
 

@@ -1,5 +1,9 @@
 //! [`StellarQuickstart`] · [`QuickstartOptions`] · [`ExecutionRecorder`] · [`TestObserver`] · [`recorder::cli`]
 //!
+#![cfg_attr(
+    feature = "env",
+    doc = "Test a backend in memory with [env::StellarEnv]. See [mod@env] for setup and runnable examples.\n"
+)]
 #![doc = include_str!("../README.md")]
 #![deny(missing_docs)]
 

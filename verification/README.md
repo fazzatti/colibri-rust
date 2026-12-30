@@ -228,18 +228,20 @@ After a dependency change, inspect each affected workspace with `cargo tree --lo
 
 ## SDK documentation
 
-Open the [guide](../docs/README.md) or [API reference](../docs/reference/README.md) directly in Markdown. For native Rust documentation use `cargo doc --locked --workspace --no-deps --open`.
+Open the [guide](../docs/README.md) or [API reference](../docs/reference/README.md) directly in Markdown. For native Rust documentation use `make docs`. This enables all workspace features, including the optional Testkit environment.
 
 The book checker uses Python 3.9+, the workspace toolchain and the `nightly-2026-08-21` rustdoc JSON toolchain. Install it once with `rustup toolchain install nightly-2026-08-21 --profile minimal`. It looks for the local quality toolchain first, then the normal rustup installation. Run these commands at the repository root with those tools provisioned.
 
 ```sh
 make check-docs
 make test-docs
+make check-examples
 ```
 
-Open `target/guide/index.html` directly. Search accepts a guide phrase, symbol, module path or error code. Press `/` to open it, use the arrow keys to move and press Enter to follow a result. If the browser blocks clipboard access, the copy button selects the code for manual copying. The generated site uses relative links to source and examples in the checkout. It needs no server.
+Open `target/guide/index.html` directly. Search accepts a guide phrase, section heading, symbol, module path or error code. For example, search for `Advance just the clock` to jump to the time-only example. Press `/` to open it, use the arrow keys to move and press Enter to follow a result. If the browser blocks clipboard access, the copy button selects the code for manual copying. The generated site uses relative links to source and examples in the checkout. It needs no server.
 
-- Edit task guides in `docs/guides` and the landing page in `docs/README.md`. Keep an example in each guide. Mark offline examples `rust` and service-dependent ones `no_run`. The checker runs the former and type-checks the latter. It generates a fresh counter package in a temporary directory for the consumer example.
+- Edit task guides in `docs/guides` and the landing page in `docs/README.md`. Show a complete program with an expected result. Mark offline programs `rust` and caller-supplied helpers or service examples `no_run`. The checker runs the former and type-checks the latter. The local book uses the same fences to label each block. It generates a fresh counter package in a temporary directory for the consumer example.
 - Edit API descriptions in the Rust source. The generator combines public paths from rustdoc JSON with stable declarations. It keeps aliases, specialized methods, same-name fields, variant payloads and source locations. Update `verification/book/topics.py` for navigation or external imports and `recovery.py` for new error contexts.
 - Run `python3 -B verification/book/build.py --write --html` to refresh `docs/SUMMARY.md` and `docs/reference` after a deliberate change. Review the Markdown diff. Without `--write` the checker fails on stale output. A new public API still requires review of the [public Rust path snapshot](book/public-paths.txt).
-- Use `python3 -B verification/book/snippets.py` for a fast check of just the task guide examples. The package READMEs have their own Cargo doctests.
+- Use `python3 -B verification/book/snippets.py` for a fast check of just the task guide examples. The package READMEs have their own Cargo doctests. Check `cargo test --locked -p stellar-colibri-testkit --doc` as well to catch accidental dependencies on `env` in the default build.
+- For a focused Testkit example, use [the environment index](../examples/environment/README.md). Keep the program in `examples/environment`, register a named binary in its `Cargo.toml` and list the lesson and expected result in the README. Update `verification/examples.json` and the matching inventory checks in `verification/examples.py` and `verification/examples_unit_test.py`. Run `make check-examples` to exercise the offline set.

@@ -8,7 +8,7 @@ Import this crate as `stellar_colibri_testkit`. Select a module for its complete
 
 | Module | Purpose |
 | --- | --- |
-| [`env`](env.md) | [StellarEnv] · [EnvConfig] · [Snapshot] · [Receipt] · [WebEnv] # Stellar Colibri environment |
+| [`env`](env.md) | In-memory Stellar ledger for testing client applications, transaction submission and Soroban execution. |
 | [`image_tags`](image-tags.md) | Common moving image tags. Arbitrary pinned tags also work. |
 | [`recorder`](recorder.md) | Structured observations of Rust tests and Colibri pipelines. |
 
@@ -40,11 +40,11 @@ Import this crate as `stellar_colibri_testkit`. Select a module for its complete
 
 Write labeled Quickstart progress to standard error.
 
-`pub struct ConsoleLogger;` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L133)
+`pub struct ConsoleLogger;` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L137)
 
 **Conversions and other implementations**
 
-- [`impl Logger for ConsoleLogger`](../../../stellar-colibri-testkit/src/lib.rs#L135)
+- [`impl Logger for ConsoleLogger`](../../../stellar-colibri-testkit/src/lib.rs#L139)
 
 ## Struct ContainerConfig
 
@@ -170,39 +170,39 @@ Stateful decoder for partial Docker multiplexed frames and plain log streams.
 
 Receives lifecycle messages after threshold filtering.
 
-`pub trait Logger: Send + Sync` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L127)
+`pub trait Logger: Send + Sync` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L131)
 
 | Method | Behavior |
 | --- | --- |
-| [`fn log(&self, level: LogLevel, text: &str)`](../../../stellar-colibri-testkit/src/lib.rs#L129) | Deliver a lifecycle message at the specified severity. |
+| [`fn log(&self, level: LogLevel, text: &str)`](../../../stellar-colibri-testkit/src/lib.rs#L133) | Deliver a lifecycle message at the specified severity. |
 
 **Available implementations**
 
-- [`impl Logger for ConsoleLogger`](../../../stellar-colibri-testkit/src/lib.rs#L135)
+- [`impl Logger for ConsoleLogger`](../../../stellar-colibri-testkit/src/lib.rs#L139)
 
 ## Enum LogLevel
 
 Log thresholds with the same numeric order as the TypeScript testkit.
 
-`#[repr(u8)] pub enum LogLevel` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L85)
+`#[repr(u8)] pub enum LogLevel` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L89)
 
 | Variant and payload | Behavior |
 | --- | --- |
-| [`Trace = 0`](../../../stellar-colibri-testkit/src/lib.rs#L87) | Most detailed lifecycle trace. |
-| [`Debug = 1`](../../../stellar-colibri-testkit/src/lib.rs#L89) | Diagnostic messages and more urgent events. |
-| [`Info = 2`](../../../stellar-colibri-testkit/src/lib.rs#L91) | Normal progress, including image pulls and readiness. |
-| [`Warn = 3`](../../../stellar-colibri-testkit/src/lib.rs#L93) | Recoverable issues and warnings. |
-| [`Error = 4`](../../../stellar-colibri-testkit/src/lib.rs#L95) | Failures only. |
-| [`Silent = 5`](../../../stellar-colibri-testkit/src/lib.rs#L97) | Suppress normal lifecycle output. |
+| [`Trace = 0`](../../../stellar-colibri-testkit/src/lib.rs#L91) | Most detailed lifecycle trace. |
+| [`Debug = 1`](../../../stellar-colibri-testkit/src/lib.rs#L93) | Diagnostic messages and more urgent events. |
+| [`Info = 2`](../../../stellar-colibri-testkit/src/lib.rs#L95) | Normal progress, including image pulls and readiness. |
+| [`Warn = 3`](../../../stellar-colibri-testkit/src/lib.rs#L97) | Recoverable issues and warnings. |
+| [`Error = 4`](../../../stellar-colibri-testkit/src/lib.rs#L99) | Failures only. |
+| [`Silent = 5`](../../../stellar-colibri-testkit/src/lib.rs#L101) | Suppress normal lifecycle output. |
 
 | Trait implementation | Behavior |
 | --- | --- |
-| `Ord` · [`fn cmp(&self, other: &LogLevel) -> Ordering`](../../../stellar-colibri-testkit/src/lib.rs#L83) | Compare two values using their total ordering. |
+| `Ord` · [`fn cmp(&self, other: &LogLevel) -> Ordering`](../../../stellar-colibri-testkit/src/lib.rs#L87) | Compare two values using their total ordering. |
 
 **Conversions and other implementations**
 
-- [`impl From<&str> for LogLevel`](../../../stellar-colibri-testkit/src/lib.rs#L113)
-- [`impl From<u8> for LogLevel`](../../../stellar-colibri-testkit/src/lib.rs#L100)
+- [`impl From<&str> for LogLevel`](../../../stellar-colibri-testkit/src/lib.rs#L117)
+- [`impl From<u8> for LogLevel`](../../../stellar-colibri-testkit/src/lib.rs#L104)
 
 ## Struct ManagedContainer
 
@@ -266,55 +266,55 @@ The network served by Quickstart. Local is the isolated standalone ledger.
 
 Stable Quickstart diagnostics, ordered by error code.
 
-`pub const QUICKSTART_ERRORS: [ErrorCode; 5];` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L27)
+`pub const QUICKSTART_ERRORS: [ErrorCode; 5];` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L31)
 
 ## Enum QuickstartError
 
 A failure at a specific Quickstart boundary.
 
-`pub enum QuickstartError` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L47)
+`pub enum QuickstartError` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L51)
 
 | Variant and payload | Behavior |
 | --- | --- |
-| [`InvalidConfiguration(String)`](../../../stellar-colibri-testkit/src/lib.rs#L50) | An option or combination is invalid. |
-| [`DockerConfiguration(String)`](../../../stellar-colibri-testkit/src/lib.rs#L53) | The Docker endpoint could not be determined. |
-| [`Container(String)`](../../../stellar-colibri-testkit/src/lib.rs#L56) | Container state, port mapping, or a Docker operation failed. |
-| [`Image(String)`](../../../stellar-colibri-testkit/src/lib.rs#L59) | Pulling a requested image failed. |
-| [`Readiness(String)`](../../../stellar-colibri-testkit/src/lib.rs#L62) | The required Stellar services did not become ready. |
+| [`InvalidConfiguration(String)`](../../../stellar-colibri-testkit/src/lib.rs#L54) | An option or combination is invalid. |
+| [`DockerConfiguration(String)`](../../../stellar-colibri-testkit/src/lib.rs#L57) | The Docker endpoint could not be determined. |
+| [`Container(String)`](../../../stellar-colibri-testkit/src/lib.rs#L60) | Container state, port mapping, or a Docker operation failed. |
+| [`Image(String)`](../../../stellar-colibri-testkit/src/lib.rs#L63) | Pulling a requested image failed. |
+| [`Readiness(String)`](../../../stellar-colibri-testkit/src/lib.rs#L66) | The required Stellar services did not become ready. |
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn code(&self) -> &'static str`](../../../stellar-colibri-testkit/src/lib.rs#L68) | Stable code shared with Colibri's test tooling. |
-| [`pub fn message(&self) -> &str`](../../../stellar-colibri-testkit/src/lib.rs#L143) | The human-readable message without the code prefix used by `Display`. |
-| [`pub fn report(&self, data: Value, cause: Option<&dyn Error>) -> ErrorInfo`](../../../stellar-colibri-testkit/src/lib.rs#L157) | Build a portable problem report for tools and CI. The caller can fill in `details` and `diagnostic` with application guidance before serialization. Foreign errors contribute only their display message. Rust stack traces may contain private filesystem paths and are never captured implicitly. |
-| [`pub fn diagnostic(&self, data: Value, cause: Option<&dyn Error>) -> Value`](../../../stellar-colibri-testkit/src/lib.rs#L176) | Serialize additional diagnostic fields without losing the stable error identity. |
+| [`pub fn code(&self) -> &'static str`](../../../stellar-colibri-testkit/src/lib.rs#L72) | Stable code shared with Colibri's test tooling. |
+| [`pub fn message(&self) -> &str`](../../../stellar-colibri-testkit/src/lib.rs#L147) | The human-readable message without the code prefix used by `Display`. |
+| [`pub fn report(&self, data: Value, cause: Option<&dyn Error>) -> ErrorInfo`](../../../stellar-colibri-testkit/src/lib.rs#L161) | Build a portable problem report for tools and CI. The caller can fill in `details` and `diagnostic` with application guidance before serialization. Foreign errors contribute only their display message. Rust stack traces may contain private filesystem paths and are never captured implicitly. |
+| [`pub fn diagnostic(&self, data: Value, cause: Option<&dyn Error>) -> Value`](../../../stellar-colibri-testkit/src/lib.rs#L180) | Serialize additional diagnostic fields without losing the stable error identity. |
 
 | Trait implementation | Behavior |
 | --- | --- |
-| `Display` · [`fn fmt(&self, f: &mut Formatter<'_>) -> Result`](../../../stellar-colibri-testkit/src/lib.rs#L46) | Format the value with the standard Rust display formatter. |
-| `Serialize` · [`fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error>`](../../../stellar-colibri-testkit/src/lib.rs#L187) | Write the value through a Serde serializer. |
+| `Display` · [`fn fmt(&self, f: &mut Formatter<'_>) -> Result`](../../../stellar-colibri-testkit/src/lib.rs#L50) | Format the value with the standard Rust display formatter. |
+| `Serialize` · [`fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error>`](../../../stellar-colibri-testkit/src/lib.rs#L191) | Write the value through a Serde serializer. |
 
 **Conversions and other implementations**
 
-- [`impl Error for QuickstartError`](../../../stellar-colibri-testkit/src/lib.rs#L46)
+- [`impl Error for QuickstartError`](../../../stellar-colibri-testkit/src/lib.rs#L50)
 - [`impl From<ColibriError> for QuickstartError`](../../../stellar-colibri-testkit/src/readiness.rs#L11)
 
 ## Trait QuickstartNetwork
 
 Read-only discovery for tests that borrow a network from their harness. A fixture can implement this trait independently of the Docker transport.
 
-`pub trait QuickstartNetwork: Send + Sync` · [Source](../../../stellar-colibri-testkit/src/quickstart.rs#L449)
+`pub trait QuickstartNetwork: Send + Sync` · [Source](../../../stellar-colibri-testkit/src/quickstart.rs#L469)
 
 | Method | Behavior |
 | --- | --- |
-| [`fn get_container(&self) -> QuickstartResult<&str>`](../../../stellar-colibri-testkit/src/quickstart.rs#L451) | Require the ID of the currently attached container. |
-| [`async fn get_container_ip_address(&self) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L453) | Discover the internal IP reported by the daemon. |
-| [`async fn get_network_details(&self) -> QuickstartResult<NetworkDetails>`](../../../stellar-colibri-testkit/src/quickstart.rs#L455) | Resolve the active service endpoints and signing identity. |
-| [`async fn get_network_configuration(&self) -> QuickstartResult<NetworkDetails>`](../../../stellar-colibri-testkit/src/quickstart.rs#L457) | Get the configuration a test should pass to its network client. |
+| [`fn get_container(&self) -> QuickstartResult<&str>`](../../../stellar-colibri-testkit/src/quickstart.rs#L471) | Require the ID of the currently attached container. |
+| [`async fn get_container_ip_address(&self) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L473) | Discover the internal IP reported by the daemon. |
+| [`async fn get_network_details(&self) -> QuickstartResult<NetworkDetails>`](../../../stellar-colibri-testkit/src/quickstart.rs#L475) | Resolve the active service endpoints and signing identity. |
+| [`async fn get_network_configuration(&self) -> QuickstartResult<NetworkDetails>`](../../../stellar-colibri-testkit/src/quickstart.rs#L477) | Get the configuration a test should pass to its network client. |
 
 **Available implementations**
 
-- [`impl QuickstartNetwork for StellarQuickstart`](../../../stellar-colibri-testkit/src/quickstart.rs#L463)
+- [`impl QuickstartNetwork for StellarQuickstart`](../../../stellar-colibri-testkit/src/quickstart.rs#L483)
 
 ## Struct QuickstartOptions
 
@@ -352,7 +352,7 @@ Select a Docker daemon, image and services before the first request.
 
 Result of a Quickstart operation.
 
-`pub type QuickstartResult<T> = Result<T, QuickstartError>;` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L80)
+`pub type QuickstartResult<T> = Result<T, QuickstartError>;` · [Source](../../../stellar-colibri-testkit/src/lib.rs#L84)
 
 ## Enum QuickstartService
 
@@ -392,38 +392,38 @@ Resource profile for a local standalone network.
 
 ## Struct StellarQuickstart
 
-Manages the lifetime of one named Docker Quickstart instance. Stop preserves a container, destroy removes it. A borrowed instance never removes, restarts or stops its owner's container. Call `destroy` in teardown.
+Manages the lifetime of one named Docker Quickstart instance. Stop preserves a container, destroy removes it. A borrowed instance never removes, restarts or stops its owner's container. Call `destroy` in teardown. Start with [QuickstartOptions] to inspect the services and image before creating a container. Normalizing the plan checks the configuration locally. Use `start` for an owned ledger. Arrange cleanup even if the application returns an error. For an in-process ledger, enable the `env` feature.
 
-`pub struct StellarQuickstart` · [Source](../../../stellar-colibri-testkit/src/quickstart.rs#L34)
+`pub struct StellarQuickstart` · [Source](../../../stellar-colibri-testkit/src/quickstart.rs#L54)
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn new() -> QuickstartResult<Self>`](../../../stellar-colibri-testkit/src/quickstart.rs#L45) | Use the local standalone profile with Core, Horizon and RPC. |
-| [`pub fn with_options(options: QuickstartOptions) -> QuickstartResult<Self>`](../../../stellar-colibri-testkit/src/quickstart.rs#L50) | Normalize options and select the Docker CLI adapter without starting a container. |
-| [`pub fn with_docker(options: QuickstartOptions, docker: Arc<dyn Docker>) -> QuickstartResult<Self>`](../../../stellar-colibri-testkit/src/quickstart.rs#L56) | Use a caller-owned daemon adapter. |
-| [`pub fn with_readiness_http(self, http: HttpClient) -> Self`](../../../stellar-colibri-testkit/src/quickstart.rs#L75) | Inject the transport used for HTTP readiness checks. |
-| [`pub fn with_logger(self, logger: impl Logger + 'static) -> Self`](../../../stellar-colibri-testkit/src/quickstart.rs#L81) | Route lifecycle messages to an application logger. |
-| [`pub fn options(&self) -> &QuickstartOptions`](../../../stellar-colibri-testkit/src/quickstart.rs#L91) | Borrow the normalized configuration currently used for startup. |
-| [`pub fn full_container_image_name(&self) -> String`](../../../stellar-colibri-testkit/src/quickstart.rs#L95) | Return the image repository and tag passed to Docker. |
-| [`pub fn container_id(&self) -> Option<&str>`](../../../stellar-colibri-testkit/src/quickstart.rs#L99) | Borrow the tracked ID while the container is owned or attached. |
-| [`pub fn owner_handle(&self) -> Option<&ManagedContainer>`](../../../stellar-colibri-testkit/src/quickstart.rs#L107) | Persist this reference together with the options for `reopen_managed`. Borrowers have no ownership handle. |
-| [`pub fn get_container(&self) -> QuickstartResult<&str>`](../../../stellar-colibri-testkit/src/quickstart.rs#L115) | The tracked opaque Docker container ID. No implicit creation. |
-| [`pub async fn inspect_container(&self) -> QuickstartResult<ContainerInspectInfo>`](../../../stellar-colibri-testkit/src/quickstart.rs#L121) | Read fresh Docker metadata without starting or taking over a container. |
-| [`pub async fn get_container_ip_address(&self) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L127) | Discover an internal container IP. Use the network configuration for host requests. |
-| [`pub async fn get_network_details(&self) -> QuickstartResult<NetworkDetails>`](../../../stellar-colibri-testkit/src/quickstart.rs#L132) | Inspect the current mapped port and derive the enabled service URLs. |
-| [`pub async fn get_network_configuration(&self) -> QuickstartResult<NetworkDetails>`](../../../stellar-colibri-testkit/src/quickstart.rs#L139) | Discover the actual published endpoints, network passphrase and HTTP policy. |
-| [`pub async fn reopen_managed(&mut self, handle: &ManagedContainer) -> QuickstartResult<bool>`](../../../stellar-colibri-testkit/src/quickstart.rs#L209) | Reopen the exact managed container, including when it is stopped. This only checks ownership and configuration. It does not start, replace or probe any services, so even an unhealthy container can be stopped. Returns `true` if Docker reports it as running. |
-| [`pub async fn pull_container_image(&self) -> QuickstartResult<()>`](../../../stellar-colibri-testkit/src/quickstart.rs#L263) | Pull the configured tag without starting a container. |
-| [`pub async fn start(&mut self) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L369) | Pull and start a fresh instance, or attach if `use_running_ledger` was requested. |
-| [`pub async fn start_without_pull(&mut self) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L374) | Require the configured tag to be present in the local Docker image store. |
-| [`pub async fn restart(&mut self) -> QuickstartResult<()>`](../../../stellar-colibri-testkit/src/quickstart.rs#L403) | Restart this container in place and wait for all selected services. |
-| [`pub async fn logs(&self, lines: usize) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L415) | Retrieve the original Docker log tail by request. Unlike the live console stream, raw lines can include the network root seed and database credentials. |
-| [`pub async fn stop(&mut self) -> QuickstartResult<()>`](../../../stellar-colibri-testkit/src/quickstart.rs#L428) | Stop without removing the tracked container or persistent storage. |
-| [`pub async fn destroy(&mut self) -> QuickstartResult<()>`](../../../stellar-colibri-testkit/src/quickstart.rs#L437) | Remove the tracked container and anonymous volumes. Safe to call repeatedly. |
+| [`pub fn new() -> QuickstartResult<Self>`](../../../stellar-colibri-testkit/src/quickstart.rs#L65) | Use the local standalone profile with Core, Horizon and RPC. |
+| [`pub fn with_options(options: QuickstartOptions) -> QuickstartResult<Self>`](../../../stellar-colibri-testkit/src/quickstart.rs#L70) | Normalize options and select the Docker CLI adapter without starting a container. |
+| [`pub fn with_docker(options: QuickstartOptions, docker: Arc<dyn Docker>) -> QuickstartResult<Self>`](../../../stellar-colibri-testkit/src/quickstart.rs#L76) | Use a caller-owned daemon adapter. |
+| [`pub fn with_readiness_http(self, http: HttpClient) -> Self`](../../../stellar-colibri-testkit/src/quickstart.rs#L95) | Inject the transport used for HTTP readiness checks. |
+| [`pub fn with_logger(self, logger: impl Logger + 'static) -> Self`](../../../stellar-colibri-testkit/src/quickstart.rs#L101) | Route lifecycle messages to an application logger. |
+| [`pub fn options(&self) -> &QuickstartOptions`](../../../stellar-colibri-testkit/src/quickstart.rs#L111) | Borrow the normalized configuration currently used for startup. |
+| [`pub fn full_container_image_name(&self) -> String`](../../../stellar-colibri-testkit/src/quickstart.rs#L115) | Return the image repository and tag passed to Docker. |
+| [`pub fn container_id(&self) -> Option<&str>`](../../../stellar-colibri-testkit/src/quickstart.rs#L119) | Borrow the tracked ID while the container is owned or attached. |
+| [`pub fn owner_handle(&self) -> Option<&ManagedContainer>`](../../../stellar-colibri-testkit/src/quickstart.rs#L127) | Persist this reference together with the options for `reopen_managed`. Borrowers have no ownership handle. |
+| [`pub fn get_container(&self) -> QuickstartResult<&str>`](../../../stellar-colibri-testkit/src/quickstart.rs#L135) | The tracked opaque Docker container ID. No implicit creation. |
+| [`pub async fn inspect_container(&self) -> QuickstartResult<ContainerInspectInfo>`](../../../stellar-colibri-testkit/src/quickstart.rs#L141) | Read fresh Docker metadata without starting or taking over a container. |
+| [`pub async fn get_container_ip_address(&self) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L147) | Discover an internal container IP. Use the network configuration for host requests. |
+| [`pub async fn get_network_details(&self) -> QuickstartResult<NetworkDetails>`](../../../stellar-colibri-testkit/src/quickstart.rs#L152) | Inspect the current mapped port and derive the enabled service URLs. |
+| [`pub async fn get_network_configuration(&self) -> QuickstartResult<NetworkDetails>`](../../../stellar-colibri-testkit/src/quickstart.rs#L159) | Discover the actual published endpoints, network passphrase and HTTP policy. |
+| [`pub async fn reopen_managed(&mut self, handle: &ManagedContainer) -> QuickstartResult<bool>`](../../../stellar-colibri-testkit/src/quickstart.rs#L229) | Reopen the exact managed container, including when it is stopped. This only checks ownership and configuration. It does not start, replace or probe any services, so even an unhealthy container can be stopped. Returns `true` if Docker reports it as running. |
+| [`pub async fn pull_container_image(&self) -> QuickstartResult<()>`](../../../stellar-colibri-testkit/src/quickstart.rs#L283) | Pull the configured tag without starting a container. |
+| [`pub async fn start(&mut self) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L389) | Pull and start a fresh instance, or attach if `use_running_ledger` was requested. |
+| [`pub async fn start_without_pull(&mut self) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L394) | Require the configured tag to be present in the local Docker image store. |
+| [`pub async fn restart(&mut self) -> QuickstartResult<()>`](../../../stellar-colibri-testkit/src/quickstart.rs#L423) | Restart this container in place and wait for all selected services. |
+| [`pub async fn logs(&self, lines: usize) -> QuickstartResult<String>`](../../../stellar-colibri-testkit/src/quickstart.rs#L435) | Retrieve the original Docker log tail by request. Unlike the live console stream, raw lines can include the network root seed and database credentials. |
+| [`pub async fn stop(&mut self) -> QuickstartResult<()>`](../../../stellar-colibri-testkit/src/quickstart.rs#L448) | Stop without removing the tracked container or persistent storage. |
+| [`pub async fn destroy(&mut self) -> QuickstartResult<()>`](../../../stellar-colibri-testkit/src/quickstart.rs#L457) | Remove the tracked container and anonymous volumes. Safe to call repeatedly. |
 
 **Conversions and other implementations**
 
-- [`impl QuickstartNetwork for StellarQuickstart`](../../../stellar-colibri-testkit/src/quickstart.rs#L463)
+- [`impl QuickstartNetwork for StellarQuickstart`](../../../stellar-colibri-testkit/src/quickstart.rs#L483)
 
 ## Enum Storage
 
@@ -446,20 +446,20 @@ Drain Docker output one line at a time. Omit known Quickstart credentials and li
 
 ## Import TTO_QKS_001
 
-Re-export of [`stellar_colibri::error::codes::TTO_QKS_001`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L23)
+Re-export of [`stellar_colibri::error::codes::TTO_QKS_001`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L27)
 
 ## Import TTO_QKS_002
 
-Re-export of [`stellar_colibri::error::codes::TTO_QKS_002`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L23)
+Re-export of [`stellar_colibri::error::codes::TTO_QKS_002`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L27)
 
 ## Import TTO_QKS_003
 
-Re-export of [`stellar_colibri::error::codes::TTO_QKS_003`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L23)
+Re-export of [`stellar_colibri::error::codes::TTO_QKS_003`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L27)
 
 ## Import TTO_QKS_004
 
-Re-export of [`stellar_colibri::error::codes::TTO_QKS_004`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L23)
+Re-export of [`stellar_colibri::error::codes::TTO_QKS_004`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L27)
 
 ## Import TTO_QKS_005
 
-Re-export of [`stellar_colibri::error::codes::TTO_QKS_005`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L23)
+Re-export of [`stellar_colibri::error::codes::TTO_QKS_005`](../runtime/error-codes.md#stellar-quickstart). Both import paths refer to the same definition. [Import](../../../stellar-colibri-testkit/src/lib.rs#L27)

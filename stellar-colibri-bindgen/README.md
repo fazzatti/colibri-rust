@@ -53,9 +53,46 @@ async fn generate(wasm: &Path, out: &Path) -> Result<()> {
 
 Generated files have a marker and require `--force` for replacement. Editable scaffold files, including application-specific customizations, survive regeneration. Writes are atomic per file. Keep generated and handwritten changes separate when reviewing diffs.
 
+### Check a package plan offline
+
+For a first test, generate a package in memory with no contract declarations. This isolates the output layout and naming policy. It runs without Wasm, a filesystem write or a network connection.
+
+```rust
+use stellar_colibri::Result;
+use stellar_colibri_bindgen::{GenerateBindingsOptions, Output, Spec, generate_bindings};
+
+fn main() -> Result<()> {
+    let spec = Spec::new(Vec::new());
+    let options = GenerateBindingsOptions {
+        client_name: "Counter".into(),
+        output: Output::Package,
+        package_name: Some("counter-client".into()),
+        ..Default::default()
+    };
+    let plan = generate_bindings(&spec, &options)?;
+    assert!(plan.scaffold.contains_key("Cargo.toml"));
+    assert!(!plan.files.is_empty());
+    assert_eq!(plan, generate_bindings(&spec, &options)?);
+
+    let invalid = GenerateBindingsOptions { package_name: None, ..options };
+    assert!(generate_bindings(&spec, &invalid).is_err());
+    Ok(())
+}
+```
+
+To generate real methods and events, replace the empty spec with `Spec::from_wasm(&bytes)?`. [Review the plan for the bundled counter](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/bindings.md) and inspect `method_bindings` for changes to Rust names. A package named `counter-client` is imported as `counter_client`.
+
+| Output | What to check when regenerating |
+| --- | --- |
+| `files` | Generated code. Review ABI changes and ensure the existing files have the generator marker before replacing them. |
+| `scaffold` | Editable files. When the generator changes, compare a fresh scaffold against the version already in your project. |
+| `warnings` | Resolve unexpected names or omitted conveniences before updating call sites. |
+
 ## Use the client
 
 The [runnable consumers](https://github.com/fazzatti/colibri-rust/tree/main/examples/contract-bindings) show typed records, custom errors, simulated reads, signed invocations and declared events. Method values retain their original ABI names and expose raw operations for callers composing their own transactions. Read and submit are explicit choices, including for methods that can change state.
+
+With the [typed client on a local ledger](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/generated.md#exercise-generated-bindings-on-a-fresh-ledger), `increment(3).read()` predicts 3 while the stored count remains 0. Only `increment(3).invoke(tx)` submits the change. [Decode the resulting event](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/generated.md#decode-a-generated-event) by matching its emitting contract and transaction hash. If a confirmed call fails to decode after an upgrade, save its raw response and check the ABI before submitting anything else.
 
 ## API reference
 

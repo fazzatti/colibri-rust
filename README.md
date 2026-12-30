@@ -2,7 +2,7 @@
 
 Build off-chain Stellar and Soroban applications in Rust. Send a payment, simulate a contract call, or follow ledger events through a single client. When you need more control, customize the same [Convee](https://github.com/fazzatti/convee-rust) pipelines that the client runs.
 
-[SDK guide](docs/README.md) · [API reference](docs/reference/README.md) · [Rustdoc](https://docs.rs/stellar-colibri/1.1.0/stellar_colibri/) · [Examples](examples/README.md) · [Error catalog](docs/reference/runtime/error-codes.md)
+[SDK guide](docs/README.md) · [Test a backend in memory](docs/guides/environment.md) · [API reference](docs/reference/README.md) · [Rustdoc](https://docs.rs/stellar-colibri/1.1.0/stellar_colibri/) · [Examples](examples/README.md) · [Error catalog](docs/reference/runtime/error-codes.md)
 
 ## Get started
 
@@ -28,7 +28,7 @@ fn main() -> Result<()> {
 }
 ```
 
-Save it as `src/main.rs` and run `cargo run`. You should see the signer’s public address. For async calls, [add Tokio](docs/guides/start.md), then [connect to Testnet](docs/guides/networks.md) or [start Stellar Quickstart](docs/guides/quickstart.md).
+Save it as `src/main.rs` and run `cargo run`. You should see the signer’s public address. For async calls, [add Tokio](docs/guides/start.md), then [pay through a local client](docs/guides/environment.md#pay-an-account-and-check-the-ledger), [connect to Testnet](docs/guides/networks.md) or [start Stellar Quickstart](docs/guides/quickstart.md).
 
 ## Run the repository examples
 
@@ -40,17 +40,32 @@ Run the full signing lesson.
 cargo run --locked --manifest-path examples/Cargo.toml --bin sign-and-verify
 ```
 
-To exercise client code offline, [run an in-memory ledger](docs/guides/environment.md). Choose Quickstart, Testnet or Mainnet settings for a fresh local ledger. The lessons cover surge pricing, state restoration, actual Soroban resource counters and a loopback network configuration for an existing backend. Enable `env` on your development dependency with `stellar-colibri-testkit = { version = "1.1.0", features = ["env"] }`.
+### Test a backend without Docker
+
+Enable `env` on the [testkit](stellar-colibri-testkit/README.md) development dependency. [Make a payment](docs/guides/environment.md) with the normal Colibri client or pass [a loopback network configuration](docs/guides/environment-rpc.md) to an existing backend. The local ledger runs Soroban Wasm in the Rust host and models classic operations, RPC submission, fees and storage. Start with empty application state and choose protocol 30 Quickstart, Testnet or Mainnet settings.
 
 ```sh
-cargo run --locked --manifest-path examples/Cargo.toml --bin env-payment
-cargo run --locked --manifest-path examples/Cargo.toml --bin env-counter
-cargo run --locked --manifest-path examples/Cargo.toml --bin env-server
+cargo run --locked --manifest-path examples/Cargo.toml --bin env-time
+cargo run --locked --manifest-path examples/Cargo.toml --bin env-fork
+cargo run --locked --manifest-path examples/Cargo.toml --bin env-restore
 ```
+
+| Try a scenario | What you can verify |
+| --- | --- |
+| [Advance time](docs/guides/environment-time.md) or [fork a deployment](docs/guides/environment-forks.md) | Cross a deadline without waiting, or compare independent outcomes from the same setup. |
+| [Save a snapshot](docs/guides/environment-snapshots.md) | Restore pending envelopes and close them under different conditions. |
+| [Run a fee auction](docs/guides/environment-fees.md) | Inspect which bids were included and what each payer spent. |
+| [Measure a contract](docs/guides/environment-contracts.md) | Compare the resource estimate with actual CPU and memory counters. |
+| [Restore archived state](docs/guides/environment-archive.md) | Expire a key, pay rent and check the new last live ledger. |
+| [Recover a submission](docs/guides/environment-recovery.md) | Resolve a lost HTTP reply by transaction hash. |
+
+[Browse all ledger examples](examples/environment/README.md), including classic trustlines, operation rollback, event filters and paging.
 
 Use disposable test keys only. Never pass production secrets to the in-memory environment. The protocol 30 Soroban host depends on `crypto-bigint 0.5.5`, which has a [timing advisory](https://rustsec.org/advisories/RUSTSEC-2026-0387.html).
 
 [Run the same ledger in TypeScript](examples/environment/README.md#run-a-typescript-client) with the Wasm build.
+
+### Test against Stellar Core
 
 With Docker running, try three transactions on a private ledger. The first command pulls a versioned Stellar Quickstart image and waits for its services. The second discovers the running instance and reports the confirmed hashes. The last removes the container.
 

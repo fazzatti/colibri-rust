@@ -36,8 +36,38 @@ fn main() -> Result<()> {
 
 Run `cargo run` inside `hello-colibri`. After Cargo builds the dependencies, the program prints `1.25 XLM = 12500000 stroops`. Try changing the amount to `"1.00000001"`. Parsing fails before encoding because classic amounts allow seven decimal places. A contract may use a different scale and integer width. Check its spec before choosing the argument type.
 
+## Keep the check in your test suite
+
+The program above proves the happy path once. A useful first regression test also checks that excessive precision cannot become a silent rounding error. Save this file as `tests/amount.rs` and run `cargo test --test amount`.
+
+```no_run
+use stellar_colibri::{Amount, error::codes::AMNT_002};
+
+#[test]
+fn xlm_precision() {
+    let minimum: Amount = "0.0000001".parse().unwrap();
+    assert_eq!(minimum.stroops(), 1);
+    let rejected = "0.00000001".parse::<Amount>().unwrap_err();
+    assert!(rejected.is(AMNT_002));
+}
+```
+
+The smallest positive XLM amount is a stroop. The second input has an extra decimal place. The [amount guide](amounts.md) explains how to choose an explicit rounding policy when the input comes from a calculation.
+
+## Pick the crate that owns the work
+
+| What you are building | Add to the application | What executes |
+| --- | --- | --- |
+| A service accepting payments | `stellar-colibri` | The application builds transactions and asks an RPC to submit them. |
+| An offline integration test | `stellar-colibri-testkit` with `env` under `[dev-dependencies]` | A fresh local ledger runs the client and real Soroban Wasm. |
+| A typed interface for a known contract | [Bindings CLI](bindings.md) at generation time | The generated code calls the runtime. |
+| A check that deployed Wasm matches a build | [Verification tool](verification.md) | A policy-controlled build and comparison, which can require Docker. |
+
+If Rust reports an unresolved import, check the dependency's hyphenated Cargo name, the underscored Rust import and the section of the manifest. A development dependency is available to `tests/` and `examples/`. Normal `src/main.rs` code needs a regular dependency. If an example uses `#[tokio::main]`, include the Tokio features shown above.
+
 ## Choose your next step
 
+- [Run a payment in memory](environment.md) to see a signed transaction without public network access.
 - [Connect a client](networks.md) to fund a disposable Testnet account, then [submit a payment](payments.md).
 - [Preview a contract call](contracts.md) if you already have a contract ID.
 - [Start Stellar Quickstart](quickstart.md) for isolated integration tests.

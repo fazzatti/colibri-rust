@@ -44,6 +44,53 @@ async fn display(client: &Client, id: ContractId, holder: &ScAddress) -> Result<
 
 Check a third-party token’s interface and expected decimal range before using it. `transfer` authorizes the owner’s movement. `transfer_from` uses a spender and an allowance. Distinguish the token owner, the transaction source and the account paying fees.
 
+## Issue and redeem credit locally
+
+Try this with the [in-memory ledger](environment.md#add-a-test-dependency). The issuer creates credit by paying the holder. The holder redeems it by returning the credit to the issuer. A zero-limit change can remove a trustline once its balance and liabilities permit removal.
+
+```rust
+use stellar_colibri::{LocalSigner, TransactionConfig, asset, ledger::keys, xdr::LedgerKey};
+use stellar_colibri_testkit::env::StellarEnv;
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let env = StellarEnv::new();
+    let issuer = LocalSigner::from_seed([4; 32]);
+    let holder = LocalSigner::from_seed([5; 32]);
+    env.fund(&issuer.public_key())?;
+    env.fund(&holder.public_key())?;
+    let usd = asset::issued_asset("USD", issuer.public_key())?;
+    let key = LedgerKey::Trustline(keys::trustline(
+        &holder.public_key(), asset::trustline_asset(&usd)
+    ));
+    let credits = env.client().asset(usd);
+    let holder_tx = || TransactionConfig::signed_by(&holder).timeout(60);
+    credits.change_trust("20", holder_tx()).await?;
+    credits.mint(holder.public_key(), "12.50",
+        TransactionConfig::signed_by(&issuer).timeout(60)).await?;
+    assert_eq!(credits.balance(&holder.public_key()).await?, 125_000_000);
+    credits.burn("12.50", holder_tx()).await?;
+    assert_eq!(credits.balance(&holder.public_key()).await?, 0);
+    assert!(env.entry(&key).is_some());
+    credits.change_trust("0", holder_tx()).await?;
+    assert!(env.entry(&key).is_none());
+    Ok(())
+}
+```
+
+Zero credit and an absent trustline are different states. If the final change fails, inspect open offers, liabilities and any remaining credit. For an issuer requiring authorization, [authorize the line](../../examples/stellar-asset/authorization.rs) before issuing. Test clawback settings on a new trustline established after the issuer enables the relevant flags.
+
+## Identify who can authorize the movement
+
+| Flow | Authority to check | Useful postcondition |
+| --- | --- | --- |
+| Classic issuance | Issuer and holder's trustline policy | Holder's balance increased within its limit. |
+| Classic redemption | Holder | Credit fell and the line remains until explicitly removed. |
+| SEP-41 `transfer` | Owner of the balance | Sender and recipient balances reflect the token's own precision. |
+| SEP-41 `transfer_from` | Authorized spender | The allowance and its expiration ledger cover the transfer. |
+
+For contract tokens, query `decimals` at the contract boundary. An issued asset with the same display code is not proof of token identity. Store the network and exact asset or contract ID with the amount.
+
 ## Reference and examples
 
 [`stellar_colibri::asset`](../reference/runtime/asset.md)

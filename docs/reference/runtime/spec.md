@@ -51,18 +51,18 @@ Reusable encoder and decoder bound to a resolved ABI type.
 
 An error case from an ABI error enum.
 
-`pub struct ContractError` · [Source](../../../stellar-colibri/src/spec/mod.rs#L197)
+`pub struct ContractError` · [Source](../../../stellar-colibri/src/spec/mod.rs#L223)
 
 | Public field | Behavior |
 | --- | --- |
-| [`enum_name: String`](../../../stellar-colibri/src/spec/mod.rs#L199) | Name of the declaring error enum. |
-| [`name: String`](../../../stellar-colibri/src/spec/mod.rs#L201) | Symbolic case name. |
-| [`code: u32`](../../../stellar-colibri/src/spec/mod.rs#L203) | Contract-local error number. |
-| [`doc: String`](../../../stellar-colibri/src/spec/mod.rs#L205) | Documentation embedded by the contract author. |
+| [`enum_name: String`](../../../stellar-colibri/src/spec/mod.rs#L225) | Name of the declaring error enum. |
+| [`name: String`](../../../stellar-colibri/src/spec/mod.rs#L227) | Symbolic case name. |
+| [`code: u32`](../../../stellar-colibri/src/spec/mod.rs#L229) | Contract-local error number. |
+| [`doc: String`](../../../stellar-colibri/src/spec/mod.rs#L231) | Documentation embedded by the contract author. |
 
 | Trait implementation | Behavior |
 | --- | --- |
-| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri/src/spec/mod.rs#L196) | Write the value through a Serde serializer. |
+| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri/src/spec/mod.rs#L222) | Write the value through a Serde serializer. |
 
 ## Struct ContractMetadata
 
@@ -102,7 +102,7 @@ Decode a concatenated stream of XDR entries in a contract custom section.
 
 Resolve a member of an enum or contract error definition.
 
-`pub fn enum_name(entry: &ScSpecEntry, code: u32) -> Option<String>` · [Source](../../../stellar-colibri/src/spec/mod.rs#L263)
+`pub fn enum_name(entry: &ScSpecEntry, code: u32) -> Option<String>` · [Source](../../../stellar-colibri/src/spec/mod.rs#L289)
 
 ## Struct InvalidSepClaim
 
@@ -141,7 +141,7 @@ Reason a declared SEP identifier cannot be interpreted portably.
 
 Construct a map declaration with explicit key and value types.
 
-`pub fn map(key: ScSpecTypeDef, value: ScSpecTypeDef) -> ScSpecTypeDef` · [Source](../../../stellar-colibri/src/spec/mod.rs#L246)
+`pub fn map(key: ScSpecTypeDef, value: ScSpecTypeDef) -> ScSpecTypeDef` · [Source](../../../stellar-colibri/src/spec/mod.rs#L272)
 
 ## Struct MetadataEntry
 
@@ -185,13 +185,13 @@ A structural copy suitable for ABI comparison. Comments and library labels may c
 
 Wrap a type in an optional declaration.
 
-`pub fn option(ty: ScSpecTypeDef) -> ScSpecTypeDef` · [Source](../../../stellar-colibri/src/spec/mod.rs#L227)
+`pub fn option(ty: ScSpecTypeDef) -> ScSpecTypeDef` · [Source](../../../stellar-colibri/src/spec/mod.rs#L253)
 
 ## Function result
 
 Construct a result with separate success and failure declarations.
 
-`pub fn result(ok: ScSpecTypeDef, err: ScSpecTypeDef) -> ScSpecTypeDef` · [Source](../../../stellar-colibri/src/spec/mod.rs#L233)
+`pub fn result(ok: ScSpecTypeDef, err: ScSpecTypeDef) -> ScSpecTypeDef` · [Source](../../../stellar-colibri/src/spec/mod.rs#L259)
 
 ## Struct SepClaim
 
@@ -233,33 +233,33 @@ Valid, duplicate and rejected standards claims from the metadata.
 
 ## Struct Spec
 
-Immutable snapshot. Instances can be shared between independent clients.
+Immutable snapshot. Instances can be shared between independent clients. Read the interface once with `Self::from_wasm` and keep it with the matching executable version. Names, parameter order and integer widths are part of the ABI. Here a minimal declaration lets a test check argument conversion without a ledger.
 
-`pub struct Spec(/* private fields */);` · [Source](../../../stellar-colibri/src/spec/mod.rs#L43)
+`pub struct Spec(/* private fields */);` · [Source](../../../stellar-colibri/src/spec/mod.rs#L69)
 
-[Default implementation](../../../stellar-colibri/src/spec/mod.rs#L42).
+[Default implementation](../../../stellar-colibri/src/spec/mod.rs#L68).
 
 | Method | Behavior |
 | --- | --- |
 | [`pub fn analyze_interface(&self, standard: &StandardProvider) -> InterfaceAnalysis`](../../../stellar-colibri/src/interface/mod.rs#L172) | Compare required functions and types and list missing, incompatible and additional declarations. |
 | [`pub fn matches_interface(&self, standard: &StandardProvider) -> bool`](../../../stellar-colibri/src/interface/mod.rs#L183) | Test whether the specification satisfies every required signature and type. |
-| [`pub fn new(entries: impl Into<Arc<[ScSpecEntry]>>) -> Self`](../../../stellar-colibri/src/spec/mod.rs#L46) | Create a cheaply shared specification from already decoded entries. |
-| [`pub fn entries(&self) -> &[ScSpecEntry]`](../../../stellar-colibri/src/spec/mod.rs#L50) | Borrow all ABI entries in original order. |
-| [`pub fn from_wasm(wasm: &[u8]) -> Result<Self>`](../../../stellar-colibri/src/spec/mod.rs#L54) | Extract and concatenate all `contractspecv0` sections, rejecting a missing spec. |
-| [`pub fn from_xdr(bytes: &[u8]) -> Result<Self>`](../../../stellar-colibri/src/spec/mod.rs#L66) | Decode the concatenated XDR entry stream of a contract specification. |
-| [`pub fn from_base64(entries: &[impl AsRef<str>]) -> Result<Self>`](../../../stellar-colibri/src/spec/mod.rs#L70) | Assemble a spec from one base64 XDR string per entry. |
-| [`pub fn to_base64(&self) -> Result<Vec<String>>`](../../../stellar-colibri/src/spec/mod.rs#L78) | Return one base64 XDR value per declaration. |
-| [`pub fn to_xdr(&self) -> Result<Vec<u8>>`](../../../stellar-colibri/src/spec/mod.rs#L82) | Encode an ordered stream of specification entries for embedding in Wasm. |
-| [`pub fn functions(&self) -> impl Iterator<Item = &ScSpecFunctionV0>`](../../../stellar-colibri/src/spec/mod.rs#L92) | Iterate function and constructor declarations. |
-| [`pub fn events(&self) -> impl Iterator<Item = &ScSpecEventV0>`](../../../stellar-colibri/src/spec/mod.rs#L99) | Iterate event declarations, preserving duplicate names. |
-| [`pub fn function(&self, name: &str) -> Result<&ScSpecFunctionV0>`](../../../stellar-colibri/src/spec/mod.rs#L106) | Require exactly one function with the given ABI name. |
-| [`pub fn find_type(&self, name: &str) -> Result<&ScSpecEntry>`](../../../stellar-colibri/src/spec/mod.rs#L119) | Resolve an unambiguous user-defined type by its original name. |
-| [`pub fn errors(&self) -> BTreeMap<u32, Vec<ContractError>>`](../../../stellar-colibri/src/spec/mod.rs#L130) | Retain all matching error definitions. A number alone can be ambiguous. |
-| [`pub fn codec(&self, ty: &ScSpecTypeDef) -> Result<Codec>`](../../../stellar-colibri/src/spec/mod.rs#L147) | Compile the requested ABI type and its transitive dependencies. |
-| [`pub fn custom(&self, name: &str) -> Result<Codec>`](../../../stellar-colibri/src/spec/mod.rs#L151) | Compile a codec for a named user-defined contract type. |
-| [`pub fn encode_arguments(&self, method: &str, arguments: &Value) -> Result<Vec<ScVal>>`](../../../stellar-colibri/src/spec/mod.rs#L156) | Encode a JSON object by ABI field order. Integers preserve their full precision. Byte strings are arrays and maps use ordered entry pairs. |
-| [`pub fn validate_arguments(&self, method: &str, arguments: &[ScVal]) -> Result<()>`](../../../stellar-colibri/src/spec/mod.rs#L174) | Check positional arguments supplied by a native Rust client. |
-| [`pub fn decode_result(&self, method: &str, raw: &ScVal) -> Result<Value>`](../../../stellar-colibri/src/spec/mod.rs#L186) | Decode a method’s declared result, requiring a void value for a method without output. |
+| [`pub fn new(entries: impl Into<Arc<[ScSpecEntry]>>) -> Self`](../../../stellar-colibri/src/spec/mod.rs#L72) | Create a cheaply shared specification from already decoded entries. |
+| [`pub fn entries(&self) -> &[ScSpecEntry]`](../../../stellar-colibri/src/spec/mod.rs#L76) | Borrow all ABI entries in original order. |
+| [`pub fn from_wasm(wasm: &[u8]) -> Result<Self>`](../../../stellar-colibri/src/spec/mod.rs#L80) | Extract and concatenate all `contractspecv0` sections, rejecting a missing spec. |
+| [`pub fn from_xdr(bytes: &[u8]) -> Result<Self>`](../../../stellar-colibri/src/spec/mod.rs#L92) | Decode the concatenated XDR entry stream of a contract specification. |
+| [`pub fn from_base64(entries: &[impl AsRef<str>]) -> Result<Self>`](../../../stellar-colibri/src/spec/mod.rs#L96) | Assemble a spec from one base64 XDR string per entry. |
+| [`pub fn to_base64(&self) -> Result<Vec<String>>`](../../../stellar-colibri/src/spec/mod.rs#L104) | Return one base64 XDR value per declaration. |
+| [`pub fn to_xdr(&self) -> Result<Vec<u8>>`](../../../stellar-colibri/src/spec/mod.rs#L108) | Encode an ordered stream of specification entries for embedding in Wasm. |
+| [`pub fn functions(&self) -> impl Iterator<Item = &ScSpecFunctionV0>`](../../../stellar-colibri/src/spec/mod.rs#L118) | Iterate function and constructor declarations. |
+| [`pub fn events(&self) -> impl Iterator<Item = &ScSpecEventV0>`](../../../stellar-colibri/src/spec/mod.rs#L125) | Iterate event declarations, preserving duplicate names. |
+| [`pub fn function(&self, name: &str) -> Result<&ScSpecFunctionV0>`](../../../stellar-colibri/src/spec/mod.rs#L132) | Require exactly one function with the given ABI name. |
+| [`pub fn find_type(&self, name: &str) -> Result<&ScSpecEntry>`](../../../stellar-colibri/src/spec/mod.rs#L145) | Resolve an unambiguous user-defined type by its original name. |
+| [`pub fn errors(&self) -> BTreeMap<u32, Vec<ContractError>>`](../../../stellar-colibri/src/spec/mod.rs#L156) | Retain all matching error definitions. A number alone can be ambiguous. |
+| [`pub fn codec(&self, ty: &ScSpecTypeDef) -> Result<Codec>`](../../../stellar-colibri/src/spec/mod.rs#L173) | Compile the requested ABI type and its transitive dependencies. |
+| [`pub fn custom(&self, name: &str) -> Result<Codec>`](../../../stellar-colibri/src/spec/mod.rs#L177) | Compile a codec for a named user-defined contract type. |
+| [`pub fn encode_arguments(&self, method: &str, arguments: &Value) -> Result<Vec<ScVal>>`](../../../stellar-colibri/src/spec/mod.rs#L182) | Encode a JSON object by ABI field order. Integers preserve their full precision. Byte strings are arrays and maps use ordered entry pairs. |
+| [`pub fn validate_arguments(&self, method: &str, arguments: &[ScVal]) -> Result<()>`](../../../stellar-colibri/src/spec/mod.rs#L200) | Check positional arguments supplied by a native Rust client. |
+| [`pub fn decode_result(&self, method: &str, raw: &ScVal) -> Result<Value>`](../../../stellar-colibri/src/spec/mod.rs#L212) | Decode a method’s declared result, requiring a void value for a method without output. |
 
 ## Enum StructFields
 
@@ -278,22 +278,22 @@ Evolution tolerates additional fields and absent optional fields on reads. Both 
 
 Build an ordered fixed-arity tuple within the protocol bound.
 
-`pub fn tuple(types: Vec<ScSpecTypeDef>) -> Result<ScSpecTypeDef>` · [Source](../../../stellar-colibri/src/spec/mod.rs#L253)
+`pub fn tuple(types: Vec<ScSpecTypeDef>) -> Result<ScSpecTypeDef>` · [Source](../../../stellar-colibri/src/spec/mod.rs#L279)
 
 ## Function type_name
 
 Borrow the UTF-8 name of a user-defined type, if present.
 
-`pub fn type_name(entry: &ScSpecEntry) -> Option<&str>` · [Source](../../../stellar-colibri/src/spec/mod.rs#L209)
+`pub fn type_name(entry: &ScSpecEntry) -> Option<&str>` · [Source](../../../stellar-colibri/src/spec/mod.rs#L235)
 
 ## Function user_type
 
 Build a named ABI type reference within the XDR length bound.
 
-`pub fn user_type(name: &str) -> Result<ScSpecTypeDef>` · [Source](../../../stellar-colibri/src/spec/mod.rs#L220)
+`pub fn user_type(name: &str) -> Result<ScSpecTypeDef>` · [Source](../../../stellar-colibri/src/spec/mod.rs#L246)
 
 ## Function vector
 
 Construct a variable-length collection of one element type.
 
-`pub fn vector(element: ScSpecTypeDef) -> ScSpecTypeDef` · [Source](../../../stellar-colibri/src/spec/mod.rs#L240)
+`pub fn vector(element: ScSpecTypeDef) -> ScSpecTypeDef` · [Source](../../../stellar-colibri/src/spec/mod.rs#L266)

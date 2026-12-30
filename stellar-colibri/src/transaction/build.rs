@@ -80,6 +80,30 @@ fn require_order(min: u64, max: u64) -> Result<()> {
 
 /// A reusable transaction description. No implicit RPC requests are made
 /// when the caller supplies the source account's current sequence.
+///
+/// Use [Self::build_at] with a fixed Unix second for deterministic time bounds.
+/// The source sequence you supply is the value currently stored in the account.
+/// Building increments it exactly once. Reusing the builder does not reserve
+/// the next sequence for a second transaction.
+///
+/// ```rust
+/// use stellar_colibri::{
+///     Client, LocalSigner, NetworkConfig, Result,
+///     transaction::{self, TransactionBuilder},
+/// };
+///
+/// fn main() -> Result<()> {
+///     let client = Client::new(NetworkConfig::testnet())?;
+///     let from = LocalSigner::generate_random().public_key();
+///     let to = LocalSigner::generate_random().public_key();
+///     let payment = client.native_xlm().transfer_operation(to, "1", None)?;
+///     let draft = TransactionBuilder::new(from).sequence(40).timeout(30).operation(payment);
+///     let envelope = draft.build_at(1_700_000_000)?;
+///     assert_eq!(transaction::timeout_seconds(&envelope, 1_700_000_010), Some(20));
+///     assert_eq!(draft.build_at(1_700_000_000)?, envelope);
+///     Ok(())
+/// }
+/// ```
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[must_use]
 pub struct TransactionBuilder {

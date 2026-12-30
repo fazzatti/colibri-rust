@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 from extract import BOOK, CRATES, ROOT, filename, leaf
 import reference
 from reference import module_page, relative
+from snippets import LABELS, block_modes
 from topics import CHAPTERS, GUIDES, MODULES
 
 DEST = ROOT / "target/guide"
@@ -65,6 +66,30 @@ def navigation(page):
     return "".join(items)
 
 
+HEADINGS = re.compile(r'<h2 id="([^"]+)"><a [^>]+>.*?</a>(.*?)</h2>')
+
+
+def label_examples(page, markdown, content):
+    """Keep run expectations outside the copied code, including on small screens."""
+    modes = block_modes(page, markdown)
+    wrapper = '<div class="example-wrap">'
+    before, *blocks = content.split(wrapper)
+    if len(blocks) != len(modes):
+        raise ValueError(f"Rustdoc rendered a different number of code blocks in {page}")
+    return before + "".join(
+        f'{wrapper}<span class="example-label">{LABELS[mode]}</span>{block}'
+        for mode, block in zip(modes, blocks)
+    )
+
+
+def guide_sections(name, href, html):
+    """Use rustdoc's anchors directly, including its disambiguation of repeated headings."""
+    for anchor, heading in HEADINGS.findall(html):
+        title = unescape(re.sub(r"<[^>]*>", "", heading))
+        if title != "Reference and examples":
+            yield [title, f"{href}#{anchor}", name]
+
+
 def render_page(page, markdown):
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / "page.md"
@@ -76,14 +101,14 @@ def render_page(page, markdown):
     content = re.sub(r'href="([^"]+)"', lambda m: 'href="' + local_link(page, m[1]) + '"', content)
     content = re.sub(r'<tr><td><span id="(item-[^"]+)"></span>', r'<tr id="\1"><td>', content)
     title = escape(markdown.splitlines()[0].removeprefix("# "))
-    toc = "".join(f'<a href="#{key}">{label}</a>' for key, label in
-                  re.findall(r'<h2 id="([^"]+)"><a [^>]+>.*?</a>(.*?)</h2>', content))
+    toc = "".join(f'<a href="#{key}">{label}</a>' for key, label in HEADINGS.findall(content))
     target = output(page)
     base = relative(target, DEST) + "/"
     module = MODULE.get(page, "stellar_colibri")
     native = relative(target, filename(module, "module"))
     section = "API reference" if page.is_relative_to(INDEX.parent) else "SDK guide"
     if page in GUIDE.values():
+        content = label_examples(page, markdown, content)
         section = next(chapter for chapter, group in CHAPTERS
                        if any(GUIDE[g] == page for g, _, _ in group))
     cls = "home" if page == HOME else "api" if page in MODULE else "guide"
@@ -169,7 +194,10 @@ def build(api):
     search = []
     for key, name in GUIDES.items():
         body = sources[GUIDE[key]].split("## Reference and examples")[0]
-        search.append([name, relative(output(HOME), output(GUIDE[key])), "Guide", body.lower()])
+        target = output(GUIDE[key])
+        href = relative(output(HOME), target)
+        search.append([name, href, "Guide", body.lower()])
+        search.extend(guide_sections(name, href, pages[target]))
     conditions = {row["code"]: row["condition"]
                   for rows in reference.families().values() for row in rows}
     for key in sorted({*api, *CRATES}):

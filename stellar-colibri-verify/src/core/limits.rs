@@ -56,8 +56,19 @@ impl Default for BuildVerificationLimits {
     }
 }
 impl BuildVerificationLimits {
-    /// Zero redirections and zero retained log items are meaningful. Empty
-    /// resource limits must never turn into Docker's "unlimited" sentinel.
+    /// Check the source, artifact and execution resource limits. Zero values
+    /// would allow an unbounded request to reach a container runtime.
+    /// This lower-level check leaves the redirect and log budgets to the caller.
+    /// [crate::ContractBuildVerifier] requires those fields to be positive too.
+    /// Use [crate::normalize_build_verification_limits] to check the full policy.
+    ///
+    /// ```rust
+    /// use stellar_colibri_verify::{BuildVerificationLimits, normalize_build_verification_limits};
+    ///
+    /// let budget = BuildVerificationLimits { max_redirects: 0, ..Default::default() };
+    /// assert!(budget.validate().is_ok());
+    /// assert!(normalize_build_verification_limits(budget).is_err());
+    /// ```
     pub fn validate(&self) -> Result<()> {
         let required = [
             self.max_archive_bytes,

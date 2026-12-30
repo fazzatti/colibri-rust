@@ -2,7 +2,24 @@
 
 [API reference](../README.md) · [Test applications on an in-memory ledger](../../guides/environment.md)
 
-[StellarEnv] · [EnvConfig] · [Snapshot] · [Receipt] · [WebEnv] # Stellar Colibri environment Test a Stellar backend on an isolated ledger. Submit real signed XDR through a Colibri client, inspect the accounts directly, and fork a paid transaction into independent scenarios. Soroban runs the contract Wasm in the Rust host. The same ledger can run inside a TypeScript test. ## Try a fork Add `stellar-colibri-testkit = { version = "1.1.0", features = ["env"] }` and `stellar-colibri = "1.1.0"` to `[dev-dependencies]`. The host stays out of production builds of the SDK. This example runs offline.
+In-memory Stellar ledger for testing client applications, transaction submission and Soroban execution.
+
+## Walkthroughs
+
+- [Create accounts and inspect ledger entries](../../guides/environment-accounts.md)
+- [Advance time, close ledgers and run a timer](../../guides/environment-time.md)
+- [Fork a ledger and isolate test cases](../../guides/environment-forks.md)
+- [Save and replay a checkpoint](../../guides/environment-snapshots.md)
+- [Admit, queue and confirm a transaction](../../guides/environment-submission.md)
+- [Test classic operations and rollback](../../guides/environment-classic.md)
+- [Choose a preset or import network settings](../../guides/environment-networks.md)
+- [Set prices and reproduce a surge](../../guides/environment-fees.md)
+- [Simulate and measure a contract call](../../guides/environment-contracts.md)
+- [Expire, extend and restore contract storage](../../guides/environment-archive.md)
+- [Connect a backend through RPC or Wasm](../../guides/environment-rpc.md)
+- [Recover a submission after a lost response](../../guides/environment-recovery.md)
+- [Page through receipts, ledgers and events](../../guides/environment-history.md)
+- [Compare a replay with Stellar Core](../../guides/environment-parity.md)
 
 ## On this page
 
@@ -35,78 +52,78 @@ Submission result before ledger application. Use the returned hash for polling.
 
 Close after each admission or wait for an explicit close or timer.
 
-`pub enum CloseMode` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L99)
+`pub enum CloseMode` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L101)
 
-[Default implementation](../../../stellar-colibri-testkit/src/env/mod.rs#L97) selects `CloseMode::Auto`.
+[Default implementation](../../../stellar-colibri-testkit/src/env/mod.rs#L99) selects `CloseMode::Auto`.
 
 | Variant and payload | Behavior |
 | --- | --- |
-| [`Auto`](../../../stellar-colibri-testkit/src/env/mod.rs#L102) | Close immediately, preserving the initial PENDING acknowledgement. |
-| [`Manual`](../../../stellar-colibri-testkit/src/env/mod.rs#L104) | Hold accepted envelopes until a close. Drive time from another task when polling. |
+| [`Auto`](../../../stellar-colibri-testkit/src/env/mod.rs#L104) | Close immediately, preserving the initial PENDING acknowledgement. |
+| [`Manual`](../../../stellar-colibri-testkit/src/env/mod.rs#L106) | Hold accepted envelopes until a close. Drive time from another task when polling. |
 
 | Trait implementation | Behavior |
 | --- | --- |
-| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri-testkit/src/env/mod.rs#L97) | Write the value through a Serde serializer. |
+| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri-testkit/src/env/mod.rs#L99) | Write the value through a Serde serializer. |
 
 ## Struct EnvConfig
 
-A standalone, protocol 30 network. Monetary amounts use stroops.
+Genesis settings for a standalone protocol 30 ledger. Monetary amounts use stroops. Pass this to `StellarEnv::with_config`. Set `timestamp` and `sequence` explicitly for replay. A preset loads network parameters without fetching accounts, changing the signature domain or opening an RPC connection. See [NetworkPreset] for the captured ledgers.
 
-`pub struct EnvConfig` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L110)
+`pub struct EnvConfig` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L130)
 
-[Default implementation](../../../stellar-colibri-testkit/src/env/mod.rs#L150).
+[Default implementation](../../../stellar-colibri-testkit/src/env/mod.rs#L171).
 
 | Public field | Initial value | Behavior |
 | --- | --- | --- |
-| [`preset: Option<NetworkPreset>`](../../../stellar-colibri-testkit/src/env/mod.rs#L113) | `None` | Network parameters to copy at genesis. None keeps the original Testnet 6,508,333 tables. |
-| [`surge: SurgeLimits`](../../../stellar-colibri-testkit/src/env/mod.rs#L116) | `SurgeLimits::default()` | Per-ledger capacity overrides. Defaults to the network limits. |
-| [`passphrase: String`](../../../stellar-colibri-testkit/src/env/mod.rs#L118) | `"Standalone Network ; February 2017"` | Signature domain. Defaults to Quickstart's standalone network. |
-| [`timestamp: u64`](../../../stellar-colibri-testkit/src/env/mod.rs#L120) | `Current Unix time on native hosts or 1_800_000_000 in raw Wasm` | Unix seconds at genesis. Defaults to the native system clock or 1800000000 in raw Wasm. Set explicitly for replay. |
-| [`sequence: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L122) | `1` | Initial closed ledger, between one and i32::MAX. |
-| [`close_seconds: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L124) | `5` | Seconds added by each ordinary ledger close. Defaults to five. |
-| [`base_fee: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L126) | `100` | Minimum inclusion fee per operation in stroops. Defaults to 100. |
-| [`base_reserve: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L128) | `5_000_000` | Reserve per subentry in stroops. Defaults to 0.5 XLM. |
-| [`funding: i64`](../../../stellar-colibri-testkit/src/env/mod.rs#L130) | `100_000_000_000` | Starting balance for Friendbot in stroops. Defaults to 10,000 XLM. |
-| [`capacity: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L132) | `100` | Maximum pending envelopes, 1 through 4095 so fee events fit the operation index. Defaults to 100. |
-| [`history: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L134) | `1024` | Number of closed ledgers retained for transaction, event and ledger queries. |
-| [`mode: CloseMode`](../../../stellar-colibri-testkit/src/env/mod.rs#L136) | `CloseMode::Auto` | Automatic or explicit ledger close. |
-| [`seed: [u8; 32]`](../../../stellar-colibri-testkit/src/env/mod.rs#L138) | `[0; 32]` | Seed used when deriving deterministic host randomness. |
+| [`preset: Option<NetworkPreset>`](../../../stellar-colibri-testkit/src/env/mod.rs#L133) | `None` | Network parameters to copy at genesis. None keeps the original Testnet 6,508,333 tables. |
+| [`surge: SurgeLimits`](../../../stellar-colibri-testkit/src/env/mod.rs#L136) | `SurgeLimits::default()` | Per-ledger capacity overrides. Defaults to the network limits. |
+| [`passphrase: String`](../../../stellar-colibri-testkit/src/env/mod.rs#L138) | `"Standalone Network ; February 2017"` | Signature domain. Defaults to Quickstart's standalone network. |
+| [`timestamp: u64`](../../../stellar-colibri-testkit/src/env/mod.rs#L140) | `Current Unix time on native hosts or 1_800_000_000 in raw Wasm` | Unix seconds at genesis. Defaults to the native system clock or 1800000000 in raw Wasm. Set explicitly for replay. |
+| [`sequence: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L142) | `1` | Initial closed ledger, between one and i32::MAX. |
+| [`close_seconds: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L144) | `5` | Seconds added by each ordinary ledger close. Defaults to five. |
+| [`base_fee: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L146) | `100` | Minimum inclusion fee per operation in stroops. Defaults to 100. |
+| [`base_reserve: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L148) | `5_000_000` | Reserve per subentry in stroops. Defaults to 0.5 XLM. |
+| [`funding: i64`](../../../stellar-colibri-testkit/src/env/mod.rs#L150) | `100_000_000_000` | Starting balance for Friendbot in stroops. Defaults to 10,000 XLM. |
+| [`capacity: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L152) | `100` | Maximum pending envelopes, 1 through 4095 so fee events fit the operation index. Defaults to 100. |
+| [`history: u32`](../../../stellar-colibri-testkit/src/env/mod.rs#L155) | `1024` | Closed ledgers retained for transaction, event and ledger queries, including the latest. Defaults to 1,024. Must be positive. Older receipts disappear without reversing their effects. |
+| [`mode: CloseMode`](../../../stellar-colibri-testkit/src/env/mod.rs#L157) | `CloseMode::Auto` | Defaults to `CloseMode::Auto`. Select `CloseMode::Manual` to inspect the queue. |
+| [`seed: [u8; 32]`](../../../stellar-colibri-testkit/src/env/mod.rs#L159) | `[0; 32]` | Input to deterministic host randomness. Defaults to 32 zero bytes. Independent of account keys. |
 
 | Trait implementation | Behavior |
 | --- | --- |
-| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri-testkit/src/env/mod.rs#L108) | Write the value through a Serde serializer. |
+| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri-testkit/src/env/mod.rs#L128) | Write the value through a Serde serializer. |
 
 ## Enum EnvError
 
 Local environment errors. A failed *included* transaction has a receipt instead.
 
-`pub enum EnvError` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L39)
+`pub enum EnvError` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L41)
 
 | Variant and payload | Behavior |
 | --- | --- |
-| [`Invalid(String)`](../../../stellar-colibri-testkit/src/env/mod.rs#L42) | Invalid configuration, RPC parameters, fixture or snapshot. |
-| [`Xdr(Error)`](../../../stellar-colibri-testkit/src/env/mod.rs#L45) | XDR input could not be decoded within the configured limits. |
-| [`Json(Error)`](../../../stellar-colibri-testkit/src/env/mod.rs#L48) | A JSON document could not be decoded. |
-| [`Io(Error)`](../../../stellar-colibri-testkit/src/env/mod.rs#L51) | Filesystem or loopback server failure. |
-| [`Deferred([u8; 32])`](../../../stellar-colibri-testkit/src/env/mod.rs#L54) | The forced close filled before this transaction. Its hash remains pending for another ledger. |
-| [`Rejected(Box<Admission>)`](../../../stellar-colibri-testkit/src/env/mod.rs#L57) | Submission refused before inclusion. See the RPC-compatible admission result. |
+| [`Invalid(String)`](../../../stellar-colibri-testkit/src/env/mod.rs#L44) | Invalid configuration, RPC parameters, fixture or snapshot. |
+| [`Xdr(Error)`](../../../stellar-colibri-testkit/src/env/mod.rs#L47) | XDR input could not be decoded within the configured limits. |
+| [`Json(Error)`](../../../stellar-colibri-testkit/src/env/mod.rs#L50) | A JSON document could not be decoded. |
+| [`Io(Error)`](../../../stellar-colibri-testkit/src/env/mod.rs#L53) | Filesystem or loopback server failure. |
+| [`Deferred([u8; 32])`](../../../stellar-colibri-testkit/src/env/mod.rs#L56) | The forced close filled before this transaction. Its hash remains pending for another ledger. |
+| [`Rejected(Box<Admission>)`](../../../stellar-colibri-testkit/src/env/mod.rs#L59) | Submission refused before inclusion. See the RPC-compatible admission result. |
 
 | Trait implementation | Behavior |
 | --- | --- |
-| `Display` · [`fn fmt(&self, f: &mut Formatter<'_>) -> Result`](../../../stellar-colibri-testkit/src/env/mod.rs#L38) | Format the value with the standard Rust display formatter. |
+| `Display` · [`fn fmt(&self, f: &mut Formatter<'_>) -> Result`](../../../stellar-colibri-testkit/src/env/mod.rs#L40) | Format the value with the standard Rust display formatter. |
 
 **Conversions and other implementations**
 
-- [`impl Error for EnvError`](../../../stellar-colibri-testkit/src/env/mod.rs#L38)
-- [`impl From<Error> for EnvError`](../../../stellar-colibri-testkit/src/env/mod.rs#L45)
-- [`impl From<Error> for EnvError`](../../../stellar-colibri-testkit/src/env/mod.rs#L48)
-- [`impl From<Error> for EnvError`](../../../stellar-colibri-testkit/src/env/mod.rs#L51)
+- [`impl Error for EnvError`](../../../stellar-colibri-testkit/src/env/mod.rs#L40)
+- [`impl From<Error> for EnvError`](../../../stellar-colibri-testkit/src/env/mod.rs#L47)
+- [`impl From<Error> for EnvError`](../../../stellar-colibri-testkit/src/env/mod.rs#L50)
+- [`impl From<Error> for EnvError`](../../../stellar-colibri-testkit/src/env/mod.rs#L53)
 
 ## Type alias EnvResult
 
 Result of a local operation. RPC application errors remain in the method response.
 
-`pub type EnvResult<T> = Result<T, EnvError>;` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L61)
+`pub type EnvResult<T> = Result<T, EnvError>;` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L63)
 
 ## Struct FeeSchedule
 
@@ -134,11 +151,11 @@ Rates in stroops used by the protocol fee functions. Obtain the current rates wi
 
 Wall-clock ledger driver. Dropping it leaves the environment in manual mode.
 
-`pub struct LedgerTimer(/* private fields */);` · [Source](../../../stellar-colibri-testkit/src/env/native.rs#L136)
+`pub struct LedgerTimer(/* private fields */);` · [Source](../../../stellar-colibri-testkit/src/env/native.rs#L157)
 
 **Conversions and other implementations**
 
-- [`impl Drop for LedgerTimer`](../../../stellar-colibri-testkit/src/env/native.rs#L137)
+- [`impl Drop for LedgerTimer`](../../../stellar-colibri-testkit/src/env/native.rs#L158)
 
 ## Enum NetworkPreset
 
@@ -185,28 +202,28 @@ Confirmed ledger outcome, including failed applications.
 
 Inject a single RPC failure. Direct ledger controls remain available.
 
-`pub enum RpcFault` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L195)
+`pub enum RpcFault` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L216)
 
 | Variant and payload | Behavior |
 | --- | --- |
-| [`Unavailable`](../../../stellar-colibri-testkit/src/env/mod.rs#L197) | Drop the request before dispatch. |
-| [`LostResponse`](../../../stellar-colibri-testkit/src/env/mod.rs#L199) | Process the method, then lose its response. Reconcile submissions by hash. |
+| [`Unavailable`](../../../stellar-colibri-testkit/src/env/mod.rs#L218) | Drop the request before dispatch. |
+| [`LostResponse`](../../../stellar-colibri-testkit/src/env/mod.rs#L220) | Process the method, then lose its response. Reconcile submissions by hash. |
 
 ## Struct Server
 
 Loopback HTTP server guard. Dropping it cancels the listener and active connection tasks.
 
-`pub struct Server` · [Source](../../../stellar-colibri-testkit/src/env/native.rs#L109)
+`pub struct Server` · [Source](../../../stellar-colibri-testkit/src/env/native.rs#L130)
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn network_config(&self) -> NetworkConfig`](../../../stellar-colibri-testkit/src/env/native.rs#L116) | Pass this configuration to Colibri's Client::new. Includes RPC and Friendbot. The simulator does not provide Horizon. |
-| [`pub fn rpc_url(&self) -> &str`](../../../stellar-colibri-testkit/src/env/native.rs#L120) | HTTP JSON-RPC URL for other clients or processes. |
-| [`pub async fn shutdown(self)`](../../../stellar-colibri-testkit/src/env/native.rs#L124) | Stop serving and wait for the listener to exit. |
+| [`pub fn network_config(&self) -> NetworkConfig`](../../../stellar-colibri-testkit/src/env/native.rs#L137) | Pass this configuration to Colibri's Client::new. Includes RPC and Friendbot. The simulator does not provide Horizon. |
+| [`pub fn rpc_url(&self) -> &str`](../../../stellar-colibri-testkit/src/env/native.rs#L141) | HTTP JSON-RPC URL for other clients or processes. |
+| [`pub async fn shutdown(self)`](../../../stellar-colibri-testkit/src/env/native.rs#L145) | Stop serving and wait for the listener to exit. |
 
 **Conversions and other implementations**
 
-- [`impl Drop for Server`](../../../stellar-colibri-testkit/src/env/native.rs#L129)
+- [`impl Drop for Server`](../../../stellar-colibri-testkit/src/env/native.rs#L150)
 
 ## Struct Snapshot
 
@@ -216,60 +233,60 @@ Copy-on-write capture of the network, ledger entries, pending envelopes and reta
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn restore(&self) -> StellarEnv`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L217) | Create an independent environment. Multiple restores do not share writes. |
-| [`pub fn to_json(&self) -> String`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L221) | Serialize a versioned UTF-8 document. Ledger data uses base64 XDR to preserve integer precision. |
-| [`pub fn from_json(json: &str) -> EnvResult<Self>`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L238) | Read a version 1 snapshot. Checks for corruption, incompatible versions and invalid XDR. |
-| [`pub fn save(&self, path: impl AsRef<Path>) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L249) | Create a new snapshot file. Never overwrites an existing path. |
-| [`pub fn load(path: impl AsRef<Path>) -> EnvResult<Self>`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L257) | Read a local UTF-8 snapshot file with the same checks as `Self::from_json`. |
+| [`pub fn restore(&self) -> StellarEnv`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L219) | Create an independent environment. Multiple restores do not share writes. The saved close mode and queue are preserved. For manual mode schedule a closer before waiting for confirmations. Recreate listeners and client handles separately. |
+| [`pub fn to_json(&self) -> String`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L223) | Serialize a versioned UTF-8 document. Ledger data uses base64 XDR to preserve integer precision. |
+| [`pub fn from_json(json: &str) -> EnvResult<Self>`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L251) | Read a version 1 snapshot. Reject corrupt, incompatible or invalid ledger data. The checksum detects accidental changes. Only read fixtures from a trusted source. |
+| [`pub fn save(&self, path: impl AsRef<Path>) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L264) | Create a UTF-8 JSON snapshot file. The parent directory must exist. An existing file or a failed write returns an I/O error. The writer never overwrites a previous snapshot. Choose a fresh path for a retry. Contains signed transaction data. |
+| [`pub fn load(path: impl AsRef<Path>) -> EnvResult<Self>`](../../../stellar-colibri-testkit/src/env/snapshot.rs#L272) | Read a local UTF-8 snapshot file with the same checks as `Self::from_json`. |
 
 ## Struct StellarEnv
 
 In-memory network handle. Clones share state. Use `Self::fork` for isolation.
 
-`pub struct StellarEnv(/* private fields */);` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L204)
+`pub struct StellarEnv(/* private fields */);` · [Source](../../../stellar-colibri-testkit/src/env/mod.rs#L225)
 
-[Default implementation](../../../stellar-colibri-testkit/src/env/mod.rs#L205) selects `StellarEnv::new()`.
+[Default implementation](../../../stellar-colibri-testkit/src/env/mod.rs#L226) selects `StellarEnv::new()`.
 
 | Method | Behavior |
 | --- | --- |
 | [`pub fn fees(&self) -> FeeSchedule`](../../../stellar-colibri-testkit/src/env/fees.rs#L30) | Read the active fee schedule. The protocol functions handle rounding and refunds. |
-| [`pub fn set_fees(&self, rates: &FeeSchedule) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/fees.rs#L46) | Atomically update the inclusion price and Soroban rates, retaining all resource limits. |
-| [`pub fn new() -> Self`](../../../stellar-colibri-testkit/src/env/mod.rs#L212) | Start a fresh standalone ledger with the protocol 30 cost tables. |
-| [`pub fn with_config(config: EnvConfig) -> EnvResult<Self>`](../../../stellar-colibri-testkit/src/env/mod.rs#L216) | Start a fresh network. Reject invalid limits before constructing the ledger. |
-| [`pub fn config(&self) -> EnvConfig`](../../../stellar-colibri-testkit/src/env/mod.rs#L228) | Current policy including the original genesis timestamp and sequence. |
-| [`pub fn header(&self) -> LedgerHeader`](../../../stellar-colibri-testkit/src/env/mod.rs#L232) | Current ledger header including sequence, close time, reserves and fees. |
-| [`pub fn set_mode(&self, mode: CloseMode)`](../../../stellar-colibri-testkit/src/env/mod.rs#L236) | Switch scheduling without flushing the pending queue. |
-| [`pub fn set_base_fee(&self, fee: u32)`](../../../stellar-colibri-testkit/src/env/mod.rs#L240) | Change the per-operation inclusion floor in stroops for subsequent admissions and closes. |
-| [`pub fn configure(&self, setting: ConfigSettingEntry) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/mod.rs#L246) | Set a protocol cost or limit entry. Invalid fee or TTL settings leave the ledger intact. |
-| [`pub fn create_account(&self, id: &AccountId, balance: i64) -> EnvResult<AccountEntry>`](../../../stellar-colibri-testkit/src/env/mod.rs#L250) | Create a fixture account with a balance in stroops. Reject duplicates and underfunding. |
-| [`pub fn fund(&self, id: &AccountId) -> EnvResult<AccountEntry>`](../../../stellar-colibri-testkit/src/env/mod.rs#L254) | Fund an absent account at the configured starting balance. Existing balances are unchanged. |
-| [`pub fn balance(&self, id: &AccountId) -> Option<i64>`](../../../stellar-colibri-testkit/src/env/mod.rs#L264) | Current XLM balance in stroops. A missing account returns None. |
-| [`pub fn entry(&self, key: &LedgerKey) -> Option<LedgerEntry>`](../../../stellar-colibri-testkit/src/env/mod.rs#L268) | Look up a live XDR entry with its last modification sequence and sponsorship extension. |
-| [`pub fn archived_entry(&self, key: &LedgerKey) -> Option<LedgerEntry>`](../../../stellar-colibri-testkit/src/env/mod.rs#L274) | Read the retained value of expired persistent data or contract code. Live, missing and discarded temporary keys return None. This inspection neither makes the entry live nor charges rent. |
-| [`pub fn put_archived_entry(&self, entry: LedgerEntry, live_until: u32) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/mod.rs#L287) | Seed the archive without closing ledgers. The entry must be persistent contract data or code. Its last live ledger must precede the current sequence and cannot predate its last modification. Reject duplicate keys. Use a restore operation or a host invocation to bring the value back. |
-| [`pub fn put_entry(&self, entry: LedgerEntry, live_until: Option<u32>) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/mod.rs#L309) | Install a test fixture without running a transaction. Contract entries require a live-until ledger. |
-| [`pub fn put_entry_with_ttl(&self, entry: LedgerEntry, ttl: LedgerEntry) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/mod.rs#L317) | Install a contract data or code entry with the complete matching TTL entry. Use this for replay when the TTL has its own modification sequence or extension. Both arguments are ledger entries, as recorded by `LedgerEntryChange::State`. Replaces both values atomically. Invalid entries, a mismatched key hash, future modifications and expired lifetimes leave the ledger unchanged. |
-| [`pub fn advance_time(&self, seconds: u64) -> EnvResult<u64>`](../../../stellar-colibri-testkit/src/env/mod.rs#L331) | Move the test clock forward by whole seconds without advancing sequence or expiring TTLs. |
-| [`pub fn close_ledger(&self) -> EnvResult<Vec<Receipt>>`](../../../stellar-colibri-testkit/src/env/mod.rs#L336) | Close one ledger and return receipts in application order. Bids that did not fit remain pending without a fee debit or sequence change. |
-| [`pub fn advance_ledgers(&self, count: u32) -> EnvResult<u32>`](../../../stellar-colibri-testkit/src/env/mod.rs#L342) | Close consecutive ledgers, including queued work. Returns the new sequence number. |
-| [`pub fn pending(&self) -> Vec<TransactionEnvelope>`](../../../stellar-colibri-testkit/src/env/mod.rs#L351) | Inspect queued envelopes in admission order. |
-| [`pub fn simulate(&self, envelope: &TransactionEnvelope) -> EnvResult<Value>`](../../../stellar-colibri-testkit/src/env/mod.rs#L355) | Run a read-only Soroban preflight. Returns a Stellar RPC simulation result including any host error. |
-| [`pub fn submit(&self, envelope: TransactionEnvelope) -> EnvResult<Admission>`](../../../stellar-colibri-testkit/src/env/mod.rs#L360) | Validate and enqueue. In automatic mode commit the ledger before returning the acknowledgement. |
-| [`pub fn execute(&self, envelope: TransactionEnvelope) -> EnvResult<Receipt>`](../../../stellar-colibri-testkit/src/env/mod.rs#L366) | Submit and force a close even in manual mode. Includes previously pending work. Returns `EnvError::Deferred` with the hash if congestion delays inclusion. Admission failures return an error. Inspect `Receipt::is_success` for execution failures. |
-| [`pub fn receipt(&self, id: &[u8; 32]) -> Option<Receipt>`](../../../stellar-colibri-testkit/src/env/mod.rs#L370) | Look up a confirmed transaction by its network hash, within retained history. |
-| [`pub fn snapshot(&self) -> Snapshot`](../../../stellar-colibri-testkit/src/env/mod.rs#L374) | Take an immutable copy-on-write snapshot including queue and history. Excludes transport faults and timers. |
-| [`pub fn fork(&self) -> Self`](../../../stellar-colibri-testkit/src/env/mod.rs#L378) | Start an isolated ledger from the current state. It shares immutable data until the first write. |
-| [`pub fn fail_next(&self, fault: RpcFault)`](../../../stellar-colibri-testkit/src/env/mod.rs#L382) | Install a one-shot failure on the next RPC method. |
-| [`pub fn client(&self) -> Client`](../../../stellar-colibri-testkit/src/env/native.rs#L63) | A normal Colibri client whose RPC and HTTP requests stay inside this environment. Its transaction builder observes ledger time. No listener or Docker process is needed. |
-| [`pub async fn serve(&self) -> EnvResult<Server>`](../../../stellar-colibri-testkit/src/env/native.rs#L72) | Listen on a system-assigned loopback port. Keep the returned guard alive. Requires a Tokio runtime with I/O enabled. |
-| [`pub async fn serve_on(&self, port: u16) -> EnvResult<Server>`](../../../stellar-colibri-testkit/src/env/native.rs#L77) | Bind the HTTP endpoints to 127.0.0.1 on a specific port. Pass zero to ask the OS. Returns an I/O error if the port is unavailable. Requires a Tokio runtime with I/O. |
-| [`pub fn interval(&self, period: Duration) -> EnvResult<LedgerTimer>`](../../../stellar-colibri-testkit/src/env/native.rs#L94) | Enter manual mode and close ledgers on a wall-clock interval. A zero duration is rejected. Each tick advances simulated time by the configured number of seconds. Drop the guard to stop. |
+| [`pub fn set_fees(&self, rates: &FeeSchedule) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/fees.rs#L59) | Atomically update the inclusion price and Soroban rates, retaining all resource limits. Start with `Self::fees` to preserve unrelated prices. Invalid schedules leave the previous configuration intact. Simulate again before signing under the new rates. |
+| [`pub fn new() -> Self`](../../../stellar-colibri-testkit/src/env/mod.rs#L234) | Start at ledger 1 with no application accounts or contracts. Uses `EnvConfig::default`. Use `Self::for_network` to choose an explicit profile or `Self::with_config` to fix the clock. |
+| [`pub fn with_config(config: EnvConfig) -> EnvResult<Self>`](../../../stellar-colibri-testkit/src/env/mod.rs#L241) | Validate the genesis policy and create a fresh ledger. Returns `EnvError::Invalid` for a blank passphrase, invalid sequence, zero close interval or history, invalid queue or surge limits, or funding below twice the base reserve. |
+| [`pub fn config(&self) -> EnvConfig`](../../../stellar-colibri-testkit/src/env/mod.rs#L254) | Copy the running policy. `timestamp` and `sequence` retain their genesis values. Read `Self::header` for the current clock and height. Editing this copy has no effect. |
+| [`pub fn header(&self) -> LedgerHeader`](../../../stellar-colibri-testkit/src/env/mod.rs#L259) | Copy the working XDR header including sequence, close time, reserves and fees. After `Self::advance_time`, `getLatestLedger` still describes the previous close until the next one. |
+| [`pub fn set_mode(&self, mode: CloseMode)`](../../../stellar-colibri-testkit/src/env/mod.rs#L263) | Switch scheduling without flushing the pending queue. |
+| [`pub fn set_base_fee(&self, fee: u32)`](../../../stellar-colibri-testkit/src/env/mod.rs#L267) | Change the per-operation inclusion floor in stroops for subsequent admissions and closes. |
+| [`pub fn configure(&self, setting: ConfigSettingEntry) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/mod.rs#L273) | Set a protocol cost or limit entry. Invalid fee or TTL settings leave the ledger intact. |
+| [`pub fn create_account(&self, id: &AccountId, balance: i64) -> EnvResult<AccountEntry>`](../../../stellar-colibri-testkit/src/env/mod.rs#L279) | Create a fixture account with an XLM balance in stroops and return its stored XDR. Requires an absent account and at least twice the current base reserve. The initial sequence is the current ledger number shifted left 32 bits. No fee or event is produced. |
+| [`pub fn fund(&self, id: &AccountId) -> EnvResult<AccountEntry>`](../../../stellar-colibri-testkit/src/env/mod.rs#L283) | Fund an absent account at the configured starting balance. Existing balances are unchanged. |
+| [`pub fn balance(&self, id: &AccountId) -> Option<i64>`](../../../stellar-colibri-testkit/src/env/mod.rs#L293) | Current XLM balance in stroops. A missing account returns None. |
+| [`pub fn entry(&self, key: &LedgerKey) -> Option<LedgerEntry>`](../../../stellar-colibri-testkit/src/env/mod.rs#L297) | Look up a live XDR entry with its last modification sequence and sponsorship extension. |
+| [`pub fn archived_entry(&self, key: &LedgerKey) -> Option<LedgerEntry>`](../../../stellar-colibri-testkit/src/env/mod.rs#L303) | Read the retained value of expired persistent data or contract code. Live, missing and discarded temporary keys return None. This inspection neither makes the entry live nor charges rent. |
+| [`pub fn put_archived_entry(&self, entry: LedgerEntry, live_until: u32) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/mod.rs#L316) | Seed the archive without closing ledgers. The entry must be persistent contract data or code. Its last live ledger must precede the current sequence and cannot predate its last modification. Reject duplicate keys. Use a restore operation or a host invocation to bring the value back. |
+| [`pub fn put_entry(&self, entry: LedgerEntry, live_until: Option<u32>) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/mod.rs#L344) | Insert or replace a fixture without executing a transaction. Pass `None` for classic entries. For contract data or code, supply the inclusive last live sequence, at least the current ledger. Supply a complete [LedgerEntry] with a valid modification sequence. Invalid combinations fail before insertion. Use `Self::put_entry_with_ttl` for a captured TTL record, `Self::put_archived_entry` for expired state and `Self::configure` for protocol settings. |
+| [`pub fn put_entry_with_ttl(&self, entry: LedgerEntry, ttl: LedgerEntry) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/mod.rs#L352) | Install a contract data or code entry with the complete matching TTL entry. Use this for replay when the TTL has its own modification sequence or extension. Both arguments are ledger entries, as recorded by `LedgerEntryChange::State`. Replaces both values atomically. Invalid entries, a mismatched key hash, future modifications and expired lifetimes leave the ledger unchanged. |
+| [`pub fn advance_time(&self, seconds: u64) -> EnvResult<u64>`](../../../stellar-colibri-testkit/src/env/mod.rs#L379) | Add a delta in seconds and return the new Unix timestamp. Does not close a ledger, run pending work or age storage. Overflow returns `EnvError::Invalid` and leaves the clock unchanged. Use `Self::advance_ledgers` for a deadline expressed in ledger numbers. |
+| [`pub fn close_ledger(&self) -> EnvResult<Vec<Receipt>>`](../../../stellar-colibri-testkit/src/env/mod.rs#L384) | Close one ledger and return receipts in application order. Bids that did not fit remain pending without a fee debit or sequence change. |
+| [`pub fn advance_ledgers(&self, count: u32) -> EnvResult<u32>`](../../../stellar-colibri-testkit/src/env/mod.rs#L393) | Close `count` consecutive ledgers and return the final sequence. Zero leaves state unchanged. Each close considers pending work, updates storage lifetimes and adds `EnvConfig::close_seconds`. Rejects sequence or timestamp overflow before the first close. For each close's receipts, call `Self::close_ledger` in a loop. |
+| [`pub fn pending(&self) -> Vec<TransactionEnvelope>`](../../../stellar-colibri-testkit/src/env/mod.rs#L402) | Inspect queued envelopes in admission order. |
+| [`pub fn simulate(&self, envelope: &TransactionEnvelope) -> EnvResult<Value>`](../../../stellar-colibri-testkit/src/env/mod.rs#L409) | Preview a single Soroban operation without committing it. The envelope must have no memo. Invalid inputs can return an error. Inspect the successful RPC result for an `error` field before decoding `transactionData`. Requested resources include safety margins. Use `Receipt::host_metrics` for actual execution counters. |
+| [`pub fn submit(&self, envelope: TransactionEnvelope) -> EnvResult<Admission>`](../../../stellar-colibri-testkit/src/env/mod.rs#L417) | Validate a signed envelope and return its [Admission]. Inspect that value even on `Ok`. In automatic mode a new admission closes the ledger before returning `Admission::Pending`. In manual mode call `Self::close_ledger` and look up the hash with `Self::receipt`. Repeating a known hash returns `Admission::Duplicate` without enqueuing another copy. |
+| [`pub fn execute(&self, envelope: TransactionEnvelope) -> EnvResult<Receipt>`](../../../stellar-colibri-testkit/src/env/mod.rs#L423) | Submit and force a close even in manual mode. Includes previously pending work. Returns `EnvError::Deferred` with the hash if congestion delays inclusion. Admission failures return an error. Inspect `Receipt::is_success` for execution failures. |
+| [`pub fn receipt(&self, id: &[u8; 32]) -> Option<Receipt>`](../../../stellar-colibri-testkit/src/env/mod.rs#L429) | Copy the receipt for a confirmed transaction by its 32-byte network hash. A fee bump uses the outer hash. Missing, pending and no-longer-retained transactions all return `None`. A receipt can represent a failure. Check `Receipt::is_success`. |
+| [`pub fn snapshot(&self) -> Snapshot`](../../../stellar-colibri-testkit/src/env/mod.rs#L433) | Take an immutable copy-on-write snapshot including queue and history. Excludes transport faults and timers. |
+| [`pub fn fork(&self) -> Self`](../../../stellar-colibri-testkit/src/env/mod.rs#L450) | Start an isolated ledger from the current state, sharing immutable data until a write. This is equivalent to `self.snapshot().restore()`. Cloning a handle instead shares writes. Build new clients from the fork. Existing clients still point at the parent. |
+| [`pub fn fail_next(&self, fault: RpcFault)`](../../../stellar-colibri-testkit/src/env/mod.rs#L456) | Replace any armed failure with a fault for the next RPC method on this shared ledger. Prepare the envelope before arming a submission failure. An intervening RPC read consumes it. Direct controls and inspection methods do not consume the fault. |
+| [`pub fn client(&self) -> Client`](../../../stellar-colibri-testkit/src/env/native.rs#L65) | A normal Colibri client whose RPC and HTTP requests stay inside this environment. Its transaction builder observes ledger time. No listener or Docker process is needed. Pass the returned client directly to the application. Its placeholder URL cannot be used by an external HTTP client. Use `Self::serve` for a real loopback URL. |
+| [`pub async fn serve(&self) -> EnvResult<Server>`](../../../stellar-colibri-testkit/src/env/native.rs#L91) | Listen on a system-assigned loopback port. Keep the returned guard alive. Requires a Tokio runtime with I/O enabled. The returned [Server] shares this ledger. A normal client built from `Server::network_config` uses its own system clock. |
+| [`pub async fn serve_on(&self, port: u16) -> EnvResult<Server>`](../../../stellar-colibri-testkit/src/env/native.rs#L96) | Bind the HTTP endpoints to 127.0.0.1 on a specific port. Pass zero to ask the OS. Returns an I/O error if the port is unavailable. Requires a Tokio runtime with I/O. |
+| [`pub fn interval(&self, period: Duration) -> EnvResult<LedgerTimer>`](../../../stellar-colibri-testkit/src/env/native.rs#L115) | Enter manual mode and close ledgers on a wall-clock interval. A zero duration is rejected. Each tick advances simulated time by `EnvConfig::close_seconds`. The first close follows the first real-time period. Dropping the guard stops the task and keeps manual mode. Restore `CloseMode::Auto` explicitly to close on the next admission. |
 | [`pub fn for_network(preset: NetworkPreset) -> Self`](../../../stellar-colibri-testkit/src/env/profiles.rs#L96) | Start an empty local ledger with the preset's fees, limits, rent and archival policy. To customize the genesis time, queue or closing policy set `EnvConfig::preset` directly. |
 | [`pub fn setting(&self, id: ConfigSettingId) -> Option<ConfigSettingEntry>`](../../../stellar-colibri-testkit/src/env/profiles.rs#L106) | Read an active XDR setting, including changes from `Self::configure`. Returns None if this setting is absent. |
 | [`pub fn settings_request() -> Value`](../../../stellar-colibri-testkit/src/env/profiles.rs#L130) | Build the JSON parameters for a single read-only `getLedgerEntries` request for all protocol 30 configuration entries, including rent samples. This method performs no I/O. Pass the RPC result to `Self::load_settings`. |
 | [`pub fn load_settings(&self, response: &Value) -> EnvResult<()>`](../../../stellar-colibri-testkit/src/env/profiles.rs#L140) | Atomically load a complete protocol 30 `getLedgerEntries` result in base64 format. Duplicate, missing, mismatched and invalid settings are rejected before any edits become visible. Existing contract and account data, the signing domain, the clock and header fields such as base fee do not change. This replaces any previous fee or Soroban lane overrides in the settings. Take a snapshot after loading to reuse the same moving rent window offline. |
-| [`pub fn rpc(&self, method: &str, params: Value) -> EnvResult<Value>`](../../../stellar-colibri-testkit/src/env/rpc.rs#L155) | Call a named Stellar RPC method with JSON parameters. Returns its result without an envelope. A lost response returns an I/O error after the normal state transition. |
-| [`pub fn json_rpc(&self, request: Value) -> EnvResult<Value>`](../../../stellar-colibri-testkit/src/env/rpc.rs#L169) | Process a single JSON-RPC 2.0 request. Protocol errors are encoded in the response. An injected transport fault propagates separately. |
+| [`pub fn rpc(&self, method: &str, params: Value) -> EnvResult<Value>`](../../../stellar-colibri-testkit/src/env/rpc.rs#L168) | Call a named Stellar RPC method with JSON parameters. Returns its result without an envelope. Pass named parameters including base64 XDR where required. The returned value is the method result, including any simulation error or transaction status. Use `Self::json_rpc` for a JSON-RPC envelope with an ID and protocol error code. A lost response returns an I/O error after the normal state transition. |
+| [`pub fn json_rpc(&self, request: Value) -> EnvResult<Value>`](../../../stellar-colibri-testkit/src/env/rpc.rs#L182) | Process a single JSON-RPC 2.0 request. Protocol errors are encoded in the response. An injected transport fault propagates separately. |
 
 **Conversions and other implementations**
 
@@ -335,4 +352,4 @@ Wasm-compatible interface for TypeScript. Calls use the same engine as [StellarE
 
 ## Import xdr
 
-The protocol types used in SDK signatures. Use this module to keep wire types compatible. Imported from `stellar_xdr`. [Import](../../../stellar-colibri-testkit/src/env/mod.rs#L12)
+The protocol types used in SDK signatures. Use this module to keep wire types compatible. Imported from `stellar_xdr`. [Import](../../../stellar-colibri-testkit/src/env/mod.rs#L14)

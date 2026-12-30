@@ -32,3 +32,79 @@ path = "server.rs"
 [[bin]]
 name = "env-surge"
 path = "surge.rs"
+
+[[bin]]
+name = "env-accounts"
+path = "accounts.rs"
+
+[[bin]]
+name = "env-archive"
+path = "archive.rs"
+
+[[bin]]
+name = "env-asset"
+path = "asset.rs"
+
+[[bin]]
+name = "env-events"
+path = "events.rs"
+
+[[bin]]
+name = "env-extend"
+path = "extend.rs"
+
+[[bin]]
+name = "env-fees"
+path = "fees.rs"
+
+[[bin]]
+name = "env-fork"
+path = "fork.rs"
+
+[[bin]]
+name = "env-history"
+path = "history.rs"
+
+[[bin]]
+name = "env-ledgers"
+path = "ledgers.rs"
+
+[[bin]]
+name = "env-presets"
+path = "presets.rs"
+
+[[bin]]
+name = "env-queue"
+path = "queue.rs"
+
+[[bin]]
+name = "env-recovery"
+path = "recovery.rs"
+
+[[bin]]
+name = "env-restore"
+path = "restore.rs"
+
+[[bin]]
+name = "env-rollback"
+path = "rollback.rs"
+
+[[bin]]
+name = "env-settings"
+path = "settings.rs"
+
+[[bin]]
+name = "env-simulation"
+path = "simulation.rs"
+
+[[bin]]
+name = "env-snapshot"
+path = "snapshot.rs"
+
+[[bin]]
+name = "env-time"
+path = "time.rs"
+
+[[bin]]
+name = "env-timer"
+path = "timer.rs"

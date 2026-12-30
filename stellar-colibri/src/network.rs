@@ -47,6 +47,24 @@ pub struct Endpoints {
 }
 
 /// A write-once identity with independently optional service endpoints.
+///
+/// The passphrase identifies the signature domain. An RPC URL chooses a provider.
+/// Changing only the provider keeps the same network ID. Check that a custom endpoint
+/// actually serves that network before signing. An HTTP URL requires an explicit
+/// opt-in and is useful for a trusted local test server.
+///
+/// ```rust
+/// use stellar_colibri::{NetworkConfig, network::Endpoints};
+///
+/// let original = NetworkConfig::testnet();
+/// let alternate = original.clone().with_endpoints(Endpoints {
+///     rpc_url: Some("https://rpc.example.org".into()),
+///     ..Default::default()
+/// });
+/// assert_eq!(alternate.network_id(), original.network_id());
+/// assert_ne!(alternate.rpc_url(), original.rpc_url());
+/// assert_ne!(alternate.network_id(), NetworkConfig::mainnet().network_id());
+/// ```
 #[derive(Clone, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct NetworkConfig {

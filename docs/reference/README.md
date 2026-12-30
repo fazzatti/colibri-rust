@@ -81,7 +81,7 @@ Open the [`stellar_colibri_testkit`](testkit/README.md) crate root for direct im
 
 | Module | Purpose | Guide |
 | --- | --- | --- |
-| [`env`](testkit/env.md) | [StellarEnv] · [EnvConfig] · [Snapshot] · [Receipt] · [WebEnv] # Stellar Colibri environment | [Test applications on an in-memory ledger](../guides/environment.md) |
+| [`env`](testkit/env.md) | In-memory Stellar ledger for testing client applications, transaction submission and Soroban execution. | [Test applications on an in-memory ledger](../guides/environment.md) |
 | [`image_tags`](testkit/image-tags.md) | Common moving image tags. Arbitrary pinned tags also work. | [Start, share and remove Stellar Quickstart](../guides/quickstart.md) |
 | [`recorder`](testkit/recorder.md) | Structured observations of Rust tests and Colibri pipelines. | [Record tests and inspect execution evidence](../guides/recorder.md) |
 | [`recorder::cli`](testkit/recorder-cli.md) | Run a native test command with opt-in evidence and preserved console output. | [Record tests and inspect execution evidence](../guides/recorder.md) |

@@ -4,6 +4,10 @@
 
 Import this crate as `stellar_colibri_bindgen`. Select a module for its complete signatures. The re-exports below are shorter paths to those same definitions.
 
+## Walkthroughs
+
+- [Call generated methods and handle ABI changes](../../guides/generated.md)
+
 ## Modules
 
 | Module | Purpose |
@@ -110,28 +114,28 @@ Render a client as an embeddable Rust module or as a standalone Cargo crate. Cal
 
 ## Struct GenerateBindingsOptions
 
-Names, output layout and optional origin information for one generation plan.
+Names, output layout and optional origin information for one generation plan. Choose `Output::Files` for a module inside an existing crate. To generate an independent library, use `Output::Package` and supply a Cargo package name. `Self::validate` checks that combination before any project or Wasm is loaded.
 
-`pub struct GenerateBindingsOptions` · [Source](../../../stellar-colibri-bindgen/src/lib.rs#L46)
+`pub struct GenerateBindingsOptions` · [Source](../../../stellar-colibri-bindgen/src/lib.rs#L63)
 
-[Default implementation](../../../stellar-colibri-bindgen/src/lib.rs#L58).
+[Default implementation](../../../stellar-colibri-bindgen/src/lib.rs#L75).
 
 | Public field | Initial value | Behavior |
 | --- | --- | --- |
-| [`client_name: String`](../../../stellar-colibri-bindgen/src/lib.rs#L48) | `"ContractClient"` | Public Rust type used to call the contract. |
-| [`output: Output`](../../../stellar-colibri-bindgen/src/lib.rs#L50) | `Output::Files` | Module files or a complete Cargo package. |
-| [`package_name: Option<String>`](../../../stellar-colibri-bindgen/src/lib.rs#L52) | `None` | Required for package output and omitted for module output. |
-| [`include_colibri: bool`](../../../stellar-colibri-bindgen/src/lib.rs#L54) | `true` | Include the convenience re-export of the Colibri runtime. |
-| [`provenance: Option<BindingProvenance>`](../../../stellar-colibri-bindgen/src/lib.rs#L56) | `None` | Optional source observation saved with the generated code. |
+| [`client_name: String`](../../../stellar-colibri-bindgen/src/lib.rs#L65) | `"ContractClient"` | Public Rust type used to call the contract. |
+| [`output: Output`](../../../stellar-colibri-bindgen/src/lib.rs#L67) | `Output::Files` | Module files or a complete Cargo package. |
+| [`package_name: Option<String>`](../../../stellar-colibri-bindgen/src/lib.rs#L69) | `None` | Required for package output and omitted for module output. |
+| [`include_colibri: bool`](../../../stellar-colibri-bindgen/src/lib.rs#L71) | `true` | Include the convenience re-export of the Colibri runtime. |
+| [`provenance: Option<BindingProvenance>`](../../../stellar-colibri-bindgen/src/lib.rs#L73) | `None` | Optional source observation saved with the generated code. |
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn from_json(text: &str) -> Result<Self>`](../../../stellar-colibri-bindgen/src/lib.rs#L71) | Parse a camel-case JSON configuration, rejecting unknown options. |
+| [`pub fn from_json(text: &str) -> Result<Self>`](../../../stellar-colibri-bindgen/src/lib.rs#L88) | Parse a camel-case JSON configuration, rejecting unknown options. |
 | [`pub fn validate(&self) -> Result<()>`](../../../stellar-colibri-bindgen/src/names.rs#L138) | Check both client naming and the selected package or module layout. |
 
 | Trait implementation | Behavior |
 | --- | --- |
-| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri-bindgen/src/lib.rs#L44) | Write the value through a Serde serializer. |
+| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri-bindgen/src/lib.rs#L61) | Write the value through a Serde serializer. |
 
 ## Constant GENERATED_MARKER
 
@@ -143,19 +147,19 @@ Ownership marker checked before replacing an existing generated file.
 
 In-memory plan ready for review before making any filesystem changes.
 
-`pub struct GeneratedBindings` · [Source](../../../stellar-colibri-bindgen/src/lib.rs#L77)
+`pub struct GeneratedBindings` · [Source](../../../stellar-colibri-bindgen/src/lib.rs#L94)
 
-[Default implementation](../../../stellar-colibri-bindgen/src/lib.rs#L76).
+[Default implementation](../../../stellar-colibri-bindgen/src/lib.rs#L93).
 
 | Public field | Initial value | Behavior |
 | --- | --- | --- |
-| [`files: BTreeMap<String, String>`](../../../stellar-colibri-bindgen/src/lib.rs#L79) | `BTreeMap::new()` | Deterministic outputs, replaceable only with explicit force and a marker. |
-| [`scaffold: BTreeMap<String, String>`](../../../stellar-colibri-bindgen/src/lib.rs#L81) | `BTreeMap::new()` | Created once and never overwritten by a later generation. |
-| [`warnings: Vec<String>`](../../../stellar-colibri-bindgen/src/lib.rs#L83) | `Vec::new()` | Nonfatal issues, including resolved name collisions. |
+| [`files: BTreeMap<String, String>`](../../../stellar-colibri-bindgen/src/lib.rs#L96) | `BTreeMap::new()` | Deterministic outputs, replaceable only with explicit force and a marker. |
+| [`scaffold: BTreeMap<String, String>`](../../../stellar-colibri-bindgen/src/lib.rs#L98) | `BTreeMap::new()` | Created once and never overwritten by a later generation. |
+| [`warnings: Vec<String>`](../../../stellar-colibri-bindgen/src/lib.rs#L100) | `Vec::new()` | Nonfatal issues, including resolved name collisions. |
 
 | Trait implementation | Behavior |
 | --- | --- |
-| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri-bindgen/src/lib.rs#L76) | Write the value through a Serde serializer. |
+| `Serialize` · [`fn serialize<__S>(&self, __serializer: __S) -> Result<__S::Ok, __S::Error> where __S: Serializer`](../../../stellar-colibri-bindgen/src/lib.rs#L93) | Write the value through a Serde serializer. |
 
 ## Function load_binding_source
 

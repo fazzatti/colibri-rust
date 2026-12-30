@@ -325,19 +325,19 @@ Re-export of [`stellar_colibri::ColibriError`](../runtime/error.md#struct-colibr
 
 ## Struct ContractBuildVerifier
 
-Reusable verifier with a customizable Convee pipeline.
+Reusable verifier with a customizable Convee pipeline. Initialize the verifier once with the policies and adapters allowed by your application. Validating the pipeline does not execute a build. Calling `Self::verify` can retrieve source and images and run a builder. Check the returned status before treating a completed request as a byte match.
 
-`pub struct ContractBuildVerifier` · [Source](../../../stellar-colibri-verify/src/verifier.rs#L4)
+`pub struct ContractBuildVerifier` · [Source](../../../stellar-colibri-verify/src/verifier.rs#L24)
 
 | Public field | Behavior |
 | --- | --- |
-| [`verification_pipe: BuildVerificationPipeline`](../../../stellar-colibri-verify/src/verifier.rs#L6) | Inspect, decorate or replace the verification steps before running. |
+| [`verification_pipe: BuildVerificationPipeline`](../../../stellar-colibri-verify/src/verifier.rs#L26) | Inspect, decorate or replace the verification steps before running. |
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn new(options: ContractBuildVerifierOptions) -> Result<Self>`](../../../stellar-colibri-verify/src/verifier.rs#L10) | Validate options, configure adapters and register plugins in order. |
-| [`pub async fn verify(&self, input: ContractBuildVerificationInput) -> Result<ContractBuildVerificationResult>`](../../../stellar-colibri-verify/src/verifier.rs#L20) | Run a typed build verification request. |
-| [`pub async fn verify_json(&self, value: Value) -> Result<ContractBuildVerificationResult>`](../../../stellar-colibri-verify/src/verifier.rs#L27) | Validate a JSON request before running the same verification pipeline. |
+| [`pub fn new(options: ContractBuildVerifierOptions) -> Result<Self>`](../../../stellar-colibri-verify/src/verifier.rs#L33) | Validate options, configure adapters and register plugins in order. All budgets must be positive, including `max_redirects`, `max_log_bytes` and `max_log_events`. A zero returns `BLDV_000`. Use `crate::normalize_build_verification_limits` to check a policy offline. |
+| [`pub async fn verify(&self, input: ContractBuildVerificationInput) -> Result<ContractBuildVerificationResult>`](../../../stellar-colibri-verify/src/verifier.rs#L43) | Run a typed build verification request. |
+| [`pub async fn verify_json(&self, value: Value) -> Result<ContractBuildVerificationResult>`](../../../stellar-colibri-verify/src/verifier.rs#L50) | Validate a JSON request before running the same verification pipeline. |
 
 **Conversions and other implementations**
 
@@ -457,4 +457,4 @@ Limits, logging and time source shared by all stages.
 
 Create a verifier for a single request and return the resulting report.
 
-`pub async fn verify_contract_build(input: ContractBuildVerificationInput, options: ContractBuildVerifierOptions) -> Result<ContractBuildVerificationResult>` · [Source](../../../stellar-colibri-verify/src/verifier.rs#L34)
+`pub async fn verify_contract_build(input: ContractBuildVerificationInput, options: ContractBuildVerifierOptions) -> Result<ContractBuildVerificationResult>` · [Source](../../../stellar-colibri-verify/src/verifier.rs#L57)

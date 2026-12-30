@@ -62,6 +62,27 @@ impl Shared {
     }
 }
 /// Clone for another task or test. Records are synchronized, attribution is task-local.
+///
+/// Create an observer with [Self::observer] for the test source file. Each capture returns the
+/// wrapped result. [Self::report] takes a snapshot of records collected so far.
+/// Select the capture level before recording and inspect evidence for sensitive
+/// payloads before sharing it.
+///
+/// ```rust
+/// use stellar_colibri::{Amount, Result};
+/// use stellar_colibri_testkit::ExecutionRecorder;
+///
+/// fn main() -> Result<()> {
+///     let recorder = ExecutionRecorder::default();
+///     let observer = recorder.observer("tests/amount.rs");
+///     let before = recorder.report();
+///     let value = observer.capture_sync("parse XLM", || "0.0000001".parse::<Amount>())?;
+///     assert_eq!(value.stroops(), 1);
+///     assert!(before.records.is_empty());
+///     assert_eq!(recorder.report().records.len(), 1);
+///     Ok(())
+/// }
+/// ```
 #[derive(Clone)]
 pub struct ExecutionRecorder(Arc<Shared>);
 /// Test-facing name for the shared execution recorder.

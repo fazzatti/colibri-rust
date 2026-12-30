@@ -151,7 +151,20 @@ impl Receipt {
 }
 impl StellarEnv {
     /// Call a named Stellar RPC method with JSON parameters. Returns its result without an envelope.
+    /// Pass named parameters including base64 XDR where required. The returned value is
+    /// the method result, including any simulation error or transaction status.
+    /// Use [Self::json_rpc] for a JSON-RPC envelope with an ID and protocol error code.
     /// A lost response returns an I/O error after the normal state transition.
+    ///
+    /// ```rust
+    /// use serde_json::json;
+    /// use stellar_colibri_testkit::env::{RpcFault, StellarEnv};
+    /// let env = StellarEnv::new();
+    /// env.fail_next(RpcFault::Unavailable);
+    /// assert!(env.rpc("getHealth", json!({})).is_err());
+    /// assert_eq!(env.rpc("getHealth", json!({}))?["latestLedger"], 1);
+    /// # Ok::<(), stellar_colibri_testkit::env::EnvError>(())
+    /// ```
     pub fn rpc(&self, method: &str, params: Value) -> EnvResult<Value> {
         let mut s = self.state();
         let fault = s.fault.take();

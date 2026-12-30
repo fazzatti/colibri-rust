@@ -1,3 +1,5 @@
+//! In-memory Stellar ledger for testing client applications, transaction submission and Soroban execution.
+//!
 //! [StellarEnv] · [EnvConfig] · [Snapshot] · [Receipt] · [WebEnv]
 #![doc = include_str!("README.md")]
 #![deny(missing_docs)]
@@ -104,7 +106,25 @@ pub enum CloseMode {
     Manual,
 }
 
-/// A standalone, protocol 30 network. Monetary amounts use stroops.
+/// Genesis settings for a standalone protocol 30 ledger. Monetary amounts use stroops.
+///
+/// Pass this to [StellarEnv::with_config]. Set `timestamp` and `sequence` explicitly for replay.
+/// A preset loads network parameters without fetching accounts, changing the signature
+/// domain or opening an RPC connection. See [NetworkPreset] for the captured ledgers.
+///
+/// ```rust
+/// use stellar_colibri_testkit::env::{CloseMode, EnvConfig, NetworkPreset, StellarEnv};
+///
+/// let env = StellarEnv::with_config(EnvConfig {
+///     preset: Some(NetworkPreset::Testnet),
+///     timestamp: 1_700_000_000,
+///     mode: CloseMode::Manual,
+///     ..Default::default()
+/// })?;
+/// assert_eq!(env.header().max_tx_set_size, 200);
+/// assert!(env.pending().is_empty());
+/// # Ok::<(), stellar_colibri_testkit::env::EnvError>(())
+/// ```
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(default, deny_unknown_fields, rename_all = "camelCase")]
 pub struct EnvConfig {
@@ -130,11 +150,12 @@ pub struct EnvConfig {
     pub funding: i64,
     /// Maximum pending envelopes, 1 through 4095 so fee events fit the operation index. Defaults to 100.
     pub capacity: u32,
-    /// Number of closed ledgers retained for transaction, event and ledger queries.
+    /// Closed ledgers retained for transaction, event and ledger queries, including the latest.
+    /// Defaults to 1,024. Must be positive. Older receipts disappear without reversing their effects.
     pub history: u32,
-    /// Automatic or explicit ledger close.
+    /// Defaults to [CloseMode::Auto]. Select [CloseMode::Manual] to inspect the queue.
     pub mode: CloseMode,
-    /// Seed used when deriving deterministic host randomness.
+    /// Input to deterministic host randomness. Defaults to 32 zero bytes. Independent of account keys.
     pub seed: [u8; 32],
 }
 fn genesis_time() -> u64 {
@@ -208,11 +229,15 @@ impl Default for StellarEnv {
     }
 }
 impl StellarEnv {
-    /// Start a fresh standalone ledger with the protocol 30 cost tables.
+    /// Start at ledger 1 with no application accounts or contracts. Uses [EnvConfig::default].
+    /// Use [Self::for_network] to choose an explicit profile or [Self::with_config] to fix the clock.
     pub fn new() -> Self {
         Self::with_config(EnvConfig::default()).expect("valid default network")
     }
-    /// Start a fresh network. Reject invalid limits before constructing the ledger.
+    /// Validate the genesis policy and create a fresh ledger.
+    ///
+    /// Returns [EnvError::Invalid] for a blank passphrase, invalid sequence, zero close
+    /// interval or history, invalid queue or surge limits, or funding below twice the base reserve.
     pub fn with_config(config: EnvConfig) -> EnvResult<Self> {
         config.validate()?;
         Ok(Self::from_state(State::new(config)))
@@ -224,11 +249,13 @@ impl StellarEnv {
         self.0.lock().expect("ledger lock poisoned")
     }
 
-    /// Current policy including the original genesis timestamp and sequence.
+    /// Copy the running policy. `timestamp` and `sequence` retain their genesis values.
+    /// Read [Self::header] for the current clock and height. Editing this copy has no effect.
     pub fn config(&self) -> EnvConfig {
         self.state().cfg.clone()
     }
-    /// Current ledger header including sequence, close time, reserves and fees.
+    /// Copy the working XDR header including sequence, close time, reserves and fees.
+    /// After [Self::advance_time], `getLatestLedger` still describes the previous close until the next one.
     pub fn header(&self) -> LedgerHeader {
         self.state().book.header.clone()
     }
@@ -246,7 +273,9 @@ impl StellarEnv {
     pub fn configure(&self, setting: ConfigSettingEntry) -> EnvResult<()> {
         self.apply_settings([LedgerEntryData::ConfigSetting(setting)])
     }
-    /// Create a fixture account with a balance in stroops. Reject duplicates and underfunding.
+    /// Create a fixture account with an XLM balance in stroops and return its stored XDR.
+    /// Requires an absent account and at least twice the current base reserve. The initial
+    /// sequence is the current ledger number shifted left 32 bits. No fee or event is produced.
     pub fn create_account(&self, id: &AccountId, balance: i64) -> EnvResult<AccountEntry> {
         self.state().book.create(id, balance)
     }
@@ -305,7 +334,13 @@ impl StellarEnv {
         Arc::make_mut(&mut book.entries).insert(key, entry);
         Ok(())
     }
-    /// Install a test fixture without running a transaction. Contract entries require a live-until ledger.
+    /// Insert or replace a fixture without executing a transaction.
+    ///
+    /// Pass `None` for classic entries. For contract data or code, supply the inclusive last
+    /// live sequence, at least the current ledger. Supply a complete [LedgerEntry] with a
+    /// valid modification sequence. Invalid combinations fail before insertion.
+    /// Use [Self::put_entry_with_ttl] for a captured TTL record, [Self::put_archived_entry]
+    /// for expired state and [Self::configure] for protocol settings.
     pub fn put_entry(&self, entry: LedgerEntry, live_until: Option<u32>) -> EnvResult<()> {
         self.state().book.put_fixture(entry, live_until)
     }
@@ -327,7 +362,20 @@ impl StellarEnv {
         Arc::make_mut(&mut book.entries).insert(key, ttl);
         Ok(())
     }
-    /// Move the test clock forward by whole seconds without advancing sequence or expiring TTLs.
+    /// Add a delta in seconds and return the new Unix timestamp.
+    ///
+    /// Does not close a ledger, run pending work or age storage. Overflow returns
+    /// [EnvError::Invalid] and leaves the clock unchanged. Use [Self::advance_ledgers]
+    /// for a deadline expressed in ledger numbers.
+    ///
+    /// ```rust
+    /// use stellar_colibri_testkit::env::StellarEnv;
+    /// let env = StellarEnv::new();
+    /// let start = env.header();
+    /// assert_eq!(env.advance_time(60)?, start.scp_value.close_time.0 + 60);
+    /// assert_eq!(env.header().ledger_seq, start.ledger_seq);
+    /// # Ok::<(), stellar_colibri_testkit::env::EnvError>(())
+    /// ```
     pub fn advance_time(&self, seconds: u64) -> EnvResult<u64> {
         self.state().book.advance_time(seconds)
     }
@@ -338,7 +386,10 @@ impl StellarEnv {
         state.check_advance(1)?;
         Ok(state.commit())
     }
-    /// Close consecutive ledgers, including queued work. Returns the new sequence number.
+    /// Close `count` consecutive ledgers and return the final sequence. Zero leaves state unchanged.
+    /// Each close considers pending work, updates storage lifetimes and adds [EnvConfig::close_seconds].
+    /// Rejects sequence or timestamp overflow before the first close. For each close's receipts,
+    /// call [Self::close_ledger] in a loop.
     pub fn advance_ledgers(&self, count: u32) -> EnvResult<u32> {
         let mut state = self.state();
         state.check_advance(count)?;
@@ -351,12 +402,18 @@ impl StellarEnv {
     pub fn pending(&self) -> Vec<TransactionEnvelope> {
         self.state().queue.clone()
     }
-    /// Run a read-only Soroban preflight. Returns a Stellar RPC simulation result including any host error.
+    /// Preview a single Soroban operation without committing it. The envelope must have no memo.
+    /// Invalid inputs can return an error. Inspect the successful RPC result for an `error`
+    /// field before decoding `transactionData`. Requested resources include safety margins.
+    /// Use [Receipt::host_metrics] for actual execution counters.
     pub fn simulate(&self, envelope: &TransactionEnvelope) -> EnvResult<Value> {
         self.state()
             .simulate(envelope, &json!({"useUpgradedAuth":true}))
     }
-    /// Validate and enqueue. In automatic mode commit the ledger before returning the acknowledgement.
+    /// Validate a signed envelope and return its [Admission]. Inspect that value even on `Ok`.
+    /// In automatic mode a new admission closes the ledger before returning [Admission::Pending].
+    /// In manual mode call [Self::close_ledger] and look up the hash with [Self::receipt].
+    /// Repeating a known hash returns [Admission::Duplicate] without enqueuing another copy.
     pub fn submit(&self, envelope: TransactionEnvelope) -> EnvResult<Admission> {
         self.state().submit(envelope)
     }
@@ -366,7 +423,9 @@ impl StellarEnv {
     pub fn execute(&self, envelope: TransactionEnvelope) -> EnvResult<Receipt> {
         self.state().execute(envelope)
     }
-    /// Look up a confirmed transaction by its network hash, within retained history.
+    /// Copy the receipt for a confirmed transaction by its 32-byte network hash.
+    /// A fee bump uses the outer hash. Missing, pending and no-longer-retained transactions
+    /// all return `None`. A receipt can represent a failure. Check [Receipt::is_success].
     pub fn receipt(&self, id: &[u8; 32]) -> Option<Receipt> {
         self.state().receipt(id).cloned()
     }
@@ -374,11 +433,26 @@ impl StellarEnv {
     pub fn snapshot(&self) -> Snapshot {
         Snapshot::capture(&self.state())
     }
-    /// Start an isolated ledger from the current state. It shares immutable data until the first write.
+    /// Start an isolated ledger from the current state, sharing immutable data until a write.
+    /// This is equivalent to `self.snapshot().restore()`. Cloning a handle instead shares writes.
+    /// Build new clients from the fork. Existing clients still point at the parent.
+    ///
+    /// ```rust
+    /// use stellar_colibri_testkit::env::StellarEnv;
+    /// let original = StellarEnv::new();
+    /// let shared = original.clone();
+    /// let isolated = original.fork();
+    /// isolated.set_base_fee(350);
+    /// shared.set_base_fee(200);
+    /// assert_eq!(original.fees().base, 200);
+    /// assert_eq!(isolated.fees().base, 350);
+    /// ```
     pub fn fork(&self) -> Self {
         self.snapshot().restore()
     }
-    /// Install a one-shot failure on the next RPC method.
+    /// Replace any armed failure with a fault for the next RPC method on this shared ledger.
+    /// Prepare the envelope before arming a submission failure. An intervening RPC read
+    /// consumes it. Direct controls and inspection methods do not consume the fault.
     pub fn fail_next(&self, fault: RpcFault) {
         self.state().fault = Some(fault);
     }

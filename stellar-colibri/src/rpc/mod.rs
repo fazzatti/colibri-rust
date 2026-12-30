@@ -43,6 +43,33 @@ pub trait RpcTransport: Send + Sync {
 }
 
 /// Shared transport for typed Stellar RPC methods and arbitrary requests.
+///
+/// Prefer a typed method such as [Self::latest_ledger] for a standard request.
+/// [Self::call] decodes a result with a caller-chosen type. An injected
+/// [RpcTransport] returns only the method result. The JSON-RPC envelope
+/// has already been handled at that boundary.
+///
+/// ```rust
+/// use serde_json::{Value, json};
+/// use stellar_colibri::{Result, async_trait, rpc::{RpcClient, RpcTransport}};
+///
+/// struct LocalTip;
+///
+/// #[async_trait]
+/// impl RpcTransport for LocalTip {
+///     async fn request(&self, method: &str, _: Value) -> Result<Value> {
+///         assert_eq!(method, "getLatestLedger");
+///         Ok(json!({"sequence": 37}))
+///     }
+/// }
+///
+/// #[tokio::main]
+/// async fn main() -> Result<()> {
+///     let client = RpcClient::with_transport(LocalTip);
+///     assert_eq!(client.latest_ledger().await?.sequence, 37);
+///     Ok(())
+/// }
+/// ```
 #[derive(Clone)]
 pub struct RpcClient(
     Arc<dyn RpcTransport>,

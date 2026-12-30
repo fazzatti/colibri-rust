@@ -2,6 +2,56 @@
 
 Use these lessons for payment and contract tests you can repeat with a fixed starting time. They use local test accounts. No Docker daemon, public ledger, external funding or prebuilt service is required. Cargo downloads dependencies on the first build. Run the Rust commands from `examples/`.
 
+Start with a single behavior below. Each executable creates a fresh environment and exits with an error if its assertions fail. Keep the public fixture keys local. The [testkit setup and safety notes](../../docs/guides/environment.md) explain how to use these APIs in your own crate.
+
+## Work with time
+
+| Source | Run from `examples/` | What to check |
+| --- | --- | --- |
+| [Advance the clock](time.rs) | `cargo run --locked --bin env-time` | Jump ahead an hour. The ledger sequence stays at 1. |
+| [Close ledgers](ledgers.rs) | `cargo run --locked --bin env-ledgers` | Start at 40, close at seven-second intervals and verify the empty close at 44. |
+| [Drive a polling client](timer.rs) | `cargo run --locked --bin env-timer` | Observe a Tokio timer and stop it without relying on an exact tick count. |
+
+## Arrange and reuse state
+
+| Source | Run from `examples/` | What to check |
+| --- | --- | --- |
+| [Fund an account](accounts.rs) | `cargo run --locked --bin env-accounts` | Check the minimum reserve, duplicate creation and stored XDR. |
+| [Isolate writes](fork.rs) | `cargo run --locked --bin env-fork` | Give the same account different balances on separate branches. |
+| [Save a file](snapshot.rs) | `cargo run --locked --bin env-snapshot` | Reload ledger 50, verify overwrite protection and resume independently. |
+
+## Follow a transaction
+
+| Source | Run from `examples/` | What to check |
+| --- | --- | --- |
+| [Inspect admission](queue.rs) | `cargo run --locked --bin env-queue` | Announce the same payment twice and test a conflicting bid from its source. |
+| [Inspect an included failure](rollback.rs) | `cargo run --locked --bin env-rollback` | The second destination is missing. Check the first balance, fee and sequence. |
+| [Issue classic credit](asset.rs) | `cargo run --locked --bin env-asset` | Open a trustline, issue 12.5 DEMO and compare the client balance with the stored entry. |
+| [Lose an RPC reply](recovery.rs) | `cargo run --locked --bin env-recovery` | Find the original hash and verify that only the intended payment committed. |
+| [Resume a page](history.rs) | `cargo run --locked --bin env-history` | Read the next transaction, then age out its predecessor without undoing the credit. |
+| [Filter a transfer](events.rs) | `cargo run --locked --bin env-events` | Decode the transfer event separately from its fee. |
+
+## Choose network behavior
+
+| Source | Run from `examples/` | What to check |
+| --- | --- | --- |
+| [Compare settings](presets.rs) | `cargo run --locked --bin env-presets` | Read the classic limits and archival lifetimes on the local presets. |
+| [Load an RPC capture](settings.rs) | `cargo run --locked --bin env-settings` | Import Soroban settings and check that an incomplete import changes nothing. |
+| [Change a rate](fees.rs) | `cargo run --locked --bin env-fees` | Adjust inclusion and CPU prices and catch an invalid schedule. |
+
+## Run Soroban and manage storage
+
+| Source | Run from `examples/` | What to check |
+| --- | --- | --- |
+| [Preview an upload](simulation.rs) | `cargo run --locked --bin env-simulation` | Decode the resource estimate and verify that no code was installed. |
+| [Reach expiry](archive.rs) | `cargo run --locked --bin env-archive` | Inspect temporary and persistent data at and after their last live ledger. |
+| [Renew a live value](extend.rs) | `cargo run --locked --bin env-extend` | Sign an extension and verify the separate TTL entry at ledger 43. |
+| [Recover an archived value](restore.rs) | `cargo run --locked --bin env-restore` | Simulate, sign and apply a restoration. Check rent and the new last live ledger. |
+
+[The payment helper](support/payment.rs) builds the signed envelope used by the queue, recovery, history and event examples. [The storage fixture](support/storage.rs) constructs a complete XDR entry. [The TTL transaction helper](support/footprint.rs) shows the shared steps for simulating, pricing and signing an extension or restoration.
+
+The following scenarios combine those controls. See [ledger time](../../docs/guides/environment-time.md), [forking](../../docs/guides/environment-forks.md), [snapshot files](../../docs/guides/environment-snapshots.md) and [state archival](../../docs/guides/environment-archive.md) for the corresponding walkthroughs.
+
 ## Pause and replay a signed payment
 
 ```sh

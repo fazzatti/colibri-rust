@@ -135,9 +135,63 @@
       "group": "network"
     },
     {
+      "target": "environment/accounts.rs",
+      "kind": "binary",
+      "name": "env-accounts",
+      "group": "offline"
+    },
+    {
+      "target": "environment/archive.rs",
+      "kind": "binary",
+      "name": "env-archive",
+      "group": "offline"
+    },
+    {
+      "target": "environment/asset.rs",
+      "kind": "binary",
+      "name": "env-asset",
+      "group": "offline"
+    },
+    {
       "target": "environment/counter.rs",
       "kind": "binary",
       "name": "env-counter",
+      "group": "offline"
+    },
+    {
+      "target": "environment/events.rs",
+      "kind": "binary",
+      "name": "env-events",
+      "group": "offline"
+    },
+    {
+      "target": "environment/extend.rs",
+      "kind": "binary",
+      "name": "env-extend",
+      "group": "offline"
+    },
+    {
+      "target": "environment/fees.rs",
+      "kind": "binary",
+      "name": "env-fees",
+      "group": "offline"
+    },
+    {
+      "target": "environment/fork.rs",
+      "kind": "binary",
+      "name": "env-fork",
+      "group": "offline"
+    },
+    {
+      "target": "environment/history.rs",
+      "kind": "binary",
+      "name": "env-history",
+      "group": "offline"
+    },
+    {
+      "target": "environment/ledgers.rs",
+      "kind": "binary",
+      "name": "env-ledgers",
       "group": "offline"
     },
     {
@@ -147,15 +201,87 @@
       "group": "offline"
     },
     {
+      "target": "environment/presets.rs",
+      "kind": "binary",
+      "name": "env-presets",
+      "group": "offline"
+    },
+    {
+      "target": "environment/queue.rs",
+      "kind": "binary",
+      "name": "env-queue",
+      "group": "offline"
+    },
+    {
+      "target": "environment/recovery.rs",
+      "kind": "binary",
+      "name": "env-recovery",
+      "group": "offline"
+    },
+    {
+      "target": "environment/restore.rs",
+      "kind": "binary",
+      "name": "env-restore",
+      "group": "offline"
+    },
+    {
+      "target": "environment/rollback.rs",
+      "kind": "binary",
+      "name": "env-rollback",
+      "group": "offline"
+    },
+    {
       "target": "environment/server.rs",
       "kind": "binary",
       "name": "env-server",
       "group": "offline"
     },
     {
+      "target": "environment/settings.rs",
+      "kind": "binary",
+      "name": "env-settings",
+      "group": "offline"
+    },
+    {
+      "target": "environment/simulation.rs",
+      "kind": "binary",
+      "name": "env-simulation",
+      "group": "offline"
+    },
+    {
+      "target": "environment/snapshot.rs",
+      "kind": "binary",
+      "name": "env-snapshot",
+      "group": "offline"
+    },
+    {
+      "target": "environment/support/footprint.rs",
+      "kind": "support"
+    },
+    {
+      "target": "environment/support/payment.rs",
+      "kind": "support"
+    },
+    {
+      "target": "environment/support/storage.rs",
+      "kind": "support"
+    },
+    {
       "target": "environment/surge.rs",
       "kind": "binary",
       "name": "env-surge",
+      "group": "offline"
+    },
+    {
+      "target": "environment/time.rs",
+      "kind": "binary",
+      "name": "env-time",
+      "group": "offline"
+    },
+    {
+      "target": "environment/timer.rs",
+      "kind": "binary",
+      "name": "env-timer",
       "group": "offline"
     },
     {

@@ -185,6 +185,22 @@ pub type CheckpointHandler = Arc<dyn Fn(u32) -> BoxFuture<'static, Result<()>> +
 pub type ErrorHandler = Arc<dyn Fn(&ColibriError, u32) -> bool + Send + Sync>;
 /// Inclusive range and optional hooks. Checkpoints name completed ledgers,
 /// while `next_ledger()` names the first ledger to request on resume.
+///
+/// Persist a completed sequence after the handler's effects are durable.
+/// Resume with the next ledger. With an interval of ten, checkpoints fall
+/// on multiples of ten, regardless of the first sequence in this run.
+/// Replayed records need a stable identity for deduplication.
+///
+/// ```rust
+/// use stellar_colibri::streamer::StartOptions;
+///
+/// let completed = 79_u32;
+/// let next = completed.checked_add(1).expect("ledger sequence exhausted");
+/// let range = StartOptions::range(next, 92).on_checkpoint(10, |_| async { Ok(()) });
+/// assert_eq!(range.start_ledger, Some(80));
+/// assert_eq!(range.stop_ledger, Some(92));
+/// assert_eq!(range.checkpoint_interval, 10);
+/// ```
 #[derive(Clone)]
 pub struct StartOptions {
     /// First ledger to process, inclusive.

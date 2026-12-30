@@ -65,7 +65,7 @@ Build, sign, confirm and parse a classic transaction.
 
 Input to the native transaction pipeline.
 
-`pub type ClassicTransactionInput = TransactionInput;` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L137)
+`pub type ClassicTransactionInput = TransactionInput;` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L159)
 
 ## Type alias ClassicTransactionPipeline
 
@@ -154,7 +154,7 @@ Public name of the signed Soroban invocation graph.
 
 Input to the Soroban invocation pipeline.
 
-`pub type InvokeContractInput = TransactionInput;` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L139)
+`pub type InvokeContractInput = TransactionInput;` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L161)
 
 ## Type alias InvokeContractPipeline
 
@@ -291,21 +291,21 @@ Public name of the read-only contract graph.
 
 Simulation-only request, requiring no signing capabilities.
 
-`pub struct ReadFromContractInput` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L142)
+`pub struct ReadFromContractInput` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L164)
 
 | Public field | Behavior |
 | --- | --- |
-| [`operations: Vec<Operation>`](../../../stellar-colibri/src/pipelines/config.rs#L144) | Operations to include in the simulated transaction. |
-| [`source: Option<MuxedAccount>`](../../../stellar-colibri/src/pipelines/config.rs#L146) | Optional transaction source. A temporary key is used when omitted. |
+| [`operations: Vec<Operation>`](../../../stellar-colibri/src/pipelines/config.rs#L166) | Operations to include in the simulated transaction. |
+| [`source: Option<MuxedAccount>`](../../../stellar-colibri/src/pipelines/config.rs#L168) | Optional transaction source. A temporary key is used when omitted. |
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn new(operations: impl IntoIterator<Item = Operation>) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L150) | Start a read with a single operation. |
-| [`pub fn source(self, source: impl Into<MuxedAccount>) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L157) | Set an explicit source for simulation, for example to match caller identity. |
+| [`pub fn new(operations: impl IntoIterator<Item = Operation>) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L172) | Start a read with a single operation. |
+| [`pub fn source(self, source: impl Into<MuxedAccount>) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L179) | Set an explicit source for simulation, for example to match caller identity. |
 
 **Conversions and other implementations**
 
-- [`impl From<Operation> for ReadFromContractInput`](../../../stellar-colibri/src/pipelines/config.rs#L162)
+- [`impl From<Operation> for ReadFromContractInput`](../../../stellar-colibri/src/pipelines/config.rs#L184)
 
 ## Type alias ReadFromContractPipeline
 
@@ -379,39 +379,39 @@ All errors produced by transaction plugins during cleanup, in installation order
 
 ## Struct TransactionConfig
 
-All transaction decisions stay explicit. The default transaction fee is charged per operation. The source sequence is looked up unless supplied.
+All transaction decisions stay explicit. The default transaction fee is charged per operation. The source sequence is looked up unless supplied. `Self::signed_by` uses the supplied signer for the source. Use `Self::new` and `Self::with_signers` when the source and signing providers differ. `Self::operations` prepares a batch locally. Submitting through `Client::classic` attempts the operations in order and can charge a fee even on included failure.
 
-`pub struct TransactionConfig` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L5)
+`pub struct TransactionConfig` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L27)
 
 | Public field | Behavior |
 | --- | --- |
-| [`source: MuxedAccount`](../../../stellar-colibri/src/pipelines/config.rs#L7) | Source account for both sequence and fees before plugins run. |
-| [`signers: Signers`](../../../stellar-colibri/src/pipelines/config.rs#L13) | Capabilities available for this transaction and its authorization entries. |
-| [`preconditions: TransactionPreconditions`](../../../stellar-colibri/src/pipelines/config.rs#L17) | Validity window, sequence constraints and additional signer keys. |
-| [`auth: AuthOptions`](../../../stellar-colibri/src/pipelines/config.rs#L21) | Authorization expiry and unsigned-entry handling. |
-| [`simulation: SimulationOptions`](../../../stellar-colibri/src/pipelines/config.rs#L23) | Recording settings for a contract invocation. |
-| [`send: SendOptions`](../../../stellar-colibri/src/pipelines/config.rs#L25) | Confirmation deadline and poll interval. |
-| [`sequence: Option<i64>`](../../../stellar-colibri/src/pipelines/config.rs#L9) | Current source sequence, or `None` for an RPC lookup. |
-| [`fee: TransactionFee`](../../../stellar-colibri/src/pipelines/config.rs#L11) | Base, inclusion or maximum bid in stroops. |
-| [`memo: Memo`](../../../stellar-colibri/src/pipelines/config.rs#L15) | Memo to sign with the transaction. |
-| [`resources: Option<TransactionResources>`](../../../stellar-colibri/src/pipelines/config.rs#L19) | Optional Soroban budget adjustments. Classic pipelines reject this field. |
+| [`source: MuxedAccount`](../../../stellar-colibri/src/pipelines/config.rs#L29) | Source account for both sequence and fees before plugins run. |
+| [`signers: Signers`](../../../stellar-colibri/src/pipelines/config.rs#L35) | Capabilities available for this transaction and its authorization entries. |
+| [`preconditions: TransactionPreconditions`](../../../stellar-colibri/src/pipelines/config.rs#L39) | Validity window, sequence constraints and additional signer keys. |
+| [`auth: AuthOptions`](../../../stellar-colibri/src/pipelines/config.rs#L43) | Authorization expiry and unsigned-entry handling. |
+| [`simulation: SimulationOptions`](../../../stellar-colibri/src/pipelines/config.rs#L45) | Recording settings for a contract invocation. |
+| [`send: SendOptions`](../../../stellar-colibri/src/pipelines/config.rs#L47) | Confirmation deadline and poll interval. |
+| [`sequence: Option<i64>`](../../../stellar-colibri/src/pipelines/config.rs#L31) | Current source sequence, or `None` for an RPC lookup. |
+| [`fee: TransactionFee`](../../../stellar-colibri/src/pipelines/config.rs#L33) | Base, inclusion or maximum bid in stroops. |
+| [`memo: Memo`](../../../stellar-colibri/src/pipelines/config.rs#L37) | Memo to sign with the transaction. |
+| [`resources: Option<TransactionResources>`](../../../stellar-colibri/src/pipelines/config.rs#L41) | Optional Soroban budget adjustments. Classic pipelines reject this field. |
 
 | Method | Behavior |
 | --- | --- |
 | [`pub fn operation_source(self, source: impl Into<MuxedAccount>) -> ClassicInvocation`](../../../stellar-colibri/src/asset/classic.rs#L27) | Choose an explicit source for the native operation without changing its fee payer. |
 | [`pub fn with_authorizations(self, auth: VecM<SorobanAuthorizationEntry>) -> TokenInvocation`](../../../stellar-colibri/src/asset/token.rs#L21) | Include explicit authorization entries on a token invocation. |
-| [`pub fn new(source: impl Into<MuxedAccount>) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L29) | Start with a source account and no signers. |
-| [`pub fn from_account(account: &NativeAccount) -> Result<Self>`](../../../stellar-colibri/src/pipelines/config.rs#L46) | Use a native account's address and shared signing provider for both envelope and Soroban authorization. Address-only accounts require an explicit signer via `new` and `with_signers` instead. |
-| [`pub fn signed_by(signer: &LocalSigner) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L56) | Use one local signer for the source, envelope and Soroban authorizations. |
-| [`pub fn with_signers(self, signers: impl Into<Signers>) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L61) | Replace the entire signer set with the supplied capabilities. |
-| [`pub fn sequence(self, sequence: i64) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L67) | Use the source’s current sequence, before the builder increments it. |
-| [`pub fn fee(self, fee: TransactionFee) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L73) | Replace the bid policy for construction and assembly. |
-| [`pub fn timeout(self, seconds: u64) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L79) | Set the number of seconds from construction until expiry. |
-| [`pub fn extra_signer(self, key: SignerKey) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L85) | Require an additional envelope signer. Supply the capability separately. |
-| [`pub fn memo(self, memo: Memo) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L91) | Set the transaction memo. |
-| [`pub fn resources(self, resources: TransactionResources) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L97) | Set contract resource adjustments applied during final assembly. |
-| [`pub fn operation(self, operation: Operation) -> TransactionInput`](../../../stellar-colibri/src/pipelines/config.rs#L102) | Create a pipeline input with one operation. |
-| [`pub fn operations(self, operations: impl IntoIterator<Item = Operation>) -> TransactionInput`](../../../stellar-colibri/src/pipelines/config.rs#L106) | Collect operations in the order the transaction should execute them. |
+| [`pub fn new(source: impl Into<MuxedAccount>) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L51) | Start with a source account and no signers. |
+| [`pub fn from_account(account: &NativeAccount) -> Result<Self>`](../../../stellar-colibri/src/pipelines/config.rs#L68) | Use a native account's address and shared signing provider for both envelope and Soroban authorization. Address-only accounts require an explicit signer via `new` and `with_signers` instead. |
+| [`pub fn signed_by(signer: &LocalSigner) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L78) | Use one local signer for the source, envelope and Soroban authorizations. |
+| [`pub fn with_signers(self, signers: impl Into<Signers>) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L83) | Replace the entire signer set with the supplied capabilities. |
+| [`pub fn sequence(self, sequence: i64) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L89) | Use the source’s current sequence, before the builder increments it. |
+| [`pub fn fee(self, fee: TransactionFee) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L95) | Replace the bid policy for construction and assembly. |
+| [`pub fn timeout(self, seconds: u64) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L101) | Set the number of seconds from construction until expiry. |
+| [`pub fn extra_signer(self, key: SignerKey) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L107) | Require an additional envelope signer. Supply the capability separately. |
+| [`pub fn memo(self, memo: Memo) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L113) | Set the transaction memo. |
+| [`pub fn resources(self, resources: TransactionResources) -> Self`](../../../stellar-colibri/src/pipelines/config.rs#L119) | Set contract resource adjustments applied during final assembly. |
+| [`pub fn operation(self, operation: Operation) -> TransactionInput`](../../../stellar-colibri/src/pipelines/config.rs#L124) | Create a pipeline input with one operation. |
+| [`pub fn operations(self, operations: impl IntoIterator<Item = Operation>) -> TransactionInput`](../../../stellar-colibri/src/pipelines/config.rs#L128) | Collect operations in the order the transaction should execute them. |
 
 **Conversions and other implementations**
 
@@ -422,16 +422,16 @@ All transaction decisions stay explicit. The default transaction fee is charged 
 
 Common input to native and contract submission pipelines.
 
-`pub struct TransactionInput` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L115)
+`pub struct TransactionInput` · [Source](../../../stellar-colibri/src/pipelines/config.rs#L137)
 
 | Public field | Behavior |
 | --- | --- |
-| [`config: TransactionConfig`](../../../stellar-colibri/src/pipelines/config.rs#L117) | Source, credentials, fees and execution policy. |
-| [`operations: Vec<Operation>`](../../../stellar-colibri/src/pipelines/config.rs#L119) | Ordered native operations or a single host-function invocation. |
+| [`config: TransactionConfig`](../../../stellar-colibri/src/pipelines/config.rs#L139) | Source, credentials, fees and execution policy. |
+| [`operations: Vec<Operation>`](../../../stellar-colibri/src/pipelines/config.rs#L141) | Ordered native operations or a single host-function invocation. |
 
 | Method | Behavior |
 | --- | --- |
-| [`pub fn builder(&self) -> TransactionBuilder`](../../../stellar-colibri/src/pipelines/config.rs#L124) | Project build-time fields and leave Soroban data for the simulation and assembly stages. |
+| [`pub fn builder(&self) -> TransactionBuilder`](../../../stellar-colibri/src/pipelines/config.rs#L146) | Project build-time fields and leave Soroban data for the simulation and assembly stages. |
 
 ## Trait TransactionPlugin
 

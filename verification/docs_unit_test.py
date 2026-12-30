@@ -32,6 +32,29 @@ class DocumentationTests(unittest.TestCase):
             page = '<pre class="rust item-decl"><code>pub struct SDEX&lt;T&gt; {}</code></pre>'
             self.assertEqual(signature(page, False, "struct", "Sdex"), "pub struct Sdex<T>")
 
+    def test_guide_labels_follow_fence_modes_outside_the_copy_target(self):
+        with patch.object(sys, "path", [str(ROOT / "verification/book"), *sys.path]):
+            from render import label_examples
+            md = "```rust\nrun();\n```\n```no_run\nsubmit();\n```\n"
+            code = '<div class="example-wrap"><pre><code>{}</code></pre></div>'
+            html = code.format("run();") + code.format("submit();")
+            labeled = label_examples("guide", md, html)
+            self.assertEqual(re.findall(r'class="example-label">([^<]+)', labeled),
+                             ["Rust · Tested offline", "Rust · Compile check"])
+            self.assertEqual(re.findall(r"<code>(.*?)</code>", labeled), ["run();", "submit();"])
+            with self.assertRaises(ValueError):
+                label_examples("guide", md, code.format("run();"))
+            with self.assertRaises(ValueError):
+                label_examples("guide", md.replace("no_run", "ignore"), html)
+
+    def test_guide_search_preserves_the_rendered_heading_target(self):
+        with patch.object(sys, "path", [str(ROOT / "verification/book"), *sys.path]):
+            from render import guide_sections
+            html = ('<h2 id="advance-1"><a href="#advance-1">link</a>Use <code>advance</code> &amp; check</h2>'
+                    '<h2 id="reference"><a href="#reference">link</a>Reference and examples</h2>')
+            self.assertEqual(list(guide_sections("Clock", "time.html", html)),
+                             [["Use advance & check", "time.html#advance-1", "Clock"]])
+
     def test_relative_links_resolve_against_the_guide(self):
         self.assertEqual(relative("examples/token/README.md", "../README.md#token"), "examples/README.md")
 
