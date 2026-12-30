@@ -9,6 +9,8 @@ JavaScript package name `stellar-colibri-env` refers to the output of
 `make env-package`. Its [build instructions](https://github.com/fazzatti/colibri-rust/blob/main/verification/README.md#test-the-in-memory-environment)
 cover the pinned host, compiler, binding generator and dependency notices.
 
+Use disposable test keys only. Never pass production secrets to the in-memory environment. The protocol 30 Soroban host depends on `crypto-bigint 0.5.5`, which has a [timing advisory](https://rustsec.org/advisories/RUSTSEC-2026-0387.html).
+
 ## Connect a Colibri backend
 
 The `stellar-colibri-env/server` entry point loads the bundled Wasm and binds

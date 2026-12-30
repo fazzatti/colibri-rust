@@ -48,6 +48,8 @@ cargo run --locked --manifest-path examples/Cargo.toml --bin env-counter
 cargo run --locked --manifest-path examples/Cargo.toml --bin env-server
 ```
 
+Use disposable test keys only. Never pass production secrets to the in-memory environment. The protocol 30 Soroban host depends on `crypto-bigint 0.5.5`, which has a [timing advisory](https://rustsec.org/advisories/RUSTSEC-2026-0387.html).
+
 [Run the same ledger in TypeScript](examples/environment/README.md#run-a-typescript-client) with the Wasm build.
 
 With Docker running, try three transactions on a private ledger. The first command pulls a versioned Stellar Quickstart image and waits for its services. The second discovers the running instance and reports the confirmed hashes. The last removes the container.

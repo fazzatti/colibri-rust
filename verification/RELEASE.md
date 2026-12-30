@@ -28,6 +28,7 @@ For 1.1.0 the in-memory ledger ships in `stellar-colibri-testkit` behind its `en
 The release updates the same four packages with their existing trusted publishers.
 The distribution consumer enables `env`, funds an account, and checks the balance on a fork.
 The architecture check also resolves the default testkit graph and rejects a Soroban host dependency there.
+Review the [Testkit 1.1.0 dependency exception](README.md) and the raw audit reports before merging. Keep the advisory warning in release notes. Use only disposable test keys.
 
 ## Prepare the merge
 

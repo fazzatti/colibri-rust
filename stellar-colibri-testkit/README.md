@@ -19,6 +19,8 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 For contract execution, RPC, local Friendbot, archival and snapshot forks, change the testkit line above to `stellar-colibri-testkit = { version = "1.1.0", features = ["env"] }`. Import `stellar_colibri_testkit::env::{NetworkPreset, StellarEnv}` and create a ledger with `StellarEnv::for_network(NetworkPreset::Testnet)`. The [fork example](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/environment.md) shows how to restore a snapshot, change fees and advance time. Use `put_entry_with_ttl` to replay a contract entry with its recorded expiration and TTL modification sequence. The Soroban host is optional. The default build still supports Docker Quickstart and the recorder.
 
+Use disposable test keys only. Never pass production secrets to the in-memory environment. The protocol 30 Soroban host depends on `crypto-bigint 0.5.5`, which has a [timing advisory](https://rustsec.org/advisories/RUSTSEC-2026-0387.html). This applies to native and Wasm builds with `env`. The default Testkit build excludes the host.
+
 On `wasm32-unknown-unknown`, build the library with `env`. The [TypeScript binding guide](https://github.com/fazzatti/colibri-rust/blob/main/stellar-colibri-testkit/typescript/README.md) explains how the JavaScript runtime supplies a loopback HTTP server. Native Docker and recorder APIs are unavailable in Wasm.
 
 ## Start a standalone ledger

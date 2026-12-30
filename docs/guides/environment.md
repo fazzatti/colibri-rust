@@ -13,6 +13,8 @@ stellar-colibri-testkit = { version = "1.1.0", features = ["env"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
+Use disposable test keys only. Never pass production secrets to the in-memory environment. The protocol 30 Soroban host depends on `crypto-bigint 0.5.5`, which has a [timing advisory](https://rustsec.org/advisories/RUSTSEC-2026-0387.html). Use freshly generated keypairs even when replaying Mainnet settings. Keep original signing keys out of fixtures, snapshots and logs. For a transaction that requires a production signature, use your normal secure signing process outside this environment.
+
 ## Pay an account and check the ledger
 
 The client requests account data, builds a time-bound transaction, signs, submits and polls it. The test reads balances directly from the same ledger. The fixed clock and public test seeds make the payment reproducible. Never use these keys outside test fixtures.
