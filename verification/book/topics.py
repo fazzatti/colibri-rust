@@ -45,6 +45,7 @@ CHAPTERS = [
         ("identicons", "Create and style an identicon", "runtime.identicon"),
     ]),
     ("Test an application", [
+        ("environment", "Test applications on an in-memory ledger", "testkit.env"),
         ("quickstart", "Start, share and remove Stellar Quickstart", "testkit testkit.image_tags"),
         ("recorder", "Record tests and inspect execution evidence", "testkit.recorder testkit.recorder.cli"),
     ]),

@@ -249,3 +249,22 @@ fn flags_cannot_be_injected_as_filters() {
         .is_err()
     );
 }
+
+#[test]
+fn environment_modules_select_their_actual_test_paths() {
+    for (file, target, prefix) in [
+        ("unit/mod", "lib", "env::tests::"),
+        ("unit/queue", "lib", "env::tests::queue::"),
+        ("unit/profiles", "lib", "env::tests::profiles::"),
+        ("unit/core_v30", "lib", "env::tests::core_v30::"),
+        ("unit/enforcing", "lib", "env::soroban::invoke::vm::tests::"),
+        ("unit/snapshot", "lib", "env::snapshot::tests::"),
+        ("environment", "environment", ""),
+    ] {
+        let path = format!("stellar-colibri-testkit/tests/{file}.rs");
+        let selected = Selection::parse(path.as_ref(), "case").unwrap();
+        assert_eq!(selected.package, "stellar-colibri-testkit");
+        assert_eq!(selected.target, target);
+        assert_eq!(selected.filter, format!("{prefix}case"));
+    }
+}

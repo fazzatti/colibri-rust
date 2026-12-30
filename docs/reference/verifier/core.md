@@ -75,7 +75,7 @@ Return a copy of the evidence with the supplied final log sequence.
 
 Verifier package version embedded in evidence.
 
-`pub const BUILD_VERIFICATION_PACKAGE_VERSION: &str = "1.0.0";` · [Source](../../../stellar-colibri-verify/src/core/mod.rs#L25)
+`pub const BUILD_VERIFICATION_PACKAGE_VERSION: &str = "1.1.0";` · [Source](../../../stellar-colibri-verify/src/core/mod.rs#L25)
 
 ## Type alias BuildArtifactCandidateEvidence
 

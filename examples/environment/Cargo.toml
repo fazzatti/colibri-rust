@@ -1,0 +1,34 @@
+[package]
+name = "colibri-examples-environment"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+autobins = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+stellar-colibri.workspace = true
+stellar-colibri-testkit = { workspace = true, features = ["env"] }
+colibri-examples.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tempfile = "3"
+
+[[bin]]
+name = "env-payment"
+path = "payment.rs"
+
+[[bin]]
+name = "env-counter"
+path = "counter.rs"
+
+[[bin]]
+name = "env-server"
+path = "server.rs"
+
+[[bin]]
+name = "env-surge"
+path = "surge.rs"

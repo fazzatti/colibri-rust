@@ -1,0 +1,47 @@
+{
+  "source": "Standalone Quickstart, protocol 28, stellar-rpc 29.0.1, ledger 142",
+  "transaction": {
+    "events": {
+      "transactionEventsXdr": [
+        "AAAAAAAAAAAAAAAB2LKxTGD+y2X7KqgcvqedCDXK/A4NhR+GESV8HltB4cIAAAABAAAAAAAAAAIAAAAPAAAAA2ZlZQAAAAASAAAAAAAAAABmvn4zLHpFMzK9nQp/fbBV9cXvGgatpm2Ys5+2gQxHOgAAAAoAAAAAAAAAAAAAAAAAAABk"
+      ],
+      "contractEventsXdr": [
+        [
+          "AAAAAAAAAAHYsrFMYP7LZfsqqBy+p50INcr8Dg2FH4YRJXweW0HhwgAAAAEAAAAAAAAABAAAAA8AAAAIdHJhbnNmZXIAAAASAAAAAAAAAABmvn4zLHpFMzK9nQp/fbBV9cXvGgatpm2Ys5+2gQxHOgAAABIAAAAAAAAAAAtROtm0kkAVygkC7QeQRNOsXb7CMG8GlIwQ2o62458tAAAADgAAAAZuYXRpdmUAAAAAAAoAAAAAAAAAAAAAAAAAmJaA"
+        ]
+      ]
+    },
+    "resultXdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+    "applicationOrder": 1,
+    "status": "SUCCESS",
+    "feeBump": false
+  },
+  "events": [
+    {
+      "type": "contract",
+      "contractId": "CDMLFMKMMD7MWZP3FKUBZPVHTUEDLSX4BYGYKH4GCESXYHS3IHQ4EIG4",
+      "id": "0000000609885356032-0000000000",
+      "operationIndex": 0,
+      "transactionIndex": 0,
+      "topic": [
+        "AAAADwAAAANmZWUA",
+        "AAAAEgAAAAAAAAAAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo="
+      ],
+      "value": "AAAACgAAAAAAAAAAAAAAAAAAAGQ="
+    },
+    {
+      "type": "contract",
+      "contractId": "CDMLFMKMMD7MWZP3FKUBZPVHTUEDLSX4BYGYKH4GCESXYHS3IHQ4EIG4",
+      "id": "0000000609885360128-0000000000",
+      "operationIndex": 0,
+      "transactionIndex": 1,
+      "topic": [
+        "AAAADwAAAAh0cmFuc2Zlcg==",
+        "AAAAEgAAAAAAAAAAZr5+Myx6RTMyvZ0Kf32wVfXF7xoGraZtmLOftoEMRzo=",
+        "AAAAEgAAAAAAAAAAC1E62bSSQBXKCQLtB5BE06xdvsIwbwaUjBDajrbjny0=",
+        "AAAADgAAAAZuYXRpdmUAAA=="
+      ],
+      "value": "AAAACgAAAAAAAAAAAAAAAACYloA="
+    }
+  ]
+}

@@ -44,10 +44,19 @@ impl Selection {
         let mut prefix = modules.to_vec();
         if target == "unit" {
             target = "lib";
-            if *package == VERIFY && modules == ["blocking"] {
-                prefix.clear();
+            match (*package, modules) {
+                (VERIFY, ["blocking"]) => prefix = vec!["tests"],
+                (KIT, ["snapshot"]) => prefix.push("tests"),
+                (KIT, ["enforcing"]) => {
+                    prefix = vec!["soroban", "invoke", "vm", "tests"];
+                }
+                (KIT, ["mod"]) => prefix = vec!["tests"],
+                (KIT, _) => prefix.insert(0, "tests"),
+                _ => prefix.push("tests"),
             }
-            prefix.push("tests");
+            if *package == KIT {
+                prefix.insert(0, "env");
+            }
         } else if prefix.last() == Some(&"main") || prefix.last() == Some(&"mod") {
             prefix.pop();
         }

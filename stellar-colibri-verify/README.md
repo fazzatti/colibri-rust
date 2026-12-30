@@ -8,13 +8,13 @@ Use Rust 1.93 or newer. For a Rust application, add the verifier to `Cargo.toml`
 
 ```toml
 [dependencies]
-stellar-colibri-verify = "1.0.0"
+stellar-colibri-verify = "1.1.0"
 ```
 
 For command-line verification, install the executable and inspect its options.
 
 ```sh
-cargo install stellar-colibri-verify --version 1.0.0 --locked --bin colibri-verify
+cargo install stellar-colibri-verify --version 1.1.0 --locked --bin colibri-verify
 colibri-verify --help
 ```
 

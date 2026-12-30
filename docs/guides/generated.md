@@ -5,7 +5,7 @@ Add the `example-counter` package from [the generation guide](bindings.md) and t
 ```toml
 [dependencies]
 example-counter = { path = "../colibri-rust/.local/guide-counter" }
-stellar-colibri = "1.0.0"
+stellar-colibri = "1.1.0"
 ```
 
 ## Separate a prediction from a write

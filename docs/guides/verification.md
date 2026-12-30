@@ -4,10 +4,10 @@ Build verification compares a target’s Wasm bytes with the output of a particu
 
 ## Set up the verifier
 
-Add `stellar-colibri-verify = "1.0.0"` under `[dependencies]` for the Rust API. Use a Tokio runtime to execute async calls. For command-line use, install the executable separately.
+Add `stellar-colibri-verify = "1.1.0"` under `[dependencies]` for the Rust API. Use a Tokio runtime to execute async calls. For command-line use, install the executable separately.
 
 ```sh
-cargo install stellar-colibri-verify --version 1.0.0 --locked --bin colibri-verify
+cargo install stellar-colibri-verify --version 1.1.0 --locked --bin colibri-verify
 colibri-verify --help
 ```
 

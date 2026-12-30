@@ -1,4 +1,4 @@
-"""Check that coverage includes the production sources in all four Colibri packages."""
+"""Check that coverage includes the production sources in all Colibri packages."""
 import hashlib
 import json
 from pathlib import Path
@@ -32,7 +32,12 @@ def rust_digest(extra=()):
         paths.append(package / "Cargo.toml")
         for folder in ("src", "tests"):
             paths.extend((package / folder).rglob("*.rs"))
-        paths.extend((package / "tests").rglob("*.json"))
+        for pattern in ("*.json", "*.wasm", "*.wat"):
+            paths.extend((package / "tests").rglob(pattern))
+        paths.extend((package / "src").rglob("*.xdr"))
+        paths.extend((package / "src").rglob("*.wasm"))
+    guest = ROOT / "stellar-colibri-testkit/enforcing-host"
+    paths.extend(guest / name for name in ("Cargo.toml", "Cargo.lock", "src/lib.rs"))
     paths.extend(extra)
     state = hashlib.sha256()
     for path in sorted(paths):

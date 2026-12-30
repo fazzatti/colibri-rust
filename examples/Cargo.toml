@@ -1,8 +1,8 @@
 # Independent consumer workspace. The guest contracts build separately for Wasm.
 [workspace]
 resolver = "3"
-members = [".", "contract-bindings", "stellar-quickstart", "test-recorder", "build-verification", "webauth"]
-default-members = [".", "contract-bindings", "stellar-quickstart", "test-recorder", "build-verification", "webauth"]
+members = [".", "contract-bindings", "stellar-quickstart", "test-recorder", "build-verification", "webauth", "environment"]
+default-members = [".", "contract-bindings", "stellar-quickstart", "test-recorder", "build-verification", "webauth", "environment"]
 exclude = [
     "contract/contract",
     "contract-bindings/contract",
@@ -14,10 +14,10 @@ exclude = [
 ]
 
 [workspace.dependencies]
-stellar-colibri = { path = "../stellar-colibri", version = "=1.0.0" }
-stellar-colibri-testkit = { path = "../stellar-colibri-testkit", version = "=1.0.0" }
-stellar-colibri-bindgen = { path = "../stellar-colibri-bindgen", version = "=1.0.0" }
-stellar-colibri-verify = { path = "../stellar-colibri-verify", version = "=1.0.0" }
+stellar-colibri = { path = "../stellar-colibri", version = "=1.1.0" }
+stellar-colibri-testkit = { path = "../stellar-colibri-testkit", version = "=1.1.0" }
+stellar-colibri-bindgen = { path = "../stellar-colibri-bindgen", version = "=1.1.0" }
+stellar-colibri-verify = { path = "../stellar-colibri-verify", version = "=1.1.0" }
 colibri-examples = { path = "." }
 serde_json = "1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "signal"] }

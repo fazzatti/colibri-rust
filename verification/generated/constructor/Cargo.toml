@@ -6,4 +6,4 @@ rust-version = "1.93"
 publish = false
 
 [dependencies]
-stellar-colibri = "1.0.0"
+stellar-colibri = "1.1.0"

@@ -3,15 +3,26 @@
 #![doc = include_str!("../README.md")]
 #![deny(missing_docs)]
 
+#[cfg(feature = "env")]
+pub mod env;
+
+#[cfg(not(target_arch = "wasm32"))]
 mod config;
+#[cfg(not(target_arch = "wasm32"))]
 mod docker;
+#[cfg(not(target_arch = "wasm32"))]
 mod logs;
+#[cfg(not(target_arch = "wasm32"))]
 mod quickstart;
+#[cfg(not(target_arch = "wasm32"))]
 mod readiness;
+#[cfg(not(target_arch = "wasm32"))]
 pub use logs::{DockerLogDecoder, stream_container_logs};
+#[cfg(not(target_arch = "wasm32"))]
 pub use stellar_colibri::error::codes::{
     TTO_QKS_001, TTO_QKS_002, TTO_QKS_003, TTO_QKS_004, TTO_QKS_005,
 };
+#[cfg(not(target_arch = "wasm32"))]
 /// Stable Quickstart diagnostics, ordered by error code.
 pub const QUICKSTART_ERRORS: [stellar_colibri::ErrorCode; 5] = [
     TTO_QKS_001,
@@ -21,12 +32,16 @@ pub const QUICKSTART_ERRORS: [stellar_colibri::ErrorCode; 5] = [
     TTO_QKS_005,
 ];
 
+#[cfg(not(target_arch = "wasm32"))]
 pub use config::*;
+#[cfg(not(target_arch = "wasm32"))]
 pub use docker::{
     ContainerConfig, ContainerInspectInfo, ContainerState, Docker, DockerCommand, DockerConnection,
 };
+#[cfg(not(target_arch = "wasm32"))]
 pub use quickstart::{ManagedContainer, QuickstartNetwork, StellarQuickstart};
 
+#[cfg(not(target_arch = "wasm32"))]
 /// A failure at a specific Quickstart boundary.
 #[derive(Debug, thiserror::Error)]
 pub enum QuickstartError {
@@ -47,6 +62,7 @@ pub enum QuickstartError {
     Readiness(String),
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 impl QuickstartError {
     /// Stable code shared with Colibri's test tooling.
     pub fn code(&self) -> &'static str {
@@ -59,8 +75,10 @@ impl QuickstartError {
         }
     }
 }
+#[cfg(not(target_arch = "wasm32"))]
 /// Result of a Quickstart operation.
 pub type QuickstartResult<T> = std::result::Result<T, QuickstartError>;
+#[cfg(not(target_arch = "wasm32"))]
 /// Log thresholds with the same numeric order as the TypeScript testkit.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 #[repr(u8)]
@@ -78,6 +96,7 @@ pub enum LogLevel {
     /// Suppress normal lifecycle output.
     Silent,
 }
+#[cfg(not(target_arch = "wasm32"))]
 impl From<u8> for LogLevel {
     fn from(level: u8) -> Self {
         match level {
@@ -90,6 +109,7 @@ impl From<u8> for LogLevel {
         }
     }
 }
+#[cfg(not(target_arch = "wasm32"))]
 impl From<&str> for LogLevel {
     fn from(level: &str) -> Self {
         match level.to_ascii_lowercase().as_str() {
@@ -102,18 +122,22 @@ impl From<&str> for LogLevel {
         }
     }
 }
+#[cfg(not(target_arch = "wasm32"))]
 /// Receives lifecycle messages after threshold filtering.
 pub trait Logger: Send + Sync {
     /// Deliver a lifecycle message at the specified severity.
     fn log(&self, level: LogLevel, text: &str);
 }
+#[cfg(not(target_arch = "wasm32"))]
 /// Write labeled Quickstart progress to standard error.
 pub struct ConsoleLogger;
+#[cfg(not(target_arch = "wasm32"))]
 impl Logger for ConsoleLogger {
     fn log(&self, level: LogLevel, text: &str) {
         eprintln!("[StellarQuickstart {level:?}] {text}");
     }
 }
+#[cfg(not(target_arch = "wasm32"))]
 impl QuickstartError {
     /// The human-readable message without the code prefix used by `Display`.
     pub fn message(&self) -> &str {
@@ -158,6 +182,7 @@ impl QuickstartError {
             .expect("Quickstart reports contain only JSON data")
     }
 }
+#[cfg(not(target_arch = "wasm32"))]
 impl serde::Serialize for QuickstartError {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         self.report(serde_json::json!({}), None)
@@ -165,5 +190,7 @@ impl serde::Serialize for QuickstartError {
     }
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 pub mod recorder;
+#[cfg(not(target_arch = "wasm32"))]
 pub use recorder::{ExecutionRecorder, TestObserver, TestRecorder};

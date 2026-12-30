@@ -30,7 +30,7 @@ def catalog():
     data = json.loads((HERE / "examples.json").read_text())
     rows = data["lessons"]
     types = Counter(r["kind"] for r in rows)
-    if types != Counter({"binary": 61, "support": 4, "tests": 3, "embedded-spec": 4, "guest-build": 2}):
+    if types != Counter({"binary": 65, "support": 4, "tests": 3, "embedded-spec": 4, "guest-build": 2}):
         raise ValueError(f"Review example coverage by role {types}")
     contracts = json.loads((EXAMPLES / "contracts.json").read_text())
     for row in rows:
@@ -86,7 +86,7 @@ def validate(data, docs):
     if data["additional"] != ["test-quickstart"]:
         raise ValueError("Unexpected extra binaries")
     expected["test-quickstart"] = "stellar-quickstart/test-quickstart.rs"
-    if len(expected) != 62 or expected != binaries():
+    if len(expected) != 66 or expected != binaries():
         raise ValueError("Rust targets must match the lesson manifest one to one")
     if docs:
         index = (EXAMPLES / "README.md").read_text()

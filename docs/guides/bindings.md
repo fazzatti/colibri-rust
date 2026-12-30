@@ -7,11 +7,11 @@ Use `stellar-colibri-bindgen` to turn a Soroban spec into typed Rust source. The
 Install the generator once, then run it from your application directory with a Wasm file that contains a Soroban spec.
 
 ```sh
-cargo install stellar-colibri-bindgen --version 1.0.0 --locked --bin colibri-bindgen
+cargo install stellar-colibri-bindgen --version 1.1.0 --locked --bin colibri-bindgen
 colibri-bindgen --wasm counter.wasm --client-name Counter --out src/counter --non-interactive
 ```
 
-Add `mod counter;` to your crate root and import `counter::Counter`. The generated module uses `stellar-colibri = "1.0.0"`. To call the generator itself from a Rust program, also add `stellar-colibri-bindgen = "1.0.0"` to that program’s dependencies.
+Add `mod counter;` to your crate root and import `counter::Counter`. The generated module uses `stellar-colibri = "1.1.0"`. To call the generator itself from a Rust program, also add `stellar-colibri-bindgen = "1.1.0"` to that program’s dependencies.
 
 ## Generate the bundled counter
 

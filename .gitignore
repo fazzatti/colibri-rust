@@ -1,5 +1,6 @@
 /target/
 /examples/target/
+/stellar-colibri-testkit/enforcing-host/target/
 /verification/quality/target/
 /verification/proofs/target/
 /verification/consumers/target/

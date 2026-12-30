@@ -2,16 +2,24 @@
 
 Run a Stellar Quickstart network for Rust integration tests and record what happened inside a Colibri pipeline. Both tools work independently. The recorder can observe an application that already has its own network.
 
+For repeatable tests with a controllable clock or isolated forks, see [the in-memory environment](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/environment.md). Keep Quickstart for integration tests that need Stellar Core or the complete services in its image.
+
 ## Install for testing
 
 Use Rust 1.93 or newer. Add these entries to `Cargo.toml` for integration tests. If your application already depends on the runtime or Tokio, reuse those dependencies.
 
 ```toml
 [dev-dependencies]
-stellar-colibri = "1.0.0"
-stellar-colibri-testkit = "1.0.0"
+stellar-colibri = "1.1.0"
+stellar-colibri-testkit = "1.1.0"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
+
+## Run an in-memory ledger
+
+For contract execution, RPC, local Friendbot, archival and snapshot forks, change the testkit line above to `stellar-colibri-testkit = { version = "1.1.0", features = ["env"] }`. Import `stellar_colibri_testkit::env::{NetworkPreset, StellarEnv}` and create a ledger with `StellarEnv::for_network(NetworkPreset::Testnet)`. The [fork example](https://github.com/fazzatti/colibri-rust/blob/main/docs/guides/environment.md) shows how to restore a snapshot, change fees and advance time. The Soroban host is optional. The default build still supports Docker Quickstart and the recorder.
+
+On `wasm32-unknown-unknown`, build the library with `env`. The [TypeScript binding guide](https://github.com/fazzatti/colibri-rust/blob/main/stellar-colibri-testkit/typescript/README.md) explains how the JavaScript runtime supplies a loopback HTTP server. Native Docker and recorder APIs are unavailable in Wasm.
 
 ## Start a standalone ledger
 
@@ -75,7 +83,7 @@ fn main() -> Result<()> {
 To keep JSON and an offline HTML report for your project, install the recorder and wrap your usual test command. Ordinary Cargo tests appear under `libtest` with their native verdict even without an observer.
 
 ```sh
-cargo install stellar-colibri-testkit --version 1.0.0 --locked --bin colibri-recorder
+cargo install stellar-colibri-testkit --version 1.1.0 --locked --bin colibri-recorder
 colibri-recorder run --summary --out target/recordings --html -- cargo test
 ```
 

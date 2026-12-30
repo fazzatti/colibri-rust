@@ -52,11 +52,13 @@ check: ## Check all workspace targets and verify the release configuration and a
 check-format: ## Check Rust source formatting
 	$(CARGO) fmt --all --check
 	$(CARGO) fmt --manifest-path $(QUALITY) --check
+	$(CARGO) fmt --manifest-path $(ENV_HOST) --check
 	$(CARGO) fmt --manifest-path verification/proofs/Cargo.toml --check
 
 lint: ## Run Clippy on the SDK and development tools
 	$(CARGO) clippy --locked --workspace --all-features --all-targets -- -D warnings
 	$(CARGO) clippy --locked --manifest-path $(QUALITY) --all-targets -- -D warnings
+	$(CARGO) clippy --locked --manifest-path $(ENV_HOST) --target-dir target --all-targets -- -D warnings
 
 test-tools: ## Test the verification, release, coverage and documentation tools
 	$(CARGO) test --locked --manifest-path $(QUALITY)
@@ -138,3 +140,66 @@ check-fixtures: ## Reproduce the guest Wasm and check embedded interfaces
 test-public-examples: prepare-integration ## Run public reads and build examples against local Docker
 	$(PYTHON) -B verification/examples.py --run public
 	COLIBRI_QUICKSTART_IMAGE=colibri-tests-ba6e77efbf5f $(PYTHON) -B verification/examples.py --run builds --cached --prepared
+
+# The Rust client does not depend on these tools. Build the environment for
+# TypeScript separately to keep the native test suites Rust-only.
+WASM_BINDGEN ?= wasm-bindgen
+DENO ?= deno
+ENV_WASM := target/wasm32-unknown-unknown/release/stellar_colibri_testkit.wasm
+ENV_TYPESCRIPT := stellar-colibri-testkit/typescript
+ENV_COMPILER = $(DENO) run --check --no-prompt --frozen --lock=$(ENV_TYPESCRIPT)/deno.lock '--allow-env=TSC_*,NODE_ENV,NODE_INSPECTOR_IPC,VSCODE_INSPECTOR_OPTIONS'
+
+# Keep machine-specific source paths out of the embedded host and both JS builds.
+ENV_WASM_FLAGS = --remap-path-prefix=$$HOME=/home/build --remap-path-prefix=$(CURDIR)=/colibri --remap-path-prefix=$${CARGO_HOME:-$$HOME/.cargo}=/cargo --remap-path-prefix=$$(rustc --print sysroot)=/rust
+ENV_HOST := stellar-colibri-testkit/enforcing-host/Cargo.toml
+ENV_GUEST := stellar-colibri-testkit/src/env/soroban/invoke/protocol30.wasm
+ENV_GENERATED := target/host-bindings/colibri_protocol30_host_bg.wasm
+# Feature unification with preflight would enable recording in the enforcing
+# host and change the instruction counts of writes. Build it in isolation.
+.PHONY: build-env-host env-host check-env-host
+build-env-host:
+	@test "$$($(WASM_BINDGEN) --version)" = 'wasm-bindgen 0.2.131' || { echo 'Install wasm-bindgen-cli 0.2.131'; exit 1; }
+	CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="$(ENV_WASM_FLAGS)" \
+		$(CARGO) build --locked --manifest-path $(ENV_HOST) --lib --release --target-dir target --target wasm32-unknown-unknown
+	$(WASM_BINDGEN) --target web --remove-name-section --remove-producers-section --no-typescript --out-dir target/host-bindings target/wasm32-unknown-unknown/release/colibri_protocol30_host.wasm
+
+env-host: build-env-host ## Rebuild the pinned Soroban execution host after changes
+	cp $(ENV_GENERATED) $(ENV_GUEST)
+
+check-env-host: build-env-host ## Verify the shipped host matches the isolated build
+	cmp $(ENV_GENERATED) $(ENV_GUEST)
+
+.PHONY: env-wasm env-package test-env-wasm
+env-wasm: ## Build the ES module, TypeScript API and Node CommonJS bindings
+	@test "$$($(WASM_BINDGEN) --version)" = 'wasm-bindgen 0.2.131' || { echo 'Install wasm-bindgen-cli 0.2.131'; exit 1; }
+	CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS="$(ENV_WASM_FLAGS)" \
+		$(CARGO) rustc --locked --lib --crate-type cdylib --release --target-dir target --target wasm32-unknown-unknown -p stellar-colibri-testkit --features env
+	$(WASM_BINDGEN) --target web --remove-name-section --remove-producers-section --out-name stellar_colibri_env --out-dir target/env-web $(ENV_WASM)
+	$(WASM_BINDGEN) --target nodejs --remove-name-section --remove-producers-section --out-name stellar_colibri_env --out-dir target/env-node $(ENV_WASM)
+	cp $(ENV_TYPESCRIPT)/mod.ts $(ENV_TYPESCRIPT)/server.js $(ENV_TYPESCRIPT)/server.d.ts target/env-web/
+	printf '%s\n' '{"type":"module","private":true}' > target/env-web/package.json
+
+env-package: env-wasm ## Add JavaScript and type declarations for local package imports
+	$(DENO) check --frozen --lock=$(ENV_TYPESCRIPT)/deno.lock target/env-web/mod.ts
+	lib="$$($(ENV_COMPILER) $(ENV_TYPESCRIPT)/package.ts --lib-dir)" && \
+		$(ENV_COMPILER) --allow-read="target/env-web,Cargo.toml,$$lib" --allow-write=target/env-web $(ENV_TYPESCRIPT)/package.ts
+	cp stellar-colibri-testkit/LICENSE stellar-colibri-testkit/src/env/soroban/invoke/THIRD_PARTY.txt $(ENV_TYPESCRIPT)/README.md target/env-web/
+
+test-env-wasm: env-package ## Exercise the host and TypeScript bindings with Node and Deno
+	$(DENO) test --lock=$(ENV_TYPESCRIPT)/deno.lock --frozen --coverage=target/env-ts-coverage --allow-read=target/env-web,examples/contract/contract --allow-net=127.0.0.1 $(ENV_TYPESCRIPT)/env_test.ts
+	$(DENO) coverage target/env-ts-coverage --include='env-web/(mod\.ts|server\.js)$$' --threshold=100
+	$(DENO) run --check --lock=$(ENV_TYPESCRIPT)/deno.lock --frozen --allow-read=target/env-web examples/environment/payment.ts
+	node $(ENV_TYPESCRIPT)/node_test.cjs
+	node $(ENV_TYPESCRIPT)/package_test.mjs
+	$(DENO) check --frozen --lock=$(ENV_TYPESCRIPT)/deno.lock examples/environment/server.mts
+	node --experimental-strip-types examples/environment/server.mts
+
+.PHONY: test-environment test-env-networks test-env-replay
+test-env-networks: ## Compare offline profiles with read-only Testnet and Mainnet RPC
+	$(CARGO) run --locked -p stellar-colibri-testkit --features env --example compare-networks
+
+test-env-replay: ## Require confirmed asset contract replays in the current rent window
+	$(CARGO) run --locked -p stellar-colibri-testkit --features env --example compare-networks -- --require-host
+
+test-environment: ## Run the SDK Quickstart client cases against in-memory HTTP services
+	$(CARGO) run --locked -p stellar-colibri-testkit --features env --example test-environment

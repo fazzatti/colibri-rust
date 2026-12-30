@@ -18,6 +18,11 @@ from inventory import CRATES, DECLARATIONS, ROOT, sources
 from quality import scan
 
 RUNTIME = "stellar-colibri"
+TESTKIT = "stellar-colibri-testkit"
+ENV_DEPS = {
+    "ed25519-dalek", "ethnum", "http-body-util", "hyper", "hyper-util", "postcard", "sha2",
+    "soroban-env-host", "soroban-simulation", "soroban-wasmi", "stellar-xdr", "wasm-bindgen",
+}
 REVIEW = ROOT / "verification/architecture.json"
 BANNED = {"stellar-colibri-verify", "stellar-colibri-bindgen", "stellar-colibri-testkit",
           "wasmtime", "soroban-sdk", "soroban-env-host", "resvg", "stats_alloc"}
@@ -76,7 +81,8 @@ def dependencies(packages):
     for package in packages:
         name = package["name"]
         require(package["rust_version"] == "1.93", f"Minimum compiler changed for {name}")
-        require(not package["features"], f"Review consumer-facing Cargo features for {name}")
+        expected = {"env": sorted("dep:" + dep for dep in ENV_DEPS)} if name == TESTKIT else {}
+        require(package["features"] == expected, f"Review consumer-facing Cargo features for {name}")
         require(not any("custom-build" in t["kind"] for t in package["targets"]),
                 f"Build scripts require review in {name}")
         direct = {}
@@ -84,12 +90,15 @@ def dependencies(packages):
             if dependency["kind"] == "dev":
                 continue
             crate = dependency["name"]
-            require(not dependency["optional"] and dependency["kind"] is None,
+            optional = name == TESTKIT and crate in ENV_DEPS
+            require(dependency["optional"] == optional and dependency["kind"] is None,
                     f"Unexpected build dependency in {name}: {crate}")
             require(not dependency["rename"] and crate not in direct, f"Review alias for {crate}")
             require(not dependency["source"] or dependency["source"].startswith("registry+"),
                     f"Nonregistry source for {crate}")
             features = set(dependency["features"])
+            if optional:
+                features.add("optional")
             if dependency["uses_default_features"]:
                 features.add("default")
             if dependency["target"]:
@@ -103,7 +112,16 @@ def dependencies(packages):
 def resolved(direct):
     for name, deps in direct.items():
         cmd = ["cargo", "tree", "--locked", "-p", name, "--prefix", "none", "--format", "{p}"]
-        rows = subprocess.check_output([*cmd, "--edges", "normal", "--depth", "1"],
+        if name == TESTKIT:
+            base = subprocess.check_output([*cmd, "--edges", "normal", "--depth", "1", "--target", "all"],
+                                           cwd=ROOT, text=True).splitlines()
+            require({line.split()[0] for line in base[1:]} == set(deps) - ENV_DEPS,
+                    "The testkit environment must remain opt-in")
+            default = subprocess.check_output([*cmd, "--edges", "normal,build"], cwd=ROOT, text=True)
+            require(not {line.split()[0] for line in default.splitlines()} &
+                    {"soroban-env-host", "soroban-simulation", "soroban-wasmi"},
+                    "Default Quickstart and recorder builds must not link the simulator")
+        rows = subprocess.check_output([*cmd, "--all-features", "--edges", "normal", "--depth", "1", "--target", "all"],
                                        cwd=ROOT, text=True).splitlines()
         require(rows and rows[0].startswith(name + " v"), "Unexpected cargo tree output")
         require({row.split()[0] for row in rows[1:]} == set(deps),

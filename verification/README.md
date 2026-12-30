@@ -57,6 +57,49 @@ make test-file FILE=stellar-colibri/tests/quickstart/assets.rs FILTER=issued_lif
 
 Supply a test file under one of the four workspace crates. A target's `main.rs` selects that suite. A module selects its tests. An optional `FILTER` narrows the module to matching test names. A missing file or a selection with no tests fails. Quickstart files start the appropriate managed ledger. Public-read targets access external services. The public Testnet deployment target is excluded.
 
+## Test the in-memory environment
+
+The [environment guide](../docs/guides/environment.md) describes the protocol settings and simulated behavior. `make test-unit` includes its native tests. They exercise Colibri in process and through loopback, run real Wasm guests and compare protocol XDR against fixtures. The [payment fixture](../stellar-colibri-testkit/tests/fixtures/payment.json) captures a standalone Quickstart payment. The [storage guest](../stellar-colibri-testkit/tests/fixtures/storage.wat) can be rebuilt with `wasm-tools parse stellar-colibri-testkit/tests/fixtures/storage.wat -o stellar-colibri-testkit/tests/fixtures/storage.wasm`.
+
+The [protocol 30 replay](../stellar-colibri-testkit/tests/unit/core_v30.rs) seeds only the initial entries in the [standalone fixture](../stellar-colibri-testkit/tests/fixtures/core-v30.json). It processes every signed envelope in sequence through the final counter read. Expect the Core result, fee debit and refund, ledger changes, events, return value, and all deterministic diagnostics to match. Only the wall-clock invocation duration is removed and independent changes within an operation are sorted. Preflight must match both the resource request XDR and the minimum fee. The mixed auction starts with separate accounts. It checks inclusion ledgers and charged result XDR for all six transactions at a limit of four classic operations and two Soroban transactions per close. Run `make test-file FILE=stellar-colibri-testkit/tests/unit/core_v30.rs` offline.
+
+```sh
+make test-file FILE=stellar-colibri-testkit/tests/unit/queue.rs
+make test-file FILE=stellar-colibri-testkit/tests/environment.rs
+```
+
+The first command selects private queue tests. The second selects both native client paths. The usual per-command coverage report includes the environment crate. The full `make coverage` gate applies the same branch, changed-line and CRAP rules to its Rust sources. `make check-examples` runs the payment, contract, surge and loopback examples without Docker.
+
+Run `make test-environment` to launch the existing SDK Quickstart test target against the simulator over HTTP. It supplies the server's network configuration only to the child process. A one-second ticker advances the ledger with the client's wall clock. Use `FILTER=sep41::` to run just one test module. This additional compatibility run reports the child test results without updating the coverage reports. The Docker suite continues to use the pinned Quickstart image.
+
+The [offline profile tests](../stellar-colibri-testkit/tests/unit/profiles.rs) submit the same unsigned upload to the simulator for both public presets. The [recorded RPC quotes](../stellar-colibri-testkit/tests/fixtures/public-upload.json) pin the relevant rent window. Run `make test-file FILE=stellar-colibri-testkit/tests/unit/profiles.rs` to verify exact resource XDR, return value, state changes and minimum fee without the network.
+
+Run `make test-env-networks` to compare protocol 30 on Testnet and Mainnet. This optional command uses public RPC reads and unsigned simulations. The normal unit, integration and coverage commands stay independent of those endpoints. The manual CI switch for public reads includes this comparison.
+
+- [The comparison](../stellar-colibri-testkit/examples/compare-networks.rs) checks the header parameters and all stored XDR settings. The state-size window and eviction cursor move. Refresh them for the current sample and fail if a governance setting differs. Both upgrade-only delta entries must be absent.
+- Compare the resource request, minimum fee, return data and authorization of an upload and native asset calls. Check the upload's state changes and the fee for an extension of the native instance's TTL. A boundary crossing triggers a fresh read of the rent window.
+- Signed envelopes come only from closed ledger metadata. The replay reconstructs inputs locally for simple native payments and account creation. The asset-contract probe restricts itself to built-in operations with reconstructible state and compares result XDR, fees, events, XDR changes and deterministic counters. Time spent inside Core varies per machine and is excluded. No signed envelope is sent to a public endpoint.
+- `make test-env-replay` fails if either network lacks an eligible confirmed asset call in the sample. The ordinary command prints a skip in that case. The ordinary command searches up to 17 recent ledgers per network. The strict command can continue searching for an isolated asset call back to the start of the current pricing interval, which spans 64 ledgers. It reads at most two closed ledgers per request and stops once both replays succeed. If a provider is stale or the rent sample just changed, retry after further closes. For a genuine settings change, review the affected XDR entries and header, update source ledger IDs, and re-run the comparison. Do not silently replace the baseline or edit expected prices to fit.
+
+The Wasm check is independent of the native Rust suites. Install Deno 2.9.7 and Node.js 22.11 or later, then run
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install --locked wasm-bindgen-cli --version 0.2.131
+make check-env-host
+make test-env-wasm
+```
+
+`make env-wasm` compiles `stellar-colibri-testkit` with `--features env --lib --crate-type cdylib` for Wasm. It builds the web module and TypeScript wrapper in `target/env-web` and raw Node bindings in `target/env-node`. Override `WASM_BINDGEN` and `DENO` for local tool paths. `make env-package` adds the compiled ES module, TypeScript declarations, license and [package usage guide](../stellar-colibri-testkit/typescript/README.md). `make test-env-wasm` runs [the TypeScript suite](../stellar-colibri-testkit/typescript/env_test.ts), the signed payment lesson and Node checks for both CommonJS and ES imports. The Stellar JS SDK uses its ordinary RPC client for account loading, payments, contract deployment and invocation. The server checks include shutdown, invalid ports, factory errors and 404 responses for removed Horizon routes. The pinned TypeScript compiler strictly checks the wrapper and the emitted declarations with the DOM and explicit resource management libraries. Rust and Node both load [the same pending payment](../stellar-colibri-testkit/tests/fixtures/portable-v1.json) and check its inclusion. Deno uses a frozen dependency lock, local read access to the package and counter fixture, and loopback network access. Coverage goes to `target/env-ts-coverage`. The 100% threshold covers handwritten `mod.ts` and `server.js`, including branches and functions. The broader Deno table also shows generated binding code. Rust instrumentation covers the engine separately.
+
+### Reproduce the Soroban execution host
+
+Preflight uses `soroban-simulation` 30.0.1. Its recording feature changes metering during enforcement. The [isolated manifest](../stellar-colibri-testkit/enforcing-host/Cargo.toml) builds the protocol 30 Core host 30.0.0 in its own Cargo workspace without recording. The native and TypeScript environments run the same [embedded guest](../stellar-colibri-testkit/src/env/soroban/invoke/protocol30.wasm) using fresh linear memory per invocation. The source and ABI are in [the invocation module](../stellar-colibri-testkit/src/env/soroban/invoke/guest.rs). There is no JavaScript service in the Rust execution path.
+
+Use the pinned Rust toolchain and `wasm-bindgen-cli`. Run `make env-host` after an intentional guest source or dependency change. `make check-env-host` rebuilds in the isolated workspace and compares the resulting bytes without overwriting the tracked module. Run `python3 -B verification/wasm_notices.py --write` after dependency updates and review [the generated notices](../stellar-colibri-testkit/src/env/soroban/invoke/THIRD_PARTY.txt). The Wasm workflow checks both outputs. The host and the TypeScript bindings remap absolute compiler, Cargo and project paths. The Node test checks the generated Wasm for local paths and replays the same Testnet and Mainnet quotes as Rust. Normal Rust consumers use the embedded bytes and need no Wasm build tools.
+
+Use `make test-file FILE=stellar-colibri-testkit/tests/unit/enforcing.rs` for the isolated host tests. The file selector resolves this private module under `env::soroban::invoke::vm::tests`. The coverage inventory includes the host source, wire conversions and buffer. It fingerprints the isolated manifest, lockfile, module declarations, profiles and guest bytes. The complexity scanner accepts a literal `include_bytes!` path and rejects dynamic expressions. Use `make test-tools` to check the scanner controls. `make coverage` enforces the standard 100% line, function, branch, region and changed-line requirements and the CRAP ceiling of 15.
+
 ## Integration profiles
 
 Start Docker and check `docker info`. Use a dedicated Docker environment for contract builds. The [test runner](quality/src/bin/sdk-tests/main.rs) reuses local images after looking up their exact digests. If absent it pulls the reviewed images. It gives the Quickstart image a dedicated local tag, leaving `latest` unchanged. Each ledger uses its own name, waits for readiness and is torn down after the child exits. Allow several minutes for first builds. A forced process kill may leave a container behind.
@@ -164,7 +207,7 @@ make check-consumers
 make check-packages
 ```
 
-The [architecture gate](architecture.py) checks the reviewed crate boundary, resolved dependencies, runtime imports, docs policy and absence of SDK feature selection. The [consumer experiment](consumers/README.md) builds independent applications. [Distribution verification](distribution.py) checks all four archives and builds an application against the unpacked bytes. It never uploads a crate. See [the release procedure](RELEASE.md) for committed provenance and the protected merge workflow.
+The [architecture gate](architecture.py) checks the reviewed crate boundary, resolved dependencies, runtime imports, docs policy and absence of runtime feature flags. It checks the testkit with and without its optional `env` feature. The [consumer experiment](consumers/README.md) builds independent applications. [Distribution verification](distribution.py) checks all four archives and builds an application against the unpacked bytes. It never uploads a crate. See [the release procedure](RELEASE.md) for committed provenance and the protected merge workflow.
 
 Use `cargo-audit 0.23.0` and `python3 -B verification/advisories.py` for the dependency gate. Set `CARGO_AUDIT` to the executable if it is outside `PATH`. The scan needs the RustSec database and registry. It inventories every lockfile, including those in examples.
 

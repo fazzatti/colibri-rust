@@ -135,6 +135,30 @@
       "group": "network"
     },
     {
+      "target": "environment/counter.rs",
+      "kind": "binary",
+      "name": "env-counter",
+      "group": "offline"
+    },
+    {
+      "target": "environment/payment.rs",
+      "kind": "binary",
+      "name": "env-payment",
+      "group": "offline"
+    },
+    {
+      "target": "environment/server.rs",
+      "kind": "binary",
+      "name": "env-server",
+      "group": "offline"
+    },
+    {
+      "target": "environment/surge.rs",
+      "kind": "binary",
+      "name": "env-surge",
+      "group": "offline"
+    },
+    {
       "target": "event-streamer/ingest-archive.rs",
       "kind": "binary",
       "name": "ingest-archive",

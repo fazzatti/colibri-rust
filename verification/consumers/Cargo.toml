@@ -9,7 +9,7 @@ publish = false
 
 [workspace.dependencies]
 # Rename the dependency to exercise Cargo's public crate boundary.
-colibri = { package = "stellar-colibri", path = "../../stellar-colibri", version = "=1.0.0" }
+colibri = { package = "stellar-colibri", path = "../../stellar-colibri", version = "=1.1.0" }
 tokio = { version = "1", features = ["macros", "rt"] }
 serde_json = "1"
 
