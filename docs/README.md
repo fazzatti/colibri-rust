@@ -24,7 +24,7 @@ Use Rust 1.93 or newer. Add `stellar-colibri = "1.1.0"` under `[dependencies]` i
 | Package | Add it when you need | Rustdoc |
 | --- | --- | --- |
 | `stellar-colibri` | Network clients, transactions, assets and contract calls | [Runtime](https://docs.rs/stellar-colibri/1.1.0/stellar_colibri/) |
-| `stellar-colibri-testkit` | Quickstart and test reports. Enable `env` for [in-memory ledgers](reference/testkit/env.md), RPC, archival and snapshot forks. | [Testkit](https://docs.rs/stellar-colibri-testkit/1.1.0/stellar_colibri_testkit/) |
+| `stellar-colibri-testkit` | Quickstart and test reports. Enable `env` for [in-memory ledgers](reference/testkit/env.md), RPC, archival, [ledger entry replay](guides/environment.md#replay-a-contract-entry-with-its-ttl) and snapshot forks. | [Testkit](https://docs.rs/stellar-colibri-testkit/1.1.0/stellar_colibri_testkit/) |
 | `stellar-colibri-bindgen` | A generated client for a known contract interface | [Bindings](https://docs.rs/stellar-colibri-bindgen/1.1.0/stellar_colibri_bindgen/) |
 | `stellar-colibri-verify` | A comparison between deployed and rebuilt Wasm | [Verifier](https://docs.rs/stellar-colibri-verify/1.1.0/stellar_colibri_verify/) |
 

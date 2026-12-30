@@ -309,6 +309,24 @@ impl StellarEnv {
     pub fn put_entry(&self, entry: LedgerEntry, live_until: Option<u32>) -> EnvResult<()> {
         self.state().book.put_fixture(entry, live_until)
     }
+    /// Install a contract data or code entry with the complete matching TTL entry.
+    /// Use this for replay when the TTL has its own modification sequence or extension.
+    /// Both arguments are ledger entries, as recorded by [LedgerEntryChange::State].
+    /// Replaces both values atomically. Invalid entries, a mismatched key hash, future
+    /// modifications and expired lifetimes leave the ledger unchanged.
+    pub fn put_entry_with_ttl(&self, entry: LedgerEntry, ttl: LedgerEntry) -> EnvResult<()> {
+        let LedgerEntryData::Ttl(value) = &ttl.data else {
+            return Err(invalid("expected a TTL entry"));
+        };
+        let key = ttl.to_key();
+        require(key == ledger::ttl_key(&entry.to_key()), "wrong TTL key")?;
+        let mut state = self.state();
+        let book = &mut state.book;
+        book.validate_entry(&ttl)?;
+        book.put_fixture(entry, Some(value.live_until_ledger_seq))?;
+        Arc::make_mut(&mut book.entries).insert(key, ttl);
+        Ok(())
+    }
     /// Move the test clock forward by whole seconds without advancing sequence or expiring TTLs.
     pub fn advance_time(&self, seconds: u64) -> EnvResult<u64> {
         self.state().book.advance_time(seconds)

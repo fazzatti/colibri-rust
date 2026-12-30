@@ -2,6 +2,7 @@
 //! executable contract code, submit transactions or require a funded account.
 use super::*;
 use std::collections::{BTreeMap, BTreeSet};
+use stellar_colibri_testkit::env::{Admission, CloseMode, Receipt};
 
 fn asset_call(signed: &TransactionEnvelope) -> Option<(&LedgerFootprint, String)> {
     let tx = match signed {
@@ -35,33 +36,84 @@ fn asset_call(signed: &TransactionEnvelope) -> Option<(&LedgerFootprint, String)
     Some((f, call.function_name.0.to_utf8_string_lossy()))
 }
 
+fn fee_payer(record: &TransactionResultMetaV1) -> Option<&AccountId> {
+    record
+        .fee_processing
+        .0
+        .iter()
+        .find_map(|change| match change {
+            LedgerEntryChange::State(LedgerEntry {
+                data: LedgerEntryData::Account(account),
+                ..
+            }) => Some(&account.account_id),
+            _ => None,
+        })
+}
+
+struct Call<'a> {
+    signed: &'a TransactionEnvelope,
+    footprint: &'a LedgerFootprint,
+    method: String,
+    record: &'a TransactionResultMetaV1,
+    meta: &'a TransactionMetaV4,
+}
+
+impl<'a> Call<'a> {
+    fn new(signed: &'a TransactionEnvelope, record: &'a TransactionResultMetaV1) -> Option<Self> {
+        let (footprint, method) = asset_call(signed)?;
+        let TransactionMeta::V4(meta) = &record.tx_apply_processing else {
+            return None;
+        };
+        if !matches!(
+            record.result.result.result,
+            TransactionResultResult::TxSuccess(_)
+                | TransactionResultResult::TxFeeBumpInnerSuccess(_)
+        ) || meta.diagnostic_events.is_empty()
+        {
+            return None;
+        }
+        Some(Self {
+            signed,
+            footprint,
+            method,
+            record,
+            meta,
+        })
+    }
+}
+
 #[derive(Default)]
 struct Inputs {
     before: BTreeMap<LedgerKey, LedgerEntry>,
     created: BTreeSet<LedgerKey>,
+    ttls: BTreeMap<LedgerKey, LedgerEntry>,
     until: BTreeMap<LedgerKey, u32>,
 }
 
 impl Inputs {
-    fn original(record: &TransactionResultMetaV1, meta: &TransactionMetaV4) -> Option<Self> {
+    fn original(calls: &[Call<'_>]) -> Option<Self> {
         let mut inputs = Self::default();
-        for change in record
-            .fee_processing
-            .0
-            .iter()
-            .chain(&meta.tx_changes_before.0)
-            .chain(meta.operations.iter().flat_map(|o| o.changes.0.iter()))
-        {
+        // Core charges every transaction first, applies them in order and then refunds.
+        let charges = calls.iter().flat_map(|call| &call.record.fee_processing.0);
+        let operations = calls.iter().flat_map(|call| {
+            call.meta
+                .tx_changes_before
+                .0
+                .iter()
+                .chain(call.meta.operations.iter().flat_map(|op| &op.changes.0))
+        });
+        for change in charges.chain(operations) {
             match change {
                 LedgerEntryChange::Created(e) => {
                     inputs.created.insert(e.to_key());
                 }
-                LedgerEntryChange::State(e) => {
-                    // Replaying TTL extensions would require an older expiration index.
-                    if matches!(e.data, LedgerEntryData::Ttl(_)) {
-                        return None;
-                    }
-                    inputs.before.entry(e.to_key()).or_insert_with(|| e.clone());
+                LedgerEntryChange::State(e) if !inputs.created.contains(&e.to_key()) => {
+                    let rows = if matches!(e.data, LedgerEntryData::Ttl(_)) {
+                        &mut inputs.ttls
+                    } else {
+                        &mut inputs.before
+                    };
+                    rows.entry(e.to_key()).or_insert_with(|| e.clone());
                 }
                 LedgerEntryChange::Restored(_) => return None,
                 _ => {}
@@ -70,17 +122,26 @@ impl Inputs {
         Some(inputs)
     }
 
-    async fn fill(&mut self, client: &Client, f: &LedgerFootprint, seq: u32) -> Result<bool> {
-        let keys = f
-            .read_only
+    async fn fill(&mut self, client: &Client, calls: &[Call<'_>], seq: u32) -> Result<bool> {
+        let keys = calls
             .iter()
-            .chain(&f.read_write)
+            .flat_map(|call| {
+                call.footprint
+                    .read_only
+                    .iter()
+                    .chain(&call.footprint.read_write)
+            })
             .filter(|k| !self.created.contains(k))
             .cloned()
+            .collect::<BTreeSet<_>>()
+            .into_iter()
             .collect::<Vec<_>>();
-        if !keys.is_empty() {
-            let current = entries(client, &keys).await?;
-            for row in current["entries"].as_array().into_iter().flatten() {
+        for batch in keys.chunks(200) {
+            let current = entries(client, batch).await?;
+            for row in current["entries"]
+                .as_array()
+                .ok_or("missing ledger entries")?
+            {
                 let key: LedgerKey = decode(&row["key"])?;
                 let modified = serde_json::from_value(row["lastModifiedLedgerSeq"].clone())?;
                 // Only a read untouched since this close can stand in for its before-image.
@@ -98,11 +159,25 @@ impl Inputs {
                 });
             }
         }
-        // A previous transaction on this ledger must not have modified our starting state.
-        Ok(self.before.iter().all(|(k, e)| {
-            e.last_modified_ledger_seq < seq
-                && (!matches!(k, LedgerKey::ContractData(_)) || self.until.contains_key(k))
-        }))
+        Ok(true)
+    }
+
+    fn seed(mut self, local: &StellarEnv) -> Result<bool> {
+        for (key, entry) in self.before {
+            if matches!(key, LedgerKey::ContractData(_)) {
+                let ttl_key = LedgerKey::Ttl(stellar_colibri::ledger::keys::ttl(&key)?);
+                if let Some(ttl) = self.ttls.remove(&ttl_key) {
+                    local.put_entry_with_ttl(entry, ttl)?;
+                    continue;
+                }
+                if !self.until.contains_key(&key) {
+                    return Ok(false);
+                }
+            }
+            local.put_entry(entry, self.until.get(&key).copied())?;
+        }
+        // A TTL without its contract entry cannot be reconstructed.
+        Ok(self.ttls.is_empty())
     }
 }
 
@@ -111,36 +186,25 @@ async fn replay(
     preset: NetworkPreset,
     settings: &Settings,
     ledger: &LedgerCloseMetaV2,
-    signed: &TransactionEnvelope,
-    record: &TransactionResultMetaV1,
+    calls: &[Call<'_>],
 ) -> Result<bool> {
-    let Some((footprint, method)) = asset_call(signed) else {
-        return Ok(false);
-    };
-    let TransactionMeta::V4(ref meta) = record.tx_apply_processing else {
-        return Ok(false);
-    };
-    if !matches!(
-        record.result.result.result,
-        TransactionResultResult::TxSuccess(_) | TransactionResultResult::TxFeeBumpInnerSuccess(_)
-    ) || meta.diagnostic_events.is_empty()
-    {
-        return Ok(false);
-    }
     let h = &ledger.ledger_header.header;
-    let Some(mut inputs) = Inputs::original(record, meta) else {
+    let Some(mut inputs) = Inputs::original(calls) else {
         return Ok(false);
     };
+    // A previous transaction outside the group would be needed to recreate these inputs.
     if inputs
         .before
         .values()
+        .chain(inputs.ttls.values())
         .any(|e| e.last_modified_ledger_seq >= h.ledger_seq)
-        || !inputs.fill(client, footprint, h.ledger_seq).await?
+        || !inputs.fill(client, calls, h.ledger_seq).await?
     {
         return Ok(false);
     }
     let local = StellarEnv::with_config(EnvConfig {
         preset: Some(preset),
+        mode: CloseMode::Manual,
         passphrase: client.network().passphrase().into(),
         sequence: h.ledger_seq - 1,
         timestamp: h.scp_value.close_time.0 - 1,
@@ -148,10 +212,26 @@ async fn replay(
         ..Default::default()
     })?;
     local.load_settings(&settings.data)?;
-    for (key, entry) in inputs.before {
-        local.put_entry(entry, inputs.until.get(&key).copied())?;
+    if !inputs.seed(&local)? {
+        return Ok(false);
     }
-    let receipt = local.execute(signed.clone())?;
+    for call in calls {
+        assert_eq!(
+            local.submit(call.signed.clone())?,
+            Admission::Pending(call.record.result.transaction_hash.0),
+            "confirmed transaction rejected"
+        );
+    }
+    let receipts = local.close_ledger()?;
+    assert_eq!(receipts.len(), calls.len(), "incomplete fee payer group");
+    for (call, receipt) in calls.iter().zip(receipts) {
+        compare_receipt(call, receipt, h.ledger_seq);
+    }
+    Ok(true)
+}
+
+fn compare_receipt(call: &Call<'_>, receipt: Receipt, seq: u32) {
+    let (method, record, meta) = (&call.method, call.record, call.meta);
     assert_eq!(receipt.hash, record.result.transaction_hash.0);
     assert_eq!(
         receipt.result, record.result.result,
@@ -171,6 +251,10 @@ async fn replay(
     assert_eq!(
         actual.soroban_meta, meta.soroban_meta,
         "{method} return value and fee split"
+    );
+    assert_eq!(
+        actual.tx_changes_before, meta.tx_changes_before,
+        "{method} source changes"
     );
     assert_eq!(actual.events, meta.events, "{method} transaction events");
     assert_eq!(
@@ -196,13 +280,12 @@ async fn replay(
     );
     println!(
         "  Confirmed asset contract {method} at {} matched result XDR, fee breakdown, changes, events and all {} deterministic counters. CPU {} instructions. Memory {} bytes. Charged {} stroops.",
-        h.ledger_seq,
+        seq,
         counters.len(),
         counters["cpu_insn"],
         counters["mem_byte"],
         receipt.result.fee_charged
     );
-    Ok(true)
 }
 
 pub(super) async fn check(
@@ -222,22 +305,39 @@ pub(super) async fn check(
     if phase.base_fee.unwrap_or(100) != i64::from(ledger.ledger_header.header.base_fee) {
         return Ok(false);
     }
+    let mut envelopes = BTreeMap::new();
     for tx in phase
         .execution_stages
         .iter()
         .flat_map(|s| s.0.iter())
         .flat_map(|c| c.0.iter())
     {
-        if asset_call(tx).is_none() {
-            continue;
+        if asset_call(tx).is_some() {
+            envelopes.insert(tx.hash(client.network().network_id())?, tx);
         }
-        let id = tx.hash(client.network().network_id())?;
-        let r = ledger
-            .tx_processing
-            .iter()
-            .find(|r| r.result.transaction_hash.0 == id)
-            .ok_or("missing Soroban transaction result")?;
-        if replay(client, preset, settings, ledger, tx, r).await? {
+    }
+    // Include *every* transaction that charged the same payer, even across phases.
+    // A group containing a classic or unsupported call cannot be replayed in isolation.
+    let mut groups: BTreeMap<_, Vec<_>> = BTreeMap::new();
+    for record in &ledger.tx_processing {
+        if let Some(payer) = fee_payer(record) {
+            groups.entry(payer).or_default().push(record);
+        }
+    }
+    for record in &ledger.tx_processing {
+        let Some(group) = fee_payer(record).and_then(|p| groups.remove(p)) else {
+            continue;
+        };
+        let calls = group
+            .into_iter()
+            .map(|r| {
+                let envelope = envelopes.get(&r.result.transaction_hash.0)?;
+                Call::new(envelope, r)
+            })
+            .collect::<Option<Vec<_>>>();
+        if let Some(calls) = calls
+            && replay(client, preset, settings, ledger, &calls).await?
+        {
             return Ok(true);
         }
     }

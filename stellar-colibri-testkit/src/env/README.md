@@ -38,7 +38,7 @@ assert_eq!(env.fees().base, 100);
 
 Use `StellarEnv::for_network(NetworkPreset::Testnet)` to start with Testnet's protocol 30 settings. `NetworkPreset::Mainnet` and `NetworkPreset::Quickstart` select independent profiles. These presets contain cost tables, resource and ledger limits, rent, archival lifetimes, frozen keys and network policy. Each starts with empty application state and a standalone passphrase. The compatibility default without a preset retains the original Testnet cost tables.
 
-Use `StellarEnv::settings_request()` with `getLedgerEntries` and pass the result to `load_settings` to capture the current rent window. A snapshot preserves the resulting rates. To test restoration, use `put_archived_entry` to supply expired persistent state and `archived_entry` to inspect it. A new ledger discards expired temporary entries.
+Use `StellarEnv::settings_request()` with `getLedgerEntries` and pass the result to `load_settings` to capture the current rent window. A snapshot preserves the resulting rates. To test restoration, use `put_archived_entry` to supply expired persistent state and `archived_entry` to inspect it. A new ledger discards expired temporary entries. For a live contract or data entry with its original TTL record, use [StellarEnv::put_entry_with_ttl]. The two entries must match. Use [StellarEnv::put_entry] when only the expiration sequence is known.
 
 Set `EnvConfig::mode` to `CloseMode::Manual` and customize `EnvConfig::surge` to test competing bids. Inspect `Receipt::inclusion_rate` and `Receipt::host_metrics()` after inclusion. The counters measure execution. The amounts requested during simulation include a safety margin.
 

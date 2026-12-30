@@ -142,6 +142,7 @@ points.
 | Start predictably   | `StellarEnv.create({ timestamp: 1700000000, mode: "manual" })`. Defaults use the current Unix time and automatic closes.                                   |
 | Fund a fixture      | `env.fund(publicKey)` creates a missing account with 10,000 XLM by default. `env.createAccount(publicKey, stroops)` requires a new account.                |
 | Read data           | `env.balance(publicKey)` returns `bigint` stroops or `undefined`. `env.entry(keyXdr)` returns base64 XDR for a complete live ledger entry.                 |
+| Replay an entry     | `env.putEntryWithTtl(entryXdr, ttlXdr)` installs matching contract and TTL entries from full base64 XDR. A rejected pair leaves both entries unchanged.     |
 | Preview a contract  | `env.simulate(envelopeXdr)` reports resources, authorization and state changes without committing. Check `error` before assembling the signed transaction. |
 | Control inclusion   | `env.submit(signedXdr)` returns an admission result. Inspect `env.pending`, call `env.closeLedger()`, then use `env.receipt(hash)`.                        |
 | Force a close | `env.execute(signedXdr)` attempts inclusion. If deferred, check the pending queue and close another ledger.                                               |

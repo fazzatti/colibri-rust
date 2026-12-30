@@ -166,6 +166,62 @@ fn upload_bid(e: &StellarEnv, n: u8, tag: u8, fee: u32, cpu: u32) -> Transaction
 }
 
 #[test]
+fn shared_fee_payer_is_charged_for_both_host_calls_before_either_refund() {
+    // Core counts the outer fee bump as an extra operation in each bid.
+    let e = congested(1, 4, None);
+    let start = account(&e, 4).balance;
+    let mut charges = vec![];
+    for n in [1, 2] {
+        let inner = upload_bid(&e, n, n, 500, 0);
+        let TransactionExt::V1(data) = tx::inner(&inner).tx.ext else {
+            panic!()
+        };
+        charges.push(data.resource_fee + 2 * i64::from(e.header().base_fee));
+        submit(&e, bump(&e, &inner, 4, 100_000_000));
+    }
+    let receipts = e.close_ledger().unwrap();
+    assert_eq!(receipts.len(), 2);
+    assert!(receipts.iter().all(Receipt::is_success));
+    let balances = |changes: &LedgerEntryChanges| {
+        let [
+            LedgerEntryChange::State(before),
+            LedgerEntryChange::Updated(after),
+        ] = changes.0.as_slice()
+        else {
+            panic!()
+        };
+        let balance = |row: &LedgerEntry| {
+            let LedgerEntryData::Account(a) = &row.data else {
+                panic!()
+            };
+            assert_eq!(a.account_id, id(4));
+            a.balance
+        };
+        (balance(before), balance(after))
+    };
+    let paid = start - charges[0] - charges[1];
+    assert_eq!(
+        balances(&receipts[0].fee_changes),
+        (start, start - charges[0])
+    );
+    assert_eq!(
+        balances(&receipts[1].fee_changes),
+        (start - charges[0], paid)
+    );
+    let mut balance = paid;
+    for (receipt, charge) in receipts.iter().zip(charges) {
+        let refund = charge - receipt.result.fee_charged;
+        assert!(refund > 0);
+        assert_eq!(
+            balances(&receipt.refund_changes),
+            (balance, balance + refund)
+        );
+        balance += refund;
+    }
+    assert_eq!(account(&e, 4).balance, balance);
+}
+
+#[test]
 fn rpc_soroban_bids_exclude_resource_fees_and_do_not_price_classic() {
     let e = congested(1, 2, None);
     let mut ids = vec![];

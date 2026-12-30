@@ -102,6 +102,13 @@ impl WebEnv {
             .put_entry(decode(entry).map_err(text)?, live_until)
             .map_err(text)
     }
+    /// Install two base64 XDR ledger entries, preserving the TTL modification sequence.
+    /// Both must pass [StellarEnv::put_entry_with_ttl] validation before either is changed.
+    pub fn put_entry_with_ttl(&self, entry: &str, ttl: &str) -> Result<(), String> {
+        self.0
+            .put_entry_with_ttl(decode(entry).map_err(text)?, decode(ttl).map_err(text)?)
+            .map_err(text)
+    }
     /// Return [Receipt::host_metrics] as JSON for a hex transaction hash.
     /// The result is absent for pending, unknown or evicted transactions.
     pub fn host_metrics(&self, hash: &str) -> Result<Option<String>, String> {

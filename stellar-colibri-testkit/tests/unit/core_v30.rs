@@ -146,3 +146,63 @@ fn mixed_auction_matches_actual_inclusion_ledger_and_charges() {
         assert_eq!(b64(&receipt.result), bid["result"]);
     }
 }
+
+#[test]
+fn mainnet_shared_fee_payer_replays_both_transfers_and_their_ttl_changes() {
+    let case: Value =
+        serde_json::from_str(include_str!("../fixtures/mainnet-fee-payer.json")).unwrap();
+    let sequence = serde_json::from_value::<u32>(case["ledger"].clone()).unwrap();
+    let env = StellarEnv::with_config(EnvConfig {
+        preset: Some(NetworkPreset::Mainnet),
+        passphrase: stellar_colibri::NetworkConfig::mainnet()
+            .passphrase()
+            .into(),
+        sequence: sequence - 1,
+        timestamp: case["time"].as_u64().unwrap() - 1,
+        close_seconds: 1,
+        mode: CloseMode::Manual,
+        ..Default::default()
+    })
+    .unwrap();
+    // LedgerCloseMetaV2 carries the average that Core uses for rent, not the
+    // history of samples. A constant window reproduces that price offline.
+    let Some(ConfigSettingEntry::LiveSorobanStateSizeWindow(window)) =
+        env.setting(ConfigSettingId::LiveSorobanStateSizeWindow)
+    else {
+        panic!()
+    };
+    let bytes = case["averageStateBytes"].as_u64().unwrap();
+    env.configure(ConfigSettingEntry::LiveSorobanStateSizeWindow(list(
+        vec![bytes; window.len()],
+    )))
+    .unwrap();
+    for row in case["before"].as_array().unwrap() {
+        let entry = xdr_field(row, "entry");
+        if row.get("ttl").is_some() {
+            env.put_entry_with_ttl(entry, xdr_field(row, "ttl"))
+                .unwrap();
+        } else {
+            env.put_entry(entry, serde_json::from_value(row["until"].clone()).unwrap())
+                .unwrap();
+        }
+    }
+    let calls = case["calls"].as_array().unwrap();
+    assert_eq!(calls.len(), 2);
+    for call in calls {
+        assert!(matches!(
+            env.submit(xdr_field(call, "envelope")).unwrap(),
+            Admission::Pending(_)
+        ));
+    }
+    let receipts = env.close_ledger().unwrap();
+    assert_eq!(receipts.len(), calls.len());
+    for (call, receipt) in calls.iter().zip(receipts) {
+        assert_eq!(receipt.ledger, sequence);
+        assert_eq!(receipt.host_metrics().len(), 18);
+        let mut actual = receipt.processing();
+        let mut expected = xdr_field(call, "processing");
+        assert_eq!(canonical(&mut actual), 0);
+        assert_eq!(canonical(&mut expected), 1);
+        assert_eq!(actual, expected);
+    }
+}

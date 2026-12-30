@@ -5,13 +5,14 @@ import {
   Address,
   Asset,
   Contract,
+  hash,
   Keypair,
   nativeToScVal,
   Operation,
   rpc,
   scValToNative,
   TransactionBuilder,
-  type xdr,
+  xdr,
 } from "npm:@stellar/stellar-sdk@17.5.0"
 import { initSync, RpcError, StellarEnv } from "../../target/env-web/mod.ts"
 
@@ -190,6 +191,15 @@ Deno.test("a standard JS Stellar client uses the Wasm RPC to deploy and invoke a
     using archived = StellarEnv.create({ preset: "mainnet", sequence: code.ledger + 1 })
     const key = preview.stateChanges![0].key
     const savedCode = env.entry(key)!
+    const ttlKey = xdr.LedgerKey.ttl(new xdr.LedgerKeyTtl({
+      keyHash: hash(Buffer.from(key, "base64")),
+    })).toXDR("base64")
+    const savedTtl = env.entry(ttlKey)!
+    using replay = StellarEnv.create({ sequence: code.ledger + 1 })
+    replay.putEntryWithTtl(savedCode, savedTtl)
+    assert.equal(replay.entry(key), savedCode)
+    assert.equal(replay.entry(ttlKey), savedTtl)
+    assert.throws(() => replay.putEntryWithTtl(savedCode, savedCode))
     archived.putArchivedEntry(savedCode, code.ledger)
     assert.equal(archived.entry(key), undefined)
     assert.equal(archived.archivedEntry(key), savedCode)

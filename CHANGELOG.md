@@ -2,7 +2,7 @@
 
 ## 1.1.0
 
-- **stellar-colibri-testkit 1.1.0** adds the optional `env` feature. Test a backend on an in-memory protocol 30 ledger with real Soroban execution, classic transactions, state archival and restoration, snapshot forks, surge pricing and loopback RPC with Friendbot. Start with Quickstart, Testnet or Mainnet settings. The library also builds for WebAssembly. Existing Quickstart and recorder users can keep their dependency settings.
+- **stellar-colibri-testkit 1.1.0** adds the optional `env` feature. Test a backend on an in-memory protocol 30 ledger with real Soroban execution, classic transactions, state archival and restoration, snapshot forks, surge pricing and loopback RPC with Friendbot. Start with Quickstart, Testnet or Mainnet settings. For exact replay, import a contract and its matching TTL entry with `put_entry_with_ttl`. The library also builds for WebAssembly. Existing Quickstart and recorder users can keep their dependency settings.
 - **stellar-colibri 1.1.0** lets RPC transports supply a transaction clock for deterministic builds and polling. Existing transports continue to use system time.
 - **stellar-colibri-bindgen 1.1.0** follows the runtime version for generated clients.
 - **stellar-colibri-verify 1.1.0** follows the runtime and testkit versions.

@@ -194,7 +194,7 @@ pub(super) async fn check(
     }
     if !host {
         let message = format!(
-            "No isolated {preset:?} asset contract call in this rent window. Retry with newer ledgers."
+            "No self-contained {preset:?} asset contract group in this rent window. Retry with newer ledgers."
         );
         if strict {
             return Err(message.into());

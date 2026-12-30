@@ -119,6 +119,46 @@ The archive retains expired persistent entries locally. `entry` and `getLedgerEn
 
 A preset does not copy live accounts, contracts or the network's historical archive. Seed the entries a test needs, including live-until ledgers for contract data. Existing contract IDs and signatures depend on the network passphrase. A deliberate replay of public data must use its original signing domain and ledger context. Keep signing keys and submissions local to test networks.
 
+## Replay a contract entry with its TTL
+
+A lifetime extension changes the TTL record independently of the contract value. If you only have the last live sequence, call `put_entry(entry, Some(last_live))`. To compare the exact metadata from a later extension, supply both original ledger entries. Read their `State` changes from a closed ledger or capture them locally before the transaction.
+
+```rust
+use stellar_colibri::ledger::keys;
+use stellar_colibri_testkit::env::{EnvConfig, StellarEnv, xdr::*};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let local = StellarEnv::with_config(EnvConfig { sequence: 40, ..Default::default() })?;
+    let data = LedgerEntry {
+        last_modified_ledger_seq: 17,
+        data: LedgerEntryData::ContractData(ContractDataEntry {
+            contract: ScAddress::Contract(ContractId(Hash([7; 32]))),
+            key: ScVal::U32(1),
+            val: ScVal::I32(42),
+            durability: ContractDataDurability::Persistent,
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let key = data.to_key();
+    let ttl = LedgerEntry {
+        last_modified_ledger_seq: 32,
+        data: LedgerEntryData::Ttl(TtlEntry {
+            key_hash: keys::hash_ledger_key(&key)?,
+            live_until_ledger_seq: 60,
+        }),
+        ..Default::default()
+    };
+    local.put_entry_with_ttl(data.clone(), ttl.clone())?;
+    assert_eq!(local.entry(&ttl.to_key()), Some(ttl));
+    local.advance_ledgers(21)?;
+    assert_eq!(local.archived_entry(&key), Some(data));
+    Ok(())
+}
+```
+
+Use `putEntryWithTtl(entryXdr, ttlXdr)` in TypeScript. Both inputs are complete base64 `LedgerEntry` values. A mismatched key hash, an invalid entry, a modification after the current ledger or an expired TTL leaves the ledger unchanged. Check the source keys and the replay sequence before retrying. Use `put_archived_entry` for an already expired persistent value.
+
 ## Match current rent and resource usage
 
 The sampled size of live state can change between closes. This changes storage prices even when the instructions and bytes are identical. Capture the settings from the same ledger window as the transaction, then save a snapshot for subsequent offline runs.
@@ -244,7 +284,7 @@ Pass `createNetwork: NetworkConfig.CustomNet` to receive a Colibri TypeScript ne
 | `make test-env-networks` | Public network configuration, unsigned simulations and local replays of confirmed transactions |
 | `make test-env-replay` | The public checks with a required confirmed Stellar Asset Contract replay on each network |
 
-The public checks need read access to both RPC endpoints. They submit no transactions to public networks. The [comparison program](../../stellar-colibri-testkit/examples/compare-networks.rs) fails on governance drift and refreshes the state-size sample and eviction cursor. It compares the resource XDR, minimum fee, authorization and return values for a fresh counter upload, native asset reads and TTL extension. Confirmed payments or account creations are replayed from ledger metadata. The [host replay](../../stellar-colibri-testkit/examples/compare-networks/host.rs) selects a successful built-in asset call with reconstructible inputs in the current rent window. It compares the result, debit, refund, fee breakdown, events, changes and deterministic Core counters. If no qualifying call is available, the ordinary run prints a skip. The strict command fails in that case. Retry after new ledgers close. A provider error or changed governance setting needs investigation before accepting new reference data.
+The public checks need read access to both RPC endpoints. They submit no transactions to public networks. The [comparison program](../../stellar-colibri-testkit/examples/compare-networks.rs) fails on governance drift and refreshes the state-size sample and eviction cursor. It compares the resource XDR, minimum fee, authorization and return values for a fresh counter upload, native asset reads and TTL extension. Confirmed payments or account creations are replayed from ledger metadata. The [host replay](../../stellar-colibri-testkit/examples/compare-networks/host.rs) selects successful built-in asset calls with reconstructible inputs in the current rent window. It submits every call charged to the same fee payer before closing the local ledger. All initial fees affect the balance seen by the first refund. Each result, debit, refund, fee breakdown, event, ledger change and deterministic Core counter must match. A group that depends on an unsupported call or unavailable starting state is ineligible. If no qualifying call is available, the ordinary run prints a skip. The strict command fails in that case. Retry after new ledgers close. A provider error or changed governance setting needs investigation before accepting new reference data.
 
 The simulator implements classic account, payment, trustline, offer, path payment, liquidity pool, sponsorship, claimable balance and clawback operations. Inflation is disabled and V0 envelopes are rejected. The environment models admission, scheduling, ledger closes and archival locally. It has no peer consensus, transaction gossip, bucket-list scanner or Horizon service. A live network's relay drops, tie-breaking, metadata order, wall-clock invocation timing, ledger hashes and random seeds can differ. Use [Quickstart](quickstart.md) for tests that rely on those behaviors.
 

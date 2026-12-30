@@ -931,10 +931,10 @@ stellar_colibri_testkit::env::Receipt [struct_field] created_at envelope fee_cha
 stellar_colibri_testkit::env::RpcFault [variant] LostResponse Unavailable
 stellar_colibri_testkit::env::Server [function] network_config rpc_url shutdown
 stellar_colibri_testkit::env::Snapshot [function] from_json load restore save to_json
-stellar_colibri_testkit::env::StellarEnv [function] advance_ledgers advance_time archived_entry balance client close_ledger config configure create_account entry execute fail_next fees for_network fork fund header interval json_rpc load_settings new pending put_archived_entry put_entry receipt rpc serve serve_on set_base_fee set_fees set_mode setting settings_request simulate snapshot submit with_config
+stellar_colibri_testkit::env::StellarEnv [function] advance_ledgers advance_time archived_entry balance client close_ledger config configure create_account entry execute fail_next fees for_network fork fund header interval json_rpc load_settings new pending put_archived_entry put_entry put_entry_with_ttl receipt rpc serve serve_on set_base_fee set_fees set_mode setting settings_request simulate snapshot submit with_config
 stellar_colibri_testkit::env::SurgeLimits [struct_field] classic_operations dex_operations soroban_transactions
 stellar_colibri_testkit::env::SurgeLimits [trait_method] serialize
-stellar_colibri_testkit::env::WebEnv [function] advance_ledgers advance_time archived_entry balance close_ledger config configure create_account entry execute fail_next fees fork fund header host_metrics http load_settings manual new pending put_archived_entry put_entry request restore set_base_fee set_fees settings_request snapshot
+stellar_colibri_testkit::env::WebEnv [function] advance_ledgers advance_time archived_entry balance close_ledger config configure create_account entry execute fail_next fees fork fund header host_metrics http load_settings manual new pending put_archived_entry put_entry put_entry_with_ttl request restore set_base_fee set_fees settings_request snapshot
 stellar_colibri_testkit::image_tags [constant] FUTURENET LATEST NIGHTLY NIGHTLY_NEXT TESTING
 stellar_colibri_testkit::recorder [constant] SCHEMA_VERSION
 stellar_colibri_testkit::recorder [enum] CaptureLevel ChainStatus Detail ExecutionKind RecordKind RunnerKind Status

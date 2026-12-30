@@ -178,6 +178,10 @@ export class StellarEnv {
     if (liveUntil !== undefined) bounded(BigInt(liveUntil), 0xffffffffn)
     this.raw.put_entry(entry, liveUntil)
   }
+  /** Install matching contract and TTL ledger entries as base64 XDR for exact replay. */
+  putEntryWithTtl(entry: string, ttl: string): void {
+    this.raw.put_entry_with_ttl(entry, ttl)
+  }
   /** Move only the virtual clock. TTLs are measured in ledgers. */
   advanceTime(seconds: bigint): bigint {
     return this.raw.advance_time(bounded(seconds, (1n << 64n) - 1n))

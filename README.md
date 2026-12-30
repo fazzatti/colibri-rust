@@ -98,7 +98,7 @@ Run these from the checkout root with GNU Make and Rust. The workspace selects R
 | `make test-env-wasm` | Build the [TypeScript bindings and loopback server](verification/README.md#test-the-in-memory-environment) and test them in Node and Deno |
 | `make check-env-host` | Compare the embedded protocol 30 guest with the [Apple silicon release build](verification/README.md) |
 | `make test-env-networks` | Compare protocol 30 settings, simulations and local replays with read-only Testnet and Mainnet RPC |
-| `make test-env-replay` | Require confirmed asset-contract resource comparisons on both networks |
+| `make test-env-replay` | Compare confirmed asset calls on both networks, including all charges and refunds for a shared fee payer |
 | `make test-integration` | SDK end-to-end tests, Docker lifecycle, contract builds and verification against disposable ledgers |
 | `make test` | Both suites in order, with live progress, total results and combined coverage |
 | `make test-summary SUITE=test-unit` | Redisplay a saved coverage table without rerunning tests. Also accepts `test-integration` or `test`. |

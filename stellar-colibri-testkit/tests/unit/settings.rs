@@ -226,3 +226,52 @@ fn fixtures_expire_by_sequence_and_roundtrip_without_losing_archive() {
     assert!(Snapshot::from_json(&v.to_string()).is_err());
     assert!(Snapshot::from_json("{}").is_err());
 }
+
+#[test]
+fn replay_accepts_only_the_complete_matching_live_ttl_pair() {
+    let e = with(EnvConfig {
+        sequence: 40,
+        ..Default::default()
+    });
+    let mut data = contract_data(ContractDataDurability::Persistent);
+    data.last_modified_ledger_seq = 17;
+    let key = data.to_key();
+    let ttl_key = ledger::ttl_key(&key);
+    let row = |k: &LedgerKey, modified, live_until_ledger_seq| LedgerEntry {
+        last_modified_ledger_seq: modified,
+        data: LedgerEntryData::Ttl(TtlEntry {
+            key_hash: hash(k),
+            live_until_ledger_seq,
+        }),
+        ..Default::default()
+    };
+    let ttl = row(&key, 32, 60);
+    e.put_entry_with_ttl(data.clone(), ttl.clone()).unwrap();
+    assert_eq!(e.entry(&key), Some(data.clone()));
+    assert_eq!(e.entry(&ttl_key), Some(ttl.clone()));
+    let snapshot = e.snapshot().to_json();
+    let other = ledger::account_key(&id(1));
+    for invalid in [
+        data.clone(),
+        row(&other, 12, 52),
+        row(&key, 41, 61),
+        row(&key, 32, 39),
+    ] {
+        assert!(e.put_entry_with_ttl(data.clone(), invalid).is_err());
+    }
+    assert!(
+        e.put_entry_with_ttl(e.entry(&other).unwrap(), row(&other, 17, 60))
+            .is_err()
+    );
+    let mut future = data.clone();
+    future.last_modified_ledger_seq = 41;
+    assert!(e.put_entry_with_ttl(future, row(&key, 11, 76)).is_err());
+    assert_eq!(e.snapshot().to_json(), snapshot);
+    let web = WebEnv::new(r#"{"sequence":40}"#).unwrap();
+    assert!(web.put_entry_with_ttl("!", &b64(&ttl)).is_err());
+    assert!(web.put_entry_with_ttl(&b64(&data), "!").is_err());
+    assert!(web.put_entry_with_ttl(&b64(&data), &b64(&data)).is_err());
+    web.put_entry_with_ttl(&b64(&data), &b64(&ttl)).unwrap();
+    assert_eq!(web.entry(&b64(&ttl_key)).unwrap(), Some(b64(&ttl)));
+    assert_eq!(web.entry(&b64(&key)).unwrap(), Some(b64(&data)));
+}
